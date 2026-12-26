@@ -1,0 +1,16 @@
+# Docs site
+node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+
+# Local song corpora and oracle output (never committed: copyrighted content)
+/corpus/
+/oracle-output/
+
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

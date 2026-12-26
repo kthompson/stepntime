@@ -1,0 +1,86 @@
+import { defineConfig } from 'vitepress'
+
+// [file slug, sidebar title]; keep in sync with docs/adr/index.md
+const adrs: [string, string][] = [
+  ['0001-record-architecture-decisions', 'Record architecture decisions'],
+  ['0002-import-stepmania-content-own-ui', 'Import StepMania content, own UI'],
+  ['0003-no-cpp', 'No C++; C libraries allowed'],
+  ['0004-language', 'Strongly typed language: C# or Rust'],
+  ['0005-native-chart-format-yaml', 'Native chart format: strict-subset YAML'],
+  ['0006-rational-beat-positions', 'Rational beat positions'],
+  ['0007-itgmania-reference-and-lua-oracle', 'ITGmania as reference; Lua oracle'],
+  ['0008-scoring-systems', 'Scoring: ITG, FA+ and EX'],
+  ['0009-own-online-service', 'Own online service, no GrooveStats'],
+  ['0010-platform-targets', 'Platform targets'],
+  ['0011-monorepo-and-licence', 'Monorepo and dual licence'],
+  ['0012-docs-vitepress', 'Docs site with VitePress'],
+  ['0013-noteskin-converter', 'Noteskins via converter'],
+  ['0014-typescript-tooling', 'TypeScript tooling'],
+]
+
+export default defineConfig({
+  title: 'Step n Time',
+  description: 'A dance rhythm game that plays StepMania content',
+  cleanUrls: true,
+  lastUpdated: true,
+  themeConfig: {
+    nav: [
+      { text: 'Guide', link: '/guide/vision' },
+      { text: 'Design', link: '/design/chart-format' },
+      { text: 'ADRs', link: '/adr/' },
+      { text: 'Research', link: '/research/' },
+    ],
+    sidebar: {
+      '/guide/': [
+        {
+          text: 'Guide',
+          items: [
+            { text: 'Vision', link: '/guide/vision' },
+            { text: 'Roadmap', link: '/guide/roadmap' },
+          ],
+        },
+        {
+          text: 'Process',
+          items: [{ text: 'Experiments', link: '/process/experiments' }],
+        },
+      ],
+      '/process/': [
+        {
+          text: 'Process',
+          items: [{ text: 'Experiments', link: '/process/experiments' }],
+        },
+      ],
+      '/design/': [
+        {
+          text: 'Design',
+          items: [
+            { text: 'Native chart format', link: '/design/chart-format' },
+            { text: 'Scoring', link: '/design/scoring' },
+          ],
+        },
+      ],
+      '/adr/': [
+        {
+          text: 'Architecture decisions',
+          items: [
+            { text: 'Index', link: '/adr/' },
+            { text: 'Template', link: '/adr/template' },
+            ...adrs.map(([slug, title]) => ({ text: `${slug.slice(0, 4)} ${title}`, link: `/adr/${slug}` })),
+          ],
+        },
+      ],
+      '/research/': [
+        {
+          text: 'Research',
+          items: [
+            { text: 'Overview', link: '/research/' },
+            { text: 'ITGmania Lua oracle', link: '/research/itgmania-oracle' },
+            { text: 'Engine candidates', link: '/research/engine-candidates' },
+            { text: 'Simply Love expectations', link: '/research/simply-love' },
+          ],
+        },
+      ],
+    },
+    search: { provider: 'local' },
+  },
+})
