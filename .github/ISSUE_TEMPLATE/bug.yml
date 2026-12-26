@@ -1,0 +1,34 @@
+name: Bug
+description: Something behaves incorrectly.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Include the reference (ITGmania behavior, ADR, spec section) if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Commands, chart snippets or fixtures. Never attach copyrighted songs or packs.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: OS, commit, hardware (pad/controller) if relevant
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / output
+      render: text

@@ -1,0 +1,36 @@
+name: Task
+description: A scoped piece of work (feature, chore, docs, experiment).
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should be true when this is done, and why.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: In scope / out of scope. Link the relevant ADRs and design docs.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: |
+        - [ ] ...
+    validations:
+      required: true
+  - type: input
+    id: primitives
+    attributes:
+      label: Primitives
+      description: Expected primitive ids from docs/contributing/architecture/primitives.yaml, and whether this composes, extends or adds.
+      placeholder: "extends: timing-engine"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Open questions, references, anything that might need a product decision.

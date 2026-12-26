@@ -1,0 +1,282 @@
+# Step n Time system primitives map (taxonomy)
+#
+# Stable vocabulary for PR risk review. The primitives workflow
+# (.github/workflows/primitives.yml) classifies each PR's changed files
+# against this map with tools/primitives, labels the PR and posts a summary.
+# This is NOT a living feature changelog and NOT the source of truth for
+# behavior — the ADRs and design docs under `docs:` are. Code is the truth for
+# implementation.
+#
+# Risk labels used in PR reviews:
+#   composes - wires existing primitives without changing them
+#   extends  - changes a primitive's behavior, shape, or contract
+#   adds     - introduces a new primitive (update this file in the same PR)
+#
+# Update this file only when adding, removing, or materially reshaping a
+# primitive (id, name, group, status, code roots, or meaning). Do NOT edit
+# `summary` for ordinary feature work — put that in the linked docs.
+#
+# `code` entries are coarse ownership roots (longest-prefix match). Prefer
+# directories (trailing `/`) over file lists. Keep the map small.
+#
+# `status: planned` marks primitives whose code roots don't exist yet; the
+# layout follows ADR-0011 and may move once ADR-0004 picks the language.
+# Switch to `status: active` when the code lands; active code roots must exist.
+
+version: 1
+
+groups:
+  - id: format
+    name: Native chart format
+  - id: timing
+    name: Timing & identity
+  - id: interop
+    name: StepMania interop & content
+  - id: scoring
+    name: Scoring & judgment
+  - id: verification
+    name: Reference & verification
+  - id: client
+    name: Game client
+  - id: online
+    name: Online service
+  - id: project
+    name: Project & tooling
+
+primitives:
+  # --- Native chart format -----------------------------------------------
+  - id: chart-format-spec
+    group: format
+    name: Chart format spec & JSON Schemas
+    status: planned
+    summary: Versioned spec of pack/song/chart files and the JSON Schemas at schemas/v{N}/.
+    code:
+      - schemas/
+      - docs/design/chart-format.md
+    docs:
+      - docs/design/chart-format.md
+      - docs/adr/0005-native-chart-format-yaml.md
+
+  - id: rational-beats
+    group: format
+    name: Rational beat type
+    status: planned
+    summary: Reduced 64-bit rational beat positions and exact decimal values.
+    code:
+      - core/rational/
+    docs:
+      - docs/adr/0006-rational-beat-positions.md
+
+  - id: native-yaml-io
+    group: format
+    name: Canonical YAML reader/writer & subset linter
+    status: planned
+    summary: Safe load, subset lint, schema validation, version migration and byte-stable canonical emit.
+    code:
+      - formats/native/
+    docs:
+      - docs/design/chart-format.md
+      - docs/adr/0005-native-chart-format-yaml.md
+
+  # --- Timing & identity -------------------------------------------------
+  - id: timing-engine
+    group: timing
+    name: Timing engine
+    status: planned
+    summary: Timing segments (BPMs, stops, delays, warps, ...) and beat/seconds conversion matching ITGmania TimingData.
+    code:
+      - core/timing/
+    docs:
+      - docs/design/chart-format.md
+      - docs/adr/0007-itgmania-reference-and-lua-oracle.md
+
+  - id: chart-identity
+    group: timing
+    name: Chart identity (chartId)
+    status: planned
+    summary: SHA-256 of canonical gameplay content; keys leaderboards and registry versions.
+    code:
+      - core/identity/
+    docs:
+      - docs/design/chart-format.md
+
+  - id: song-library
+    group: timing
+    name: Song library cache & scanner
+    status: planned
+    summary: Binary cache keyed by file hash + format version; fast library scans.
+    code:
+      - core/library/
+    docs:
+      - docs/adr/0005-native-chart-format-yaml.md
+
+  # --- StepMania interop & content ---------------------------------------
+  - id: sm-ssc-import
+    group: interop
+    name: .sm/.ssc importers
+    status: planned
+    summary: Tolerant importers behind a plugin interface, with encoding detection and import diagnostics.
+    code:
+      - formats/stepmania/import/
+    docs:
+      - docs/adr/0002-import-stepmania-content-own-ui.md
+      - docs/design/chart-format.md
+
+  - id: ssc-export
+    group: interop
+    name: .ssc exporter
+    status: planned
+    summary: Exports native charts to .ssc, snapping to 48 ticks per beat with warnings.
+    code:
+      - formats/stepmania/export/
+    docs:
+      - docs/adr/0006-rational-beat-positions.md
+
+  - id: noteskin-converter
+    group: interop
+    name: Noteskin converter
+    status: planned
+    summary: Converts StepMania noteskins into our own noteskin format.
+    code:
+      - tools/noteskin-converter/
+    docs:
+      - docs/adr/0013-noteskin-converter.md
+
+  # --- Scoring & judgment ------------------------------------------------
+  - id: scoring
+    group: scoring
+    name: Scoring systems (ITG, FA+, EX)
+    status: planned
+    summary: Timing windows, dance points, EX score and life; shared by client and server.
+    code:
+      - scoring/
+      - docs/design/scoring.md
+    docs:
+      - docs/design/scoring.md
+      - docs/adr/0008-scoring-systems.md
+
+  # --- Reference & verification ------------------------------------------
+  - id: oracle-theme
+    group: verification
+    name: ITGmania Lua oracle theme
+    status: planned
+    summary: Pure-Lua ITGmania theme that dumps reference song/chart data to JSON.
+    code:
+      - tools/oracle-theme/
+    docs:
+      - docs/adr/0007-itgmania-reference-and-lua-oracle.md
+      - docs/research/itgmania-oracle.md
+
+  - id: corpus-tests
+    group: verification
+    name: Corpus & oracle comparison tests
+    status: planned
+    summary: Compares our import output with oracle dumps; CI uses CC/self-authored fixtures only.
+    code:
+      - tests/
+    docs:
+      - docs/adr/0007-itgmania-reference-and-lua-oracle.md
+
+  # --- Game client -------------------------------------------------------
+  - id: cli
+    group: client
+    name: snt CLI
+    status: planned
+    summary: snt import | export | validate | hash | scan.
+    code:
+      - cli/
+    docs:
+      - docs/guide/roadmap.md
+
+  - id: engine-platform
+    group: client
+    name: Engine platform (audio, input, video, render)
+    status: planned
+    summary: Audio clock, timestamped input, video decode and rendering; chosen by the M1 spike.
+    code:
+      - game/platform/
+    docs:
+      - docs/adr/0004-language.md
+      - docs/adr/0010-platform-targets.md
+      - docs/research/engine-candidates.md
+
+  - id: gameplay
+    group: client
+    name: Gameplay
+    status: planned
+    summary: Note field, judgments, life, mods, calibration and the ITGmania gameplay fixes.
+    code:
+      - game/gameplay/
+    docs:
+      - docs/design/scoring.md
+      - docs/guide/vision.md
+
+  - id: game-ui
+    group: client
+    name: Game UI (song select, evaluation, profiles)
+    status: planned
+    summary: Song wheel, evaluation, settings, local profiles and Simply Love-level feedback.
+    code:
+      - game/ui/
+    docs:
+      - docs/research/simply-love.md
+      - docs/guide/vision.md
+
+  - id: editor
+    group: client
+    name: Chart editor
+    status: planned
+    summary: Rational-snap timeline editor that saves the native format.
+    code:
+      - game/editor/
+    docs:
+      - docs/guide/roadmap.md
+
+  # --- Online service ----------------------------------------------------
+  - id: online-service
+    group: online
+    name: Online service (accounts, leaderboards, registry)
+    status: planned
+    summary: Accounts, chartId-keyed leaderboards, replay validation and the step-file registry.
+    code:
+      - server/
+      - web/
+    docs:
+      - docs/adr/0009-own-online-service.md
+
+  # --- Project & tooling -------------------------------------------------
+  - id: decision-records
+    group: project
+    name: Architecture decision records
+    status: active
+    summary: Accepted ADRs are the project's decision record.
+    code:
+      - docs/adr/
+    docs:
+      - docs/adr/index.md
+      - docs/adr/0001-record-architecture-decisions.md
+
+  - id: docs-site
+    group: project
+    name: Docs site (VitePress)
+    status: active
+    summary: Guide, design, research and contributing docs published with VitePress.
+    code:
+      - docs/
+    docs:
+      - docs/adr/0012-docs-vitepress.md
+
+  - id: repo-workflow
+    group: project
+    name: Repo workflow & agent tooling
+    status: active
+    summary: Agent instructions, issue/PR templates, CI and the primitives classifier.
+    code:
+      - .github/
+      - AGENTS.md
+      - tools/primitives/
+      - docs/contributing/
+    docs:
+      - AGENTS.md
+      - docs/contributing/index.md
+      - docs/contributing/architecture/primitives.md

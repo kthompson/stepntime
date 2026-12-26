@@ -1,0 +1,89 @@
+name: Primitives
+
+# Classifies a PR's changed files against
+# docs/contributing/architecture/primitives.yaml, applies the matching
+# primitive:* label and keeps one sticky summary comment.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: primitives-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  classify:
+    name: Classify primitives
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: tools/primitives/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: tools/primitives/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+        working-directory: tools/primitives
+
+      - name: Classify
+        id: classify
+        working-directory: tools/primitives
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          printf '%s' "$PR_BODY" > "$RUNNER_TEMP/body.md"
+          if node src/cli.ts classify --base "$BASE_SHA" --head "$HEAD_SHA" \
+              --body-file "$RUNNER_TEMP/body.md" \
+              --json "$RUNNER_TEMP/primitives.json" --markdown "$RUNNER_TEMP/primitives.md"; then
+            echo "failed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "failed=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [ ! -f "$RUNNER_TEMP/primitives.md" ]; then
+            echo "Classifier produced no output (invalid map?)." >&2
+            exit 1
+          fi
+
+      - name: Label and comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          label=$(jq -r .label "$RUNNER_TEMP/primitives.json")
+          for other in primitive:composes primitive:extends primitive:adds; do
+            if [ "$other" != "$label" ]; then
+              gh api -X DELETE "repos/$REPO/issues/$PR/labels/$other" >/dev/null 2>&1 || true
+            fi
+          done
+          gh api "repos/$REPO/issues/$PR/labels" -f "labels[]=$label" >/dev/null
+
+          existing=$(gh api --paginate "repos/$REPO/issues/$PR/comments" \
+            --jq '.[] | select(.body | startswith("<!-- stepntime-primitives -->")) | .id' | head -n1)
+          if [ -n "$existing" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$existing" -F "body=@$RUNNER_TEMP/primitives.md" >/dev/null
+          else
+            gh api "repos/$REPO/issues/$PR/comments" -F "body=@$RUNNER_TEMP/primitives.md" >/dev/null
+          fi
+          cat "$RUNNER_TEMP/primitives.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail on risk errors
+        if: steps.classify.outputs.failed == 'true'
+        run: |
+          jq -r '.errors[]' "$RUNNER_TEMP/primitives.json"
+          exit 1
