@@ -167,6 +167,7 @@ primitives:
     docs:
       - docs/adr/0007-itgmania-reference-and-lua-oracle.md
       - docs/research/itgmania-oracle.md
+      - docs/design/oracle-output.md
 
   - id: corpus-tests
     group: verification

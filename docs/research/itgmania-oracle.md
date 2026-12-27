@@ -45,4 +45,4 @@ Reproducing this exactly lets an equal hash prove identical notes and BPMs. To n
 
 1. Initialise ITGmania's submodules and build it once (test-only; [ADR-0003](/adr/0003-no-cpp)).
 2. Install `tools/oracle-theme` and point the song folders at the corpus.
-3. Launch; the theme dumps JSON per song to the output folder and exits.
+3. Launch; the theme dumps JSON per song to the output folder ([format](/design/oracle-output)) and exits.
