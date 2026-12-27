@@ -18,7 +18,7 @@ That layout has costs:
 
 - Each song directory holds **one native file, the song** (`song.snt.yaml`). It contains the song metadata, asset paths, song timing, fingerprint and **every chart**, in a `charts` list. The per-chart `charts/<slug>.snt.yaml` files go away. `pack.snt.yaml` stays as it is.
 - **Naming:** a pack is a folder of songs; a song is the one file per song; a **chart** is one step sequence inside it (StepMania's `Steps`).
-- Within a song, a chart is keyed by **`stepsType` + `difficulty`** (`beginner` … `challenge`, `edit`). Several `edit` charts for the same steps type additionally need an edit key; that is still open in #2.
+- Within a song, a chart is keyed by **`stepsType` + `difficulty`** (`beginner` … `challenge`, `custom`). Several `custom` charts (StepMania's `Edit`) for the same steps type are told apart by a unique `id` slug, decided in #2.
 - `chartId` keeps its name and stays a **per-chart** content hash with the same inputs (steps type, notes and effective timing), so leaderboards stay keyed by it.
 - The other format rules from ADR-0005 (YAML subset, schema validation, canonical writer, versioning) are unchanged.
 

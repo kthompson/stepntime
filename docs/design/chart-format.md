@@ -37,7 +37,7 @@ The **[steps type](/guide/glossary#steps-type)** says which game and pad layout 
 
 These are two different things:
 
-- **[Difficulty](/guide/glossary#difficulty)** is a named *slot*: `beginner`, `easy`, `medium`, `hard`, `challenge` or `edit`. Within a song, a chart is identified by its steps type and difficulty, so there is at most one chart per pair; `edit` is for extra charts, which also need an edit key to tell them apart (not yet decided, [#2](https://github.com/kthompson/stepntime/issues/2)).
+- **[Difficulty](/guide/glossary#difficulty)** is a named *slot*: `beginner`, `easy`, `medium`, `hard`, `challenge` or `custom`. Within a song, a chart is identified by its steps type and difficulty, so there is at most one chart per pair. `custom` is for extra charts (StepMania's `Edit` charts); each one also has a short, unique `id` such as `marathon-mix`, so a custom chart is identified by steps type, `custom` and its `id`.
 - **[Meter](/guide/glossary#meter)** is the chart author's numeric *rating* of how hard the chart is (for example 1–20 in ITG-style content). A "Hard 9" and a "Challenge 9" are both rated 9 but sit in different slots.
 
 ### Beats and timing
@@ -134,10 +134,19 @@ The canonical writer emits the shortest exact form of each value. Decimals keep 
 version: 1
 name: "Example Pack"
 credit: "Example Pack Authors"
-syncBias: "itg"   # "itg" (+9 ms historical ITG convention) | "none"
+syncBias: "itg"   # "itg" | "none"
 ```
 
-The sync bias is applied at load time; it is never baked into charts.
+`syncBias` says which sync convention the pack's charts follow:
+
+| Value | Meaning | Added to every chart's effective offset at load |
+|---|---|---:|
+| `"itg"` | The pack follows the historical ITG sync convention. | −0.009 s |
+| `"none"` | The pack is synced to the audio (null sync). | 0 |
+
+A chart's effective offset is the `offset` of its `timing` override, or the song's `offset` when it has none. The value is added the way ITGmania adds it to `#OFFSET`, so −0.009 s moves beat 0, and so every note, 9 ms **later** relative to the audio. This normalises an ITG-synced pack to null sync. This matches ITGmania, where a pack whose `Pack.ini` has `SyncOffset=ITG` gets a group offset of −0.009 s that is added to the song offset (`SyncOffset=NULL` gets 0).
+
+The sync bias is applied at load time; it is never baked into charts, and it isn't part of the [chart identity](#chart-identity).
 
 ## `song.snt.yaml`
 
@@ -211,6 +220,18 @@ charts:
       0000
       0001
       0000
+  - stepsType: "dance-single"
+    difficulty: "custom"
+    id: "marathon-mix"
+    meter: 14
+    description: "Marathon Mix"
+    credit: "Guest chart author"
+    timing: null
+    notes: |
+      1001
+      0110
+      1001
+      0110
 ```
 
 The top-level keys describe the song and are shared by every chart. The top-level `credit` is the simfile's author; each chart has its own `credit`.
@@ -240,13 +261,14 @@ Semantics follow ITGmania's `TimingData` exactly; the oracle tests ([ADR-0007](/
 `charts` is a list with one entry per chart. Like segment lists, an empty list is omitted.
 
 - `stepsType`: `dance-single` (4 columns) or `dance-double` (8 columns) in v1.
-- `difficulty`: `beginner`, `easy`, `medium`, `hard`, `challenge` or `edit`.
+- `difficulty`: `beginner`, `easy`, `medium`, `hard`, `challenge` or `custom`.
+- `id`: required when `difficulty` is `custom`, and not allowed otherwise. A slug of lowercase ASCII letters and digits in hyphen-separated groups, at most 64 characters: `^[a-z0-9]+(-[a-z0-9]+)*$`. It is set when the chart is created or imported and is never re-derived, so changing the `description` doesn't change it.
 - `meter`: the chart author's numeric rating.
 - `description` and `credit`: free text; `credit` is this chart's author.
 - `timing`: `null` to use the song's timing, or a full timing map (same shape as the song's `timing`, plus `offset`) to override it, matching SSC split timing.
 - `notes`: the [note block](#note-block).
 
-Within a song, a chart is keyed by `stepsType` + `difficulty`, which must be unique, except that several `edit` charts may share a steps type. Those need an additional edit key, which is not yet decided ([#2](https://github.com/kthompson/stepntime/issues/2)). The canonical writer sorts charts by steps type (in the order listed above), then by difficulty (in the order listed).
+Within a song, a chart is keyed by `stepsType` + `difficulty`, plus `id` for `custom` charts, and the key must be unique. So a song has at most one `dance-single` `hard` chart, but any number of `dance-single` `custom` charts with different ids. The canonical writer sorts charts by steps type (in the order listed above), then by difficulty (in the order listed), then custom charts by `id` (ASCII order).
 
 ### Note block
 
@@ -277,7 +299,7 @@ Keysounds (`K`, `[n]`) and attacks (`A`) are not part of v1. New note types will
 - the canonical note block;
 - the effective timing (the chart override, or the song timing, plus offset).
 
-Each chart in a song has its own `chartId`. Display metadata (titles, credit, meter, description) and the song's other charts are excluded, so cosmetic edits, and edits to a different chart, don't change a chart's identity. `chartId` keys leaderboards.
+Each chart in a song has its own `chartId`. Display metadata (titles, credit, meter, description), the chart key (difficulty and custom `id`) and the song's other charts are excluded, so cosmetic edits, and edits to a different chart, don't change a chart's identity. `chartId` keys leaderboards.
 
 The pack `syncBias` is **excluded**: the same notes and timing make the same chart and share one leaderboard, whichever pack they came from.
 
@@ -294,5 +316,12 @@ GrooveStats chart hashes are never stored. We compute them only inside the oracl
 ## Conversion
 
 - **Import** from `.sm` / `.ssc`: each simfile becomes one `song.snt.yaml`. Song-level tags and global timing become the top-level keys and `timing`; each `#NOTES` / `#NOTEDATA` section becomes one entry in `charts`, and `.ssc` per-chart timing becomes that chart's `timing` override. Encodings are detected (UTF-8 → Shift-JIS → Latin-1) and every quirk handled is recorded as an import diagnostic.
-- **Export** to `.ssc`: each song file becomes one `.ssc` file. Positions snap to 48 ticks per beat; each inexact note produces a warning.
+- **Difficulties on import:** `Beginner` … `Challenge` map to the matching native slot. Each `Edit` chart becomes a `custom` chart, keeps its description as `description`, and gets an `id` derived from that description:
+  1. Normalise to NFKD, drop combining marks, and lowercase.
+  2. Replace every run of characters other than `a`–`z` and `0`–`9` with one `-`, and trim `-` from both ends.
+  3. Cut to 64 characters, then trim any trailing `-`. If nothing is left, use `edit`.
+  4. If the id is already taken by an earlier custom chart of the same steps type in the file, append `-2`, `-3`, … (the first free number), and record a diagnostic.
+
+  For example, `Marathon Mix`, `Marathon Mix!` and an empty description become `marathon-mix`, `marathon-mix-2` and `edit`. A chart in a non-`Edit` slot that duplicates an earlier chart's steps type and difficulty is also imported as `custom` (its id derived the same way) with a diagnostic, so no chart is dropped.
+- **Export** to `.ssc`: each song file becomes one `.ssc` file. Positions snap to 48 ticks per beat; each inexact note produces a warning. Each `custom` chart is written as an `Edit` chart with its `description`. StepMania tells edits apart by description, so if a custom chart's description is empty or repeats another custom chart's of the same steps type, its `id` is written as the description instead, with a warning.
 - **Cache:** a binary cache keyed by file hash + format version stores parsed songs for fast library scans.

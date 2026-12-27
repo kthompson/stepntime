@@ -21,7 +21,8 @@ Source: ITGmania `release` branch, commit `8a3bf88`.
 ## Gaps
 
 - **No Lua `NoteData` binding.** `Steps::GetNoteData()` is C++-only, and `GetSMNoteData` is commented out. Individual notes can't be enumerated from Lua.
-- **No `Song:GetOffset`.** Derive it from `GetElapsedTimeFromBeat(0)` (verify with segments at beat 0).
+- **No `Song:GetOffset`.** Derive it from `GetElapsedTimeFromBeat(0)` (verify with segments at beat 0). The derived offset **includes the pack's sync offset**: ITGmania adds the group offset (−0.009 s for `Pack.ini` `SyncOffset=ITG`, 0 for `SyncOffset=NULL`, the `DefaultSyncOffset` preference when there is no `Pack.ini`) to the song offset (`src/TimingData.cpp`, `src/Group.cpp`). The oracle must record each pack's sync setting and compare against our offset plus the [`syncBias`](/design/chart-format#pack-snt-yaml) adjustment.
+- **Edit charts.** `GetDifficulty` returns `Difficulty_Edit`; our importer maps these to `custom` charts with an `id` derived from `GetDescription` ([Conversion](/design/chart-format#conversion)).
 - **No headless script runner.** `CommandLineActions.cpp` handles only `--ExportLuaInformation` and `--version`. Run the dump from a minimal theme on startup.
 
 ## Note verification without per-note data
