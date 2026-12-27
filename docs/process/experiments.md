@@ -14,7 +14,7 @@ Every experiment starts with a brief that states:
 
 ## Report
 
-Each experiment produces a report in `docs/experiments/NNNN-short-name.md` containing:
+Each experiment produces a report in `docs/experiments/NNNN-short-name.md`, started from the [report template](../experiments/template) and listed in the [experiment reports](../experiments/) index. It contains:
 
 - the brief (copied);
 - environment (OS, hardware, versions);
