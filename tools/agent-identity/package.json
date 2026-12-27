@@ -1,0 +1,19 @@
+{
+  "name": "@stepntime/agent-identity",
+  "private": true,
+  "type": "module",
+  "description": "Runs gh and git as the project's agent identities (Cora, Sarah, Alex) without exposing their tokens.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "pnpm typecheck && pnpm test",
+    "typecheck": "tsc",
+    "test": "node --test \"test/**/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2"
+  },
+  "packageManager": "pnpm@10.33.0"
+}

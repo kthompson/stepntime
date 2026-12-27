@@ -271,13 +271,15 @@ primitives:
     group: project
     name: Repo workflow & agent tooling
     status: active
-    summary: Agent instructions, issue/PR templates, CI and the primitives classifier.
+    summary: Agent instructions and GitHub identities, issue/PR templates, CI and the primitives classifier.
     code:
       - .github/
       - AGENTS.md
       - tools/primitives/
+      - tools/agent-identity/
       - docs/contributing/
     docs:
       - AGENTS.md
       - docs/contributing/index.md
+      - docs/contributing/agent-identities.md
       - docs/contributing/architecture/primitives.md
