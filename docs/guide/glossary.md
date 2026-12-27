@@ -14,7 +14,7 @@ One piece of music, stored as one native file, `song.snt.yaml`, next to its audi
 
 ### Chart {#chart}
 
-One playable sequence of steps for a [song](#song), for one [steps type](#steps-type) at one [difficulty](#difficulty). StepMania's name for it is `Steps`; players also say *stepchart* or *difficulty*. A song usually has several charts, each keyed by steps type and difficulty (multiple `edit` charts also need an edit key, not yet decided). Stored as one entry in the song file's `charts` list.
+One playable sequence of steps for a [song](#song), for one [steps type](#steps-type) at one [difficulty](#difficulty). StepMania's name for it is `Steps`; players also say *stepchart* or *difficulty*. A song usually has several charts, each keyed by steps type and difficulty, plus an `id` for `custom` charts. Stored as one entry in the song file's `charts` list.
 
 ### Simfile {#simfile}
 
@@ -34,7 +34,7 @@ One lane of notes, matching one arrow or panel on the pad. In `dance-single` the
 
 ### Difficulty {#difficulty}
 
-A chart's named slot: `beginner`, `easy`, `medium`, `hard`, `challenge` or `edit`. A song has at most one chart per steps type and difficulty, except `edit`, which holds extra charts. ITG-style themes may show different labels for the same slots (such as *Novice* and *Expert*). Not the same as [meter](#meter).
+A chart's named slot: `beginner`, `easy`, `medium`, `hard`, `challenge` or `custom`. A song has at most one chart per steps type and difficulty, except `custom`, which holds extra charts; each custom chart has a unique slug `id` (such as `marathon-mix`). `custom` is the native name for StepMania's `Edit` slot. ITG-style themes may show different labels for the same slots (such as *Novice* and *Expert*). Not the same as [meter](#meter).
 
 ### Meter {#meter}
 
@@ -113,7 +113,7 @@ A chart that has its own timing data instead of the song's. Supported by `.ssc`;
 
 ### Sync bias {#sync-bias}
 
-A pack-level timing correction applied at load time. Much ITG content follows a historical convention of being synced 9 ms off, so a pack declares which convention it uses: `"itg"` (+9 ms) or `"none"`. It is never baked into charts and doesn't affect the [chart ID](#chartid).
+A pack-level timing correction applied at load time. Much ITG content follows a historical convention of being synced 9 ms off, so a pack declares which convention it uses. `"itg"`: the pack follows the ITG convention, and at load −0.009 s is added to every chart's effective [offset](#offset), so notes are judged 9 ms later; this matches ITGmania's `Pack.ini` `SyncOffset=ITG`. `"none"`: nothing is added. It is never baked into charts and doesn't affect the [chart ID](#chartid) ([`pack.snt.yaml`](/design/chart-format#pack-snt-yaml)).
 
 ### Global offset {#global-offset}
 
