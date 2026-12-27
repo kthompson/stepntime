@@ -1,0 +1,37 @@
+name: Decision needed
+description: A product decision for Kevin. Agents file these instead of guessing.
+labels: [needs-decision]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: The decision to make, in one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why it matters now, what it blocks, and links to ADRs, design docs and issues.
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options
+      description: Each option with its pros and cons.
+      placeholder: |
+        1. **Option A** — ...
+           - Pro: ...
+           - Con: ...
+        2. **Option B** — ...
+    validations:
+      required: true
+  - type: textarea
+    id: recommendation
+    attributes:
+      label: Recommendation
+      description: Which option and why. Say whether the answer needs an ADR.
+    validations:
+      required: true

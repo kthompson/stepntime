@@ -29,6 +29,7 @@ export default defineConfig({
       { text: 'Design', link: '/design/chart-format' },
       { text: 'ADRs', link: '/adr/' },
       { text: 'Research', link: '/research/' },
+      { text: 'Contributing', link: '/contributing/' },
     ],
     sidebar: {
       '/guide/': [
@@ -77,6 +78,15 @@ export default defineConfig({
             { text: 'ITGmania Lua oracle', link: '/research/itgmania-oracle' },
             { text: 'Engine candidates', link: '/research/engine-candidates' },
             { text: 'Simply Love expectations', link: '/research/simply-love' },
+          ],
+        },
+      ],
+      '/contributing/': [
+        {
+          text: 'Contributing',
+          items: [
+            { text: 'Workflow', link: '/contributing/' },
+            { text: 'Primitives map', link: '/contributing/architecture/primitives' },
           ],
         },
       ],

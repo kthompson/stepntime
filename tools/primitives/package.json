@@ -1,0 +1,24 @@
+{
+  "name": "@stepntime/primitives",
+  "private": true,
+  "type": "module",
+  "description": "Validates docs/contributing/architecture/primitives.yaml and classifies changed files to primitives.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "pnpm typecheck && pnpm test && pnpm validate",
+    "typecheck": "tsc",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "validate": "node src/cli.ts check",
+    "classify": "node src/cli.ts classify"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2"
+  },
+  "packageManager": "pnpm@10.33.0"
+}
