@@ -49,13 +49,14 @@ primitives:
     group: format
     name: Chart format spec & JSON Schemas
     status: planned
-    summary: Versioned spec of pack/song/chart files and the JSON Schemas at schemas/v{N}/.
+    summary: Versioned spec of pack and song files (one per song, holding every chart) and the JSON Schemas at schemas/v{N}/.
     code:
       - schemas/
       - docs/design/chart-format.md
     docs:
       - docs/design/chart-format.md
       - docs/adr/0005-native-chart-format-yaml.md
+      - docs/adr/0015-one-file-per-song.md
 
   - id: rational-beats
     group: format
@@ -94,7 +95,7 @@ primitives:
     group: timing
     name: Chart identity (chartId)
     status: planned
-    summary: SHA-256 of canonical gameplay content; keys leaderboards and registry versions.
+    summary: Per-chart SHA-256 of canonical gameplay content; keys leaderboards.
     code:
       - core/identity/
     docs:
