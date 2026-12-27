@@ -43,13 +43,29 @@ export default defineConfig({
         },
         {
           text: 'Process',
-          items: [{ text: 'Experiments', link: '/process/experiments' }],
+          items: [
+            { text: 'Experiments', link: '/process/experiments' },
+            { text: 'Experiment reports', link: '/experiments/' },
+          ],
         },
       ],
       '/process/': [
         {
           text: 'Process',
-          items: [{ text: 'Experiments', link: '/process/experiments' }],
+          items: [
+            { text: 'Experiments', link: '/process/experiments' },
+            { text: 'Experiment reports', link: '/experiments/' },
+          ],
+        },
+      ],
+      '/experiments/': [
+        {
+          text: 'Experiments',
+          items: [
+            { text: 'Reports', link: '/experiments/' },
+            { text: 'Template', link: '/experiments/template' },
+            { text: 'Process', link: '/process/experiments' },
+          ],
         },
       ],
       '/design/': [
