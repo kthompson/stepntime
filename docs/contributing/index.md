@@ -8,6 +8,10 @@ Step n Time is built mostly by coding agents, with Kevin making product decision
 - **PRs** deliver one slice of work, link their issue with `Closes #N`, and are kept to **one commit**. Merges are squash-only.
 - [ADRs](/adr/) are the decision record. A change to an accepted decision needs a new ADR.
 
+## Agent identities
+
+Agents act on GitHub as their own identities, not as Kevin. **Cora** commits, pushes and opens PRs. **Sarah** (security) and **Alex** (architecture) review them. Kevin approves and merges. See [Agent identities](./agent-identities) for the setup and the helper.
+
 ## Labels
 
 | Label | Meaning |

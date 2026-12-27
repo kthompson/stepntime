@@ -51,3 +51,23 @@ jobs:
       - name: Typecheck, test and validate primitives map
         run: pnpm check
         working-directory: tools/primitives
+
+  agent-identity:
+    name: Agent identity helper
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: tools/agent-identity/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: tools/agent-identity/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+        working-directory: tools/agent-identity
+      - name: Typecheck and test
+        run: pnpm check
+        working-directory: tools/agent-identity

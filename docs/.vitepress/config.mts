@@ -105,6 +105,7 @@ export default defineConfig({
           text: 'Contributing',
           items: [
             { text: 'Workflow', link: '/contributing/' },
+            { text: 'Agent identities', link: '/contributing/agent-identities' },
             { text: 'Primitives map', link: '/contributing/architecture/primitives' },
           ],
         },
