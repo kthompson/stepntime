@@ -38,6 +38,7 @@ export default defineConfig({
           items: [
             { text: 'Vision', link: '/guide/vision' },
             { text: 'Roadmap', link: '/guide/roadmap' },
+            { text: 'Glossary', link: '/guide/glossary' },
           ],
         },
         {
@@ -57,6 +58,7 @@ export default defineConfig({
           items: [
             { text: 'Native chart format', link: '/design/chart-format' },
             { text: 'Scoring', link: '/design/scoring' },
+            { text: 'Glossary', link: '/guide/glossary' },
           ],
         },
       ],
