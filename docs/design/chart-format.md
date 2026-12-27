@@ -44,7 +44,7 @@ These are two different things:
 
 Notes are not placed in seconds. They are placed in **[beats](/guide/glossary#beat)** of the music, and the song's **[timing data](/guide/glossary#timing-data)** turns beats into seconds:
 
-- **[Offset](/guide/glossary#offset)**: the time in seconds of beat 0 relative to the start of the audio file.
+- **[Offset](/guide/glossary#offset)**: where beat 0 falls in the audio, with the same sign as StepMania's `#OFFSET`: beat 0 is at **−offset** seconds from the start of the audio file. For example, `offset: "-0.250"` puts beat 0 at 0.25 s into the audio.
 - **[BPMs](/guide/glossary#bpm)**: the tempo, which may change at given beats.
 - **[Stops](/guide/glossary#stop)** and **[delays](/guide/glossary#delay)**: pauses in the scrolling, measured in seconds. A stop pauses *after* the note at its beat; a delay pauses *before* it.
 - **[Warps](/guide/glossary#warp)**: jump instantly over a range of beats.
@@ -144,7 +144,7 @@ syncBias: "itg"   # "itg" | "none"
 | `"itg"` | The pack follows the historical ITG sync convention. | −0.009 s |
 | `"none"` | The pack is synced to the audio (null sync). | 0 |
 
-A chart's effective offset is the `offset` of its `timing` override, or the song's `offset` when it has none. The value is added the way ITGmania adds it to `#OFFSET`, so −0.009 s moves beat 0, and so every note, 9 ms **later** relative to the audio. This normalises an ITG-synced pack to null sync. This matches ITGmania, where a pack whose `Pack.ini` has `SyncOffset=ITG` gets a group offset of −0.009 s that is added to the song offset (`SyncOffset=NULL` gets 0).
+A chart's effective offset is the `timing.offset` of its effective timing: its `timing` override's `offset`, or the song's `timing.offset` when the override is `null`. The value is added the way ITGmania adds it to `#OFFSET`, so −0.009 s moves beat 0, and so every note, 9 ms **later** relative to the audio. This normalises an ITG-synced pack to null sync. This matches ITGmania, where a pack whose `Pack.ini` has `SyncOffset=ITG` gets a group offset of −0.009 s that is added to the song offset (`SyncOffset=NULL` gets 0).
 
 The sync bias is applied at load time; it is never baked into charts, and it isn't part of the [chart identity](#chart-identity).
 
@@ -169,8 +169,8 @@ assets:
 preview:
   start: "45.120"
   length: "12.000"
-offset: "-0.009"
 timing:
+  offset: "-0.009"
   bpms:
     - beat: "0"
       bpm: "140.000"
@@ -238,21 +238,27 @@ The top-level keys describe the song and are shared by every chart. The top-leve
 
 ### Timing segments
 
-Empty segment lists are omitted (an absent key means "no segments"), which keeps flow-style `[]` out of the format. Segments within a list are sorted by beat.
+A **timing map** is the value of the song's `timing` and of every non-null chart `timing` override. It has the same shape in both places: a required `offset` plus the segment lists below.
 
-| Key | Fields | Meaning |
-|---|---|---|
-| `bpms` | `beat`, `bpm` | Tempo from `beat` |
-| `stops` | `beat`, `seconds` | Pause *after* the note at `beat` |
-| `delays` | `beat`, `seconds` | Pause *before* the note at `beat` |
-| `warps` | `beat`, `length` (Beat) | Skip `length` beats instantly |
-| `timeSignatures` | `beat`, `numerator`, `denominator` | Display/measure grouping |
-| `tickcounts` | `beat`, `ticks` | Hold combo ticks per beat |
-| `combos` | `beat`, `hit`, `miss` | Combo multipliers |
-| `speeds` | `beat`, `ratio`, `duration`, `unit` (`beats`/`seconds`) | Scroll-speed ramp |
-| `scrolls` | `beat`, `ratio` | Scroll-rate change |
-| `fakes` | `beat`, `length` | Region where notes are unjudged |
-| `labels` | `beat`, `text` | Editor/section labels |
+- `offset` (Decimal, required): the song's offset, with StepMania's `#OFFSET` sign. Beat 0 is at **−offset** seconds from the start of the audio, so `"-0.009"` puts beat 0 at 0.009 s into the audio, and `"0.100"` puts it 0.1 s *before* the audio starts.
+
+Empty segment lists are omitted (an absent key means "no segments"), which keeps flow-style `[]` out of the format. A song with no segments still has a `timing` map holding its `offset`. Segments within a list are sorted by beat.
+
+Every segment type is classified as in or out of the [chart identity](#chart-identity). A new segment type must be given a value in the *In `chartId`* column when it is added.
+
+| Key | Fields | Meaning | In `chartId` |
+|---|---|---|---|
+| `bpms` | `beat`, `bpm` | Tempo from `beat` | yes |
+| `stops` | `beat`, `seconds` | Pause *after* the note at `beat` | yes |
+| `delays` | `beat`, `seconds` | Pause *before* the note at `beat` | yes |
+| `warps` | `beat`, `length` (Beat) | Skip `length` beats instantly | yes |
+| `timeSignatures` | `beat`, `numerator`, `denominator` | Display/measure grouping | no |
+| `tickcounts` | `beat`, `ticks` | Hold combo ticks per beat | yes |
+| `combos` | `beat`, `hit`, `miss` | Combo multipliers | yes |
+| `speeds` | `beat`, `ratio`, `duration`, `unit` (`beats`/`seconds`) | Scroll-speed ramp | yes |
+| `scrolls` | `beat`, `ratio` | Scroll-rate change | yes |
+| `fakes` | `beat`, `length` | Region where notes are unjudged | yes |
+| `labels` | `beat`, `text` | Editor/section labels | no |
 
 Semantics follow ITGmania's `TimingData` exactly; the oracle tests ([ADR-0007](/adr/0007-itgmania-reference-and-lua-oracle)) enforce this.
 
@@ -265,7 +271,7 @@ Semantics follow ITGmania's `TimingData` exactly; the oracle tests ([ADR-0007](/
 - `id`: required when `difficulty` is `custom`, and not allowed otherwise. A slug of lowercase ASCII letters and digits in hyphen-separated groups, at most 64 characters: `^[a-z0-9]+(-[a-z0-9]+)*$`. It is set when the chart is created or imported and is never re-derived, so changing the `description` doesn't change it.
 - `meter`: the chart author's numeric rating.
 - `description` and `credit`: free text; `credit` is this chart's author.
-- `timing`: `null` to use the song's timing, or a full timing map (same shape as the song's `timing`, plus `offset`) to override it, matching SSC split timing.
+- `timing`: `null` to use the song's timing, or a [timing map](#timing-segments) to override it, matching SSC split timing. An override is complete, including its own `offset`: nothing is inherited from the song's `timing`.
 - `notes`: the [note block](#note-block).
 
 Within a song, a chart is keyed by `stepsType` + `difficulty`, plus `id` for `custom` charts, and the key must be unique. So a song has at most one `dance-single` `hard` chart, but any number of `dance-single` `custom` charts with different ids. The canonical writer sorts charts by steps type (in the order listed above), then by difficulty (in the order listed), then custom charts by `id` (ASCII order).
@@ -297,7 +303,9 @@ Keysounds (`K`, `[n]`) and attacks (`A`) are not part of v1. New note types will
 
 - `stepsType`;
 - the canonical note block;
-- the effective timing (the chart override, or the song timing, plus offset).
+- the effective timing: the chart's `timing` override, or the song's `timing` when the override is `null`. Of that timing map, `chartId` includes the `offset` and every segment list marked *in `chartId`* in [Timing segments](#timing-segments); `timeSignatures` and `labels` are excluded.
+
+Anything that changes when notes are judged, how they scroll, or how combo and fakes behave changes `chartId`. Editing a section label or a time signature doesn't, so it doesn't fork the leaderboards of the charts that use that timing.
 
 Each chart in a song has its own `chartId`. Display metadata (titles, credit, meter, description), the chart key (difficulty and custom `id`) and the song's other charts are excluded, so cosmetic edits, and edits to a different chart, don't change a chart's identity. `chartId` keys leaderboards.
 
@@ -315,7 +323,7 @@ GrooveStats chart hashes are never stored. We compute them only inside the oracl
 
 ## Conversion
 
-- **Import** from `.sm` / `.ssc`: each simfile becomes one `song.snt.yaml`. Song-level tags and global timing become the top-level keys and `timing`; each `#NOTES` / `#NOTEDATA` section becomes one entry in `charts`, and `.ssc` per-chart timing becomes that chart's `timing` override. Encodings are detected (UTF-8 → Shift-JIS → Latin-1) and every quirk handled is recorded as an import diagnostic.
+- **Import** from `.sm` / `.ssc`: each simfile becomes one `song.snt.yaml`. Song-level tags and global timing become the top-level keys and `timing`, and the song's `#OFFSET` becomes `timing.offset` unchanged (same sign); each `#NOTES` / `#NOTEDATA` section becomes one entry in `charts`, and `.ssc` per-chart timing becomes that chart's `timing` override, with the chart's `#OFFSET` as its `offset`. A split-timing chart without its own `#OFFSET` gets the song's `#OFFSET` written into its override, as ITGmania does when it loads the chart, so the override stays complete. Encodings are detected (UTF-8 → Shift-JIS → Latin-1) and every quirk handled is recorded as an import diagnostic.
 - **Difficulties on import:** `Beginner` … `Challenge` map to the matching native slot. Each `Edit` chart becomes a `custom` chart, keeps its description as `description`, and gets an `id` derived from that description:
   1. Normalise to NFKD, drop combining marks, and lowercase.
   2. Replace every run of characters other than `a`–`z` and `0`–`9` with one `-`, and trim `-` from both ends.
