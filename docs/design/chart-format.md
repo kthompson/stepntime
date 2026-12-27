@@ -2,6 +2,95 @@
 
 - **Status:** Draft. The schema lands with M0; field names may still change until version 1 is frozen.
 - **Decisions:** [ADR-0005](/adr/0005-native-chart-format-yaml) (YAML), [ADR-0006](/adr/0006-rational-beat-positions) (rational beats).
+- **Terms:** see the [glossary](/guide/glossary).
+
+## Concepts
+
+This section explains the vocabulary for readers who have never used StepMania. The rest of the page assumes it.
+
+### Packs, songs and charts
+
+```
+Pack "Example Pack"                    a folder of songs
+└── Song "Example Song"                audio, art, metadata, timing
+    ├── Chart  dance-single  Easy       meter 4
+    ├── Chart  dance-single  Challenge  meter 12
+    └── Chart  dance-double  Hard       meter 10
+```
+
+- A **[pack](/guide/glossary#pack)** is a folder of songs released together, usually by one group of authors. It is the unit players download and install.
+- A **[song](/guide/glossary#song)** is one piece of music plus everything shared by its charts: the audio file, banner and background art, title and artist, and normally the **timing** (where the beats fall in the audio).
+- A **[chart](/guide/glossary#chart)** is one playable sequence of steps for a song, written for one [steps type](#steps-type-and-columns) at one [difficulty](#difficulty-and-meter). It is what you actually play. StepMania calls a chart `Steps`; players also say "stepchart" or "difficulty".
+
+A song usually has several charts (Easy, Medium, Hard and so on) that all play over the same audio and, in most cases, the same timing. A chart can carry its own timing instead ([split timing](/guide/glossary#split-timing)); this is rare and mostly used when a chart wants different stops or scroll effects.
+
+### Steps type and columns
+
+The **[steps type](/guide/glossary#steps-type)** says which game and pad layout a chart is for, which fixes its number of **[columns](/guide/glossary#column)** (one per arrow or panel). v1 supports two:
+
+| Steps type | Columns | Played on |
+|---|---:|---|
+| `dance-single` | 4 (left, down, up, right) | one pad |
+| `dance-double` | 8 (two sets of 4) | both pads, by one player |
+
+### Difficulty and meter
+
+These are two different things:
+
+- **[Difficulty](/guide/glossary#difficulty)** is a named *slot*: `beginner`, `easy`, `medium`, `hard`, `challenge` or `edit`. Each song normally has at most one chart per slot and steps type; `edit` is for extra charts.
+- **[Meter](/guide/glossary#meter)** is the chart author's numeric *rating* of how hard the chart is (for example 1–20 in ITG-style content). A "Hard 9" and a "Challenge 9" are both rated 9 but sit in different slots.
+
+### Beats and timing
+
+Notes are not placed in seconds. They are placed in **[beats](/guide/glossary#beat)** of the music, and the song's **[timing data](/guide/glossary#timing-data)** turns beats into seconds:
+
+- **[Offset](/guide/glossary#offset)**: the time in seconds of beat 0 relative to the start of the audio file.
+- **[BPMs](/guide/glossary#bpm)**: the tempo, which may change at given beats.
+- **[Stops](/guide/glossary#stop)** and **[delays](/guide/glossary#delay)**: pauses in the scrolling, measured in seconds. A stop pauses *after* the note at its beat; a delay pauses *before* it.
+- **[Warps](/guide/glossary#warp)**: jump instantly over a range of beats.
+- Other segments (scroll speed, labels, time signatures and so on) are listed under [Timing segments](#timing-segments).
+
+Four beats make a **[measure](/guide/glossary#measure)**. Within a measure, notes sit on rows; a measure split into 16 rows holds 16th notes, one split into 12 rows holds triplets (12th notes), and so on.
+
+**Why rational beats?** StepMania stores notes on a grid of 48 positions per beat, which can't represent some rhythms exactly (a 20th note is 1/5 of a beat, and 48 isn't divisible by 5). It also stores timing segments as floating-point numbers, which round. We store every position as an exact fraction such as `"64+1/2"` (beat 64.5), so editing, hashing and converting never lose precision ([ADR-0006](/adr/0006-rational-beat-positions)).
+
+### Note types in v1
+
+| Note | What the player does |
+|---|---|
+| [Tap](/guide/glossary#tap) | Step on the panel at the right time. |
+| [Hold](/guide/glossary#hold) | Step and keep the panel held until the tail. |
+| [Roll](/guide/glossary#roll) | Like a hold, but the panel must be tapped repeatedly until the tail. |
+| [Mine](/guide/glossary#mine) | Avoid: stepping on (or holding) the panel when it passes costs points. |
+| [Lift](/guide/glossary#lift) | Release the panel at the right time. |
+| [Fake](/guide/glossary#fake) | Drawn, but never judged. |
+
+### A small example
+
+The chart example [below](#charts-slug-snt-yaml) has two measures of four rows each, so each row is one beat apart:
+
+| Beat | Column 1 | Column 2 | Column 3 | Column 4 |
+|---:|---|---|---|---|
+| 0 | tap | | | |
+| 1 | | tap | | |
+| 2 | | | tap | |
+| 3 | | | | tap |
+| 4 | hold starts | | | |
+| 6 | hold ends | | | |
+| 7 | | mine | | |
+
+### How this maps to `.sm` and `.ssc`
+
+StepMania songs are stored as **[simfiles](/guide/glossary#simfile)**: one `.sm` or `.ssc` text file per song directory, holding the song metadata, its timing and all of its charts. `.ssc` is the newer format and allows per-chart timing; `.sm` has only song-wide timing.
+
+| StepMania | Native format |
+|---|---|
+| Song group folder | Pack folder plus `pack.snt.yaml` |
+| `.sm` / `.ssc` song header and timing tags | `song.snt.yaml` |
+| One `#NOTES` (`.sm`) or `#NOTEDATA` (`.ssc`) section | One `charts/<slug>.snt.yaml` file |
+| Note rows at 48 positions per beat, float beats | Rows at any count per measure, rational beats |
+
+See [Conversion](#conversion) for the import and export rules.
 
 ## File layout
 
