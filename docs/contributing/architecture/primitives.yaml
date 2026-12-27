@@ -48,7 +48,7 @@ primitives:
   - id: chart-format-spec
     group: format
     name: Chart format spec & JSON Schemas
-    status: planned
+    status: active
     summary: Versioned spec of pack and song files (one per song, holding every chart) and the JSON Schemas at schemas/v{N}/.
     code:
       - schemas/

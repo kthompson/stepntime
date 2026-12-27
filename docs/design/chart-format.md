@@ -113,7 +113,7 @@ Native files are YAML 1.2, restricted to:
 - block-style maps and sequences only (**no flow style** `{}` / `[]`);
 - **no** anchors, aliases, tags, merge keys, or multiple documents;
 - UTF-8 without BOM, LF line endings, final newline;
-- **always-quoted strings** for free text, paths, decimals and rational beats. Unquoted scalars are allowed only for integers (`version`, `meter`), booleans (`true`/`false`) and `null`;
+- **always-quoted strings** for free text, paths, decimals and rational beats. Unquoted scalars are allowed only for integers (`version`, `meter`) and booleans (`true`/`false`). `null` isn't used: a missing value is a missing key (see [Required and optional fields](#required-and-optional-fields));
 - comments are allowed when hand-editing; the canonical writer drops them.
 
 A file that breaks these rules is rejected by the linter before schema validation.
@@ -128,6 +128,15 @@ A file that breaks these rules is rejected by the linter before schema validatio
 
 The canonical writer emits the shortest exact form of each value. Decimals keep the source's digits; trailing zeros are significant only for display.
 
+## Required and optional fields
+
+- A field is **optional** when it has a sensible default. Leaving it out means "use the default". Only fields with no sensible default, the song's identity and content, are **required**.
+- `null` is never a value. "No banner" or "no chart timing override" is written by leaving the key out.
+- The canonical writer omits every optional field that equals its default (Decimals are compared by value, so `"1.000"` equals a default of `"1"`), and omits a map that is left empty.
+- The examples below are in canonical form, so fields at their default don't appear in them.
+
+Each file's fields are listed with the file. A field of a map that is itself optional applies only when the map is present.
+
 ## `pack.snt.yaml`
 
 ```yaml
@@ -137,6 +146,15 @@ credit: "Example Pack Authors"
 syncBias: "itg"   # "itg" | "none"
 ```
 
+| Field | Type | Required | Default |
+|---|---|---|---|
+| `version` | integer | yes | |
+| `name` | string | no | the pack directory name |
+| `credit` | string | no | `""` |
+| `syncBias` | `"itg"` &#124; `"none"` | no | `"none"` |
+
+The default `syncBias` is what a pack file without the key means. Which value the importer writes for an imported pack is a separate question ([#6](https://github.com/kthompson/stepntime/issues/6)).
+
 `syncBias` says which sync convention the pack's charts follow:
 
 | Value | Meaning | Added to every chart's effective offset at load |
@@ -144,7 +162,7 @@ syncBias: "itg"   # "itg" | "none"
 | `"itg"` | The pack follows the historical ITG sync convention. | −0.009 s |
 | `"none"` | The pack is synced to the audio (null sync). | 0 |
 
-A chart's effective offset is the `timing.offset` of its effective timing: its `timing` override's `offset`, or the song's `timing.offset` when the override is `null`. The value is added the way ITGmania adds it to `#OFFSET`, so −0.009 s moves beat 0, and so every note, 9 ms **later** relative to the audio. This normalises an ITG-synced pack to null sync. This matches ITGmania, where a pack whose `Pack.ini` has `SyncOffset=ITG` gets a group offset of −0.009 s that is added to the song offset (`SyncOffset=NULL` gets 0).
+A chart's effective offset is the `timing.offset` of its effective timing: its `timing` override's `offset`, or the song's `timing.offset` when the chart has no override. The value is added the way ITGmania adds it to `#OFFSET`, so −0.009 s moves beat 0, and so every note, 9 ms **later** relative to the audio. This normalises an ITG-synced pack to null sync. This matches ITGmania, where a pack whose `Pack.ini` has `SyncOffset=ITG` gets a group offset of −0.009 s that is added to the song offset (`SyncOffset=NULL` gets 0).
 
 The sync bias is applied at load time; it is never baked into charts, and it isn't part of the [chart identity](#chart-identity).
 
@@ -157,7 +175,6 @@ subtitle: "(Extended Mix)"
 artist: "Example Artist"
 transliteration:
   title: "Example Song"
-  subtitle: ""
   artist: "Example Artist"
 genre: "Trance"
 credit: "Simfile author"
@@ -165,10 +182,8 @@ assets:
   music: "music.ogg"
   banner: "banner.png"
   background: "bg.png"
-  jacket: null
 preview:
   start: "45.120"
-  length: "12.000"
 timing:
   offset: "-0.009"
   bpms:
@@ -186,19 +201,13 @@ timing:
 backgroundChanges:
   - beat: "0"
     file: "bg.mp4"
-    rate: "1.000"
-    transition: ""
-    effect: ""
 fingerprint:
-  chromaprint: null
   durationSeconds: "123.456"
 charts:
   - stepsType: "dance-single"
     difficulty: "challenge"
     meter: 12
-    description: ""
     credit: "Chart author"
-    timing: null
     notes: |
       1000
       0100
@@ -212,9 +221,7 @@ charts:
   - stepsType: "dance-single"
     difficulty: "easy"
     meter: 4
-    description: ""
     credit: "Another chart author"
-    timing: null
     notes: |
       1000
       0000
@@ -226,7 +233,6 @@ charts:
     meter: 14
     description: "Marathon Mix"
     credit: "Guest chart author"
-    timing: null
     notes: |
       1001
       0110
@@ -236,13 +242,39 @@ charts:
 
 The top-level keys describe the song and are shared by every chart. The top-level `credit` is the simfile's author; each chart has its own `credit`.
 
+| Field | Type | Required | Default |
+|---|---|---|---|
+| `version` | integer | yes | |
+| `title` | string | no | the song directory name |
+| `subtitle`, `artist`, `genre`, `credit` | string | no | `""` |
+| `transliteration` | map | no | no transliterations |
+| `transliteration.title`, `.subtitle`, `.artist` | string | no | `""`: not transliterated, so the original is shown |
+| `assets` | map | yes | |
+| `assets.music` | Path | yes | |
+| `assets.banner`, `.background`, `.jacket` | Path | no | none: the song has no such file |
+| `preview` | map | no | the game picks the preview |
+| `preview.start` | Decimal (seconds) | yes | |
+| `preview.length` | Decimal (seconds) | no | `"12"` |
+| `timing` | [timing map](#timing-segments) | yes | |
+| `backgroundChanges` | list | no | none |
+| `backgroundChanges[].beat` | Beat | yes | |
+| `backgroundChanges[].file` | Path | yes | |
+| `backgroundChanges[].rate` | Decimal | no | `"1"` |
+| `backgroundChanges[].transition`, `.effect` | string | no | `""` |
+| `fingerprint` | map | no | not computed |
+| `fingerprint.chromaprint` | string | no | not computed |
+| `fingerprint.durationSeconds` | Decimal | no | unknown |
+| `charts` | list of [charts](#charts) | no | none |
+
+The `title` default matches StepMania, which shows the folder name for a song without a `#TITLE`. The `preview.length` default matches StepMania's default sample length.
+
 ### Timing segments
 
-A **timing map** is the value of the song's `timing` and of every non-null chart `timing` override. It has the same shape in both places: a required `offset` plus the segment lists below.
+A **timing map** is the value of the song's `timing` and of every chart `timing` override. It has the same shape in both places: a required `offset` plus the segment lists below, each optional.
 
 - `offset` (Decimal, required): the song's offset, with StepMania's `#OFFSET` sign. Beat 0 is at **−offset** seconds from the start of the audio, so `"-0.009"` puts beat 0 at 0.009 s into the audio, and `"0.100"` puts it 0.1 s *before* the audio starts.
 
-Empty segment lists are omitted (an absent key means "no segments"), which keeps flow-style `[]` out of the format. A song with no segments still has a `timing` map holding its `offset`. Segments within a list are sorted by beat.
+Empty segment lists are omitted (an absent key means "no segments"), which keeps flow-style `[]` out of the format. A song with no segments still has a `timing` map holding its `offset`. Segments within a list are sorted by beat. Every field of a segment is required.
 
 Every segment type is classified as in or out of the [chart identity](#chart-identity). A new segment type must be given a value in the *In `chartId`* column when it is added.
 
@@ -271,8 +303,18 @@ Semantics follow ITGmania's `TimingData` exactly; the oracle tests ([ADR-0007](/
 - `id`: required when `difficulty` is `custom`, and not allowed otherwise. A slug of lowercase ASCII letters and digits in hyphen-separated groups, at most 64 characters: `^[a-z0-9]+(-[a-z0-9]+)*$`. It is set when the chart is created or imported and is never re-derived, so changing the `description` doesn't change it.
 - `meter`: the chart author's numeric rating.
 - `description` and `credit`: free text; `credit` is this chart's author.
-- `timing`: `null` to use the song's timing, or a [timing map](#timing-segments) to override it, matching SSC split timing. An override is complete, including its own `offset`: nothing is inherited from the song's `timing`.
+- `timing`: a [timing map](#timing-segments) that overrides the song's timing, matching SSC split timing. Leave it out to use the song's timing. An override is complete, including its own `offset`: nothing is inherited from the song's `timing`.
 - `notes`: the [note block](#note-block).
+
+| Field | Type | Required | Default |
+|---|---|---|---|
+| `stepsType` | `dance-single` &#124; `dance-double` | yes | |
+| `difficulty` | see above | yes | |
+| `id` | slug | when `difficulty` is `custom`; not allowed otherwise | |
+| `meter` | integer | yes | |
+| `description`, `credit` | string | no | `""` |
+| `timing` | timing map | no | the song's `timing` |
+| `notes` | note block | yes | |
 
 Within a song, a chart is keyed by `stepsType` + `difficulty`, plus `id` for `custom` charts, and the key must be unique. So a song has at most one `dance-single` `hard` chart, but any number of `dance-single` `custom` charts with different ids. The canonical writer sorts charts by steps type (in the order listed above), then by difficulty (in the order listed), then custom charts by `id` (ASCII order).
 
@@ -303,7 +345,7 @@ Keysounds (`K`, `[n]`) and attacks (`A`) are not part of v1. New note types will
 
 - `stepsType`;
 - the canonical note block;
-- the effective timing: the chart's `timing` override, or the song's `timing` when the override is `null`. Of that timing map, `chartId` includes the `offset` and every segment list marked *in `chartId`* in [Timing segments](#timing-segments); `timeSignatures` and `labels` are excluded.
+- the effective timing: the chart's `timing` override, or the song's `timing` when the chart has none. Of that timing map, `chartId` includes the `offset` and every segment list marked *in `chartId`* in [Timing segments](#timing-segments); `timeSignatures` and `labels` are excluded.
 
 Anything that changes when notes are judged, how they scroll, or how combo and fakes behave changes `chartId`. Editing a section label or a time signature doesn't, so it doesn't fork the leaderboards of the charts that use that timing.
 
@@ -317,7 +359,7 @@ GrooveStats chart hashes are never stored. We compute them only inside the oracl
 
 ## Versioning
 
-- Every file carries an integer `version`. JSON Schemas live at `schemas/v{N}/`.
+- Every file carries an integer `version`. JSON Schemas (draft 2020-12) live at `schemas/v{N}/`. Version 1 has [`pack.schema.json`](https://github.com/kthompson/stepntime/blob/main/schemas/v1/pack.schema.json) and [`song.schema.json`](https://github.com/kthompson/stepntime/blob/main/schemas/v1/song.schema.json). They run after the [YAML subset](#yaml-subset) lint and check structure and value forms; checks they can't express (reduced fractions, sorted segments, unique chart keys, note-block rows and columns) stay in the linter.
 - Readers accept every version ≤ current and migrate it forward in memory. Writers always emit the current version.
 - Keys prefixed with `x-` are extensions: preserved on round-trip, ignored by the game. Any other unknown key is a validation error.
 

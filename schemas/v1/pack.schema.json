@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Step n Time pack file (pack.snt.yaml), version 1",
+  "description": "Pack metadata and sync bias. See docs/design/chart-format.md#pack-snt-yaml. An absent optional field means its default; the canonical writer omits fields equal to their default.",
+  "type": "object",
+  "required": ["version"],
+  "properties": {
+    "version": { "const": 1 },
+    "name": {
+      "description": "Defaults to the pack directory name.",
+      "type": "string"
+    },
+    "credit": { "type": "string", "default": "" },
+    "syncBias": { "enum": ["itg", "none"], "default": "none" }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}
