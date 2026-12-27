@@ -1,0 +1,145 @@
+// StepNTime fixture: .sm global timing with BPM changes, stops and a
+// negative stop (the legacy .sm warp idiom).
+// Self-authored; licensed Apache-2.0 OR MIT with the rest of the repo.
+#TITLE:02 SM Gimmicks;
+#SUBTITLE:BPM changes and stops;
+#ARTIST:StepNTime Fixtures;
+#GENRE:Fixture;
+#CREDIT:StepNTime;
+#MUSIC:silence.ogg;
+#OFFSET:-0.050;
+#SAMPLESTART:0.000;
+#SAMPLELENGTH:4.000;
+#SELECTABLE:YES;
+#DISPLAYBPM:90.000:240.000;
+#BPMS:0.000=120.000,
+8.000=180.000,
+16.000=90.000,
+24.000=240.000,
+32.000=120.000
+;
+#STOPS:4.000=0.500,
+12.000=0.250,
+20.000=-0.250,
+28.500=1.000
+;
+
+//---------------dance-single - Hard----------------
+// Notes sit on every stop, the negative stop and each BPM change.
+#NOTES:
+     dance-single:
+     StepNTime:
+     Hard:
+     6:
+     0.000,0.000,0.000,0.000,0.000:
+1000
+0100
+0010
+0001
+,
+1000
+0100
+0010
+0001
+,
+1001
+0110
+1001
+0110
+,
+1000
+0100
+0010
+0001
+,
+1000
+0000
+0100
+0000
+0010
+0000
+0001
+0000
+,
+1100
+0011
+1100
+0011
+,
+1000
+0100
+0010
+0001
+,
+1000
+0100
+0000
+0000
+0010
+0000
+0001
+0000
+,
+1001
+0000
+0110
+0000
+,
+2000
+0000
+3000
+0000
+;
+
+//---------------dance-single - Easy----------------
+#NOTES:
+     dance-single:
+     StepNTime:
+     Easy:
+     3:
+     0.000,0.000,0.000,0.000,0.000:
+1000
+0000
+0000
+0000
+,
+1000
+0000
+0000
+0000
+,
+0100
+0000
+0000
+0000
+,
+0100
+0000
+0000
+0000
+,
+0010
+0000
+0000
+0000
+,
+0010
+0000
+0000
+0000
+,
+0001
+0000
+0000
+0000
+,
+0001
+0000
+0000
+0000
+,
+1001
+0000
+0000
+0000
+;

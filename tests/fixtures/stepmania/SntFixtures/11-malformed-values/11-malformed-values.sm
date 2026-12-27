@@ -1,0 +1,69 @@
+// StepNTime fixture (malformed): bad timing entries, padded values, legacy
+// difficulty names, a non-numeric meter and broken note rows.
+// Self-authored; licensed Apache-2.0 OR MIT with the rest of the repo.
+#TITLE:11 Malformed Values;
+#SUBTITLE:bad entries;
+#ARTIST:StepNTime Fixtures;
+#GENRE:Fixture;
+#CREDIT:StepNTime;
+#MUSIC:silence.ogg;
+#OFFSET:  -0.020  ;
+#SAMPLESTART:0.000;
+#SAMPLELENGTH:4.000;
+#SELECTABLE:YES;
+#BPMS:0.000=120.000,junk,8.000=,
+  16.000 = 140.000 ,
+;
+#STOPS:4.000=0.250,,;
+
+//---------------dance-single - Trick (legacy name for Medium)----------------
+// Rows that are too short or too long, an empty measure, an unknown note
+// character, a hold head with no tail, a tail with no head, blank lines,
+// indentation and a trailing comma before the closing ';'.
+#NOTES:
+     dance-single:
+     StepNTime:
+     Trick:
+     abc:
+     :
+1000
+010
+00100
+0001
+,
+,
+  1000
+0Q00
+
+0010
+0001
+,
+2000
+0000
+0000
+0000
+,
+0300
+0000
+1000
+0000
+,
+;
+
+//---------------dance-single - Heavy (legacy name for Hard)----------------
+#NOTES:
+     dance-single:
+     StepNTime:
+     Heavy:
+     7:
+     0.000,0.000,0.000,0.000,0.000:
+1000
+0100
+0010
+0001
+,
+1001
+0110
+1001
+0110
+;

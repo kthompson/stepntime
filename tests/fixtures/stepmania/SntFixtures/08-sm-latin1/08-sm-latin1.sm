@@ -1,0 +1,40 @@
+// StepNTime fixture: title, subtitle and artist are Latin-1 (ISO-8859-1) encoded (not UTF-8).
+// Self-authored; licensed Apache-2.0 OR MIT with the rest of the repo.
+#TITLE:08 Café Façade;
+#SUBTITLE:Ñandú über Ålesund;
+#ARTIST:Señor Pâté;
+#TITLETRANSLIT:08 Cafe Facade;
+#SUBTITLETRANSLIT:Nandu uber Alesund;
+#ARTISTTRANSLIT:Senor Pate;
+#GENRE:Fixture;
+#CREDIT:StepNTime;
+#MUSIC:silence.ogg;
+#OFFSET:0.000;
+#SAMPLESTART:0.000;
+#SAMPLELENGTH:4.000;
+#SELECTABLE:YES;
+#BPMS:0.000=150.000;
+#STOPS:;
+
+//---------------dance-single - Medium----------------
+#NOTES:
+     dance-single:
+     StepNTime:
+     Medium:
+     4:
+     0.000,0.000,0.000,0.000,0.000:
+1000
+0100
+0010
+0001
+,
+1001
+0000
+0110
+0000
+,
+2000
+0000
+3000
+0000
+;

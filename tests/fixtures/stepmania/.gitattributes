@@ -1,0 +1,4 @@
+# Fixtures are byte-exact inputs: keep encodings, BOMs and line endings as committed.
+SntFixtures/** -text -diff
+SntFixtures/**/*.sm diff
+SntFixtures/**/*.ssc diff

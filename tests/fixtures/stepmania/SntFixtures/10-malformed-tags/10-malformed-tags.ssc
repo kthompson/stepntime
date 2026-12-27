@@ -1,0 +1,63 @@
+﻿// StepNTime fixture (malformed): UTF-8 BOM, CRLF line endings, unknown,
+// duplicate, lowercase and value-less tags, indented tags, inline comments
+// and stray text between tags.
+// Self-authored; licensed Apache-2.0 OR MIT with the rest of the repo.
+#VERSION:0.83;
+#TITLE:10 Wrong Title;
+#TITLE:10 Malformed Tags;
+#subtitle:lowercase tag name;
+  #ARTIST:StepNTime Fixtures; // indented tag with a trailing comment
+#GENRE:Fixture;
+#CREDIT:StepNTime;
+#NOTAREALTAG:should be ignored;
+#ANOTHERUNKNOWN;
+this line is stray text outside any tag
+#MUSIC:silence.ogg;
+#OFFSET:;
+#SAMPLESTART:0.000;
+#SAMPLELENGTH:4.000;
+#SELECTABLE;
+#BPMS:0.000=110.000 // comment inside a value
+;
+#STOPS:;
+#DELAYS:;
+#WARPS:;
+#TIMESIGNATURES:0.000=4=4
+;
+#TICKCOUNTS:0.000=4
+;
+#COMBOS:0.000=1
+;
+#SPEEDS:0.000=1.000=0.000=0
+;
+#SCROLLS:0.000=1.000
+;
+#FAKES:;
+#LABELS:0.000=Song start
+;
+#BGCHANGES:;
+#FGCHANGES:;
+#KEYSOUNDS:;
+#ATTACKS:;
+
+//---------------dance-single - Medium----------------
+#NOTEDATA:;
+#CHARTNAME:;
+#STEPSTYPE:dance-single;
+#DESCRIPTION:;
+#CHARTSTYLE:;
+#DIFFICULTY:Medium;
+#METER:4;
+#RADARVALUES:;
+#CREDIT:StepNTime;
+#NOTES:
+1000 // first measure
+0100
+0010
+0001
+, // measure separator with a comment
+1001
+0000
+0110
+0000
+;

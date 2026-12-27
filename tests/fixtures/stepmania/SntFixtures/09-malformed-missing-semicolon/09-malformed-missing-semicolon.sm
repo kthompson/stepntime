@@ -1,0 +1,50 @@
+// StepNTime fixture (malformed): several tags are missing their closing ';'.
+// StepMania ends a value at the next line that starts with '#', and the last
+// #NOTES value at end of file.
+// Self-authored; licensed Apache-2.0 OR MIT with the rest of the repo.
+#TITLE:09 Malformed Missing Semicolon;
+#SUBTITLE:unterminated tags
+#ARTIST:StepNTime Fixtures
+#GENRE:Fixture;
+#CREDIT:StepNTime;
+#MUSIC:silence.ogg;
+#OFFSET:0.000
+#SAMPLESTART:0.000;
+#SAMPLELENGTH:4.000;
+#SELECTABLE:YES;
+#BPMS:0.000=130.000
+#STOPS:;
+
+//---------------dance-single - Medium----------------
+#NOTES:
+     dance-single:
+     StepNTime:
+     Medium:
+     4:
+     0.000,0.000,0.000,0.000,0.000:
+1000
+0100
+0010
+0001
+,
+1001
+0110
+1001
+0110
+
+//---------------dance-single - Hard----------------
+#NOTES:
+     dance-single:
+     StepNTime:
+     Hard:
+     6:
+     0.000,0.000,0.000,0.000,0.000:
+1000
+0100
+0010
+0001
+,
+2000
+0000
+3000
+0000
