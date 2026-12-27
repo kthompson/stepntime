@@ -1,0 +1,172 @@
+// StepNTime fixture: plain .sm, constant BPM, every v1 note type.
+// Self-authored; licensed Apache-2.0 OR MIT with the rest of the repo.
+#TITLE:01 SM Basic;
+#SUBTITLE:constant BPM;
+#ARTIST:StepNTime Fixtures;
+#TITLETRANSLIT:;
+#SUBTITLETRANSLIT:;
+#ARTISTTRANSLIT:;
+#GENRE:Fixture;
+#CREDIT:StepNTime;
+#BANNER:;
+#BACKGROUND:;
+#LYRICSPATH:;
+#CDTITLE:;
+#MUSIC:silence.ogg;
+#OFFSET:0.000;
+#SAMPLESTART:0.000;
+#SAMPLELENGTH:4.000;
+#SELECTABLE:YES;
+#DISPLAYBPM:120.000;
+#BPMS:0.000=120.000;
+#STOPS:;
+#BGCHANGES:;
+#KEYSOUNDS:;
+#ATTACKS:;
+
+//---------------dance-single - Beginner----------------
+#NOTES:
+     dance-single:
+     StepNTime:
+     Beginner:
+     1:
+     0.000,0.000,0.000,0.000,0.000:
+1000
+0000
+0100
+0000
+,
+0010
+0000
+0001
+0000
+;
+
+//---------------dance-single - Easy----------------
+#NOTES:
+     dance-single:
+     StepNTime:
+     Easy:
+     2:
+     0.000,0.000,0.000,0.000,0.000:
+1000
+0100
+0010
+0001
+,
+2000
+0000
+3000
+0000
+;
+
+//---------------dance-single - Medium----------------
+#NOTES:
+     dance-single:
+     StepNTime:
+     Medium:
+     4:
+     0.000,0.000,0.000,0.000,0.000:
+1000
+0100
+0010
+0001
+,
+2000
+0400
+3000
+0300
+,
+M00M
+0110
+L00L
+0FF0
+;
+
+//---------------dance-single - Hard----------------
+// Taps, holds, rolls, mines, lifts and fakes, with jumps and 8th/16th snaps.
+#NOTES:
+     dance-single:
+     StepNTime:
+     Hard:
+     7:
+     0.000,0.000,0.000,0.000,0.000:
+1000
+0001
+0100
+0010
+1001
+0000
+0110
+0000
+,
+2004
+0000
+0000
+0000
+0000
+0000
+0000
+0000
+3003
+0000
+M00M
+0000
+1010
+0101
+1010
+0101
+,
+L000
+0L00
+00L0
+000L
+F000
+0F00
+00F0
+000F
+,
+0000
+0000
+0000
+0000
+;
+
+//---------------dance-single - Challenge----------------
+#NOTES:
+     dance-single:
+     StepNTime:
+     Challenge:
+     9:
+     0.000,0.000,0.000,0.000,0.000:
+1001
+0110
+2002
+0000
+3003
+M11M
+4000
+3000
+,
+0400
+0300
+0040
+0030
+L00F
+F00L
+0LF0
+0FL0
+;
+
+//---------------dance-single - Edit----------------
+#NOTES:
+     dance-single:
+     StepNTime:
+     Edit:
+     5:
+     0.000,0.000,0.000,0.000,0.000:
+1111
+0000
+MMMM
+0000
+;
