@@ -16,6 +16,7 @@ const adrs: [string, string][] = [
   ['0012-docs-vitepress', 'Docs site with VitePress'],
   ['0013-noteskin-converter', 'Noteskins via converter'],
   ['0014-typescript-tooling', 'TypeScript tooling'],
+  ['0015-one-file-per-song', 'One file per song'],
 ]
 
 export default defineConfig({

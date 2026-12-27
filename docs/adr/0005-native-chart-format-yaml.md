@@ -1,6 +1,6 @@
 # ADR-0005: Native chart format: strict-subset YAML
 
-- **Status:** Accepted
+- **Status:** Accepted; file layout amended by [ADR-0015](./0015-one-file-per-song)
 - **Date:** 2026-12-26
 
 ## Context

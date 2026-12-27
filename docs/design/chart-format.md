@@ -1,7 +1,7 @@
 # Native chart format (draft, v1)
 
 - **Status:** Draft. The schema lands with M0; field names may still change until version 1 is frozen.
-- **Decisions:** [ADR-0005](/adr/0005-native-chart-format-yaml) (YAML), [ADR-0006](/adr/0006-rational-beat-positions) (rational beats).
+- **Decisions:** [ADR-0005](/adr/0005-native-chart-format-yaml) (YAML), [ADR-0006](/adr/0006-rational-beat-positions) (rational beats), [ADR-0015](/adr/0015-one-file-per-song) (one file per song).
 - **Terms:** see the [glossary](/guide/glossary).
 
 ## Concepts
@@ -11,16 +11,16 @@ This section explains the vocabulary for readers who have never used StepMania. 
 ### Packs, songs and charts
 
 ```
-Pack "Example Pack"                    a folder of songs
-└── Song "Example Song"                audio, art, metadata, timing
+Pack "Example Pack"                       a folder of songs
+└── Song "Example Song"                   song.snt.yaml: metadata, assets, timing, every chart
     ├── Chart  dance-single  Easy       meter 4
     ├── Chart  dance-single  Challenge  meter 12
     └── Chart  dance-double  Hard       meter 10
 ```
 
 - A **[pack](/guide/glossary#pack)** is a folder of songs released together, usually by one group of authors. It is the unit players download and install.
-- A **[song](/guide/glossary#song)** is one piece of music plus everything shared by its charts: the audio file, banner and background art, title and artist, and normally the **timing** (where the beats fall in the audio).
-- A **[chart](/guide/glossary#chart)** is one playable sequence of steps for a song, written for one [steps type](#steps-type-and-columns) at one [difficulty](#difficulty-and-meter). It is what you actually play. StepMania calls a chart `Steps`; players also say "stepchart" or "difficulty".
+- A **[song](/guide/glossary#song)** is one piece of music. Its one native file, `song.snt.yaml`, holds everything about it: title and artist, the paths to its audio and art, the **timing** (where the beats fall in the audio), and every chart. It plays the role of a StepMania `.ssc` file.
+- A **[chart](/guide/glossary#chart)** is one playable sequence of steps inside the song file, written for one [steps type](#steps-type-and-columns) at one [difficulty](#difficulty-and-meter). It is what you actually play. StepMania calls a chart `Steps`; players also say "stepchart" or "difficulty".
 
 A song usually has several charts (Easy, Medium, Hard and so on) that all play over the same audio and, in most cases, the same timing. A chart can carry its own timing instead ([split timing](/guide/glossary#split-timing)); this is rare and mostly used when a chart wants different stops or scroll effects.
 
@@ -37,7 +37,7 @@ The **[steps type](/guide/glossary#steps-type)** says which game and pad layout 
 
 These are two different things:
 
-- **[Difficulty](/guide/glossary#difficulty)** is a named *slot*: `beginner`, `easy`, `medium`, `hard`, `challenge` or `edit`. Each song normally has at most one chart per slot and steps type; `edit` is for extra charts.
+- **[Difficulty](/guide/glossary#difficulty)** is a named *slot*: `beginner`, `easy`, `medium`, `hard`, `challenge` or `edit`. Within a song, a chart is identified by its steps type and difficulty, so there is at most one chart per pair; `edit` is for extra charts, which also need an edit key to tell them apart (not yet decided, [#2](https://github.com/kthompson/stepntime/issues/2)).
 - **[Meter](/guide/glossary#meter)** is the chart author's numeric *rating* of how hard the chart is (for example 1–20 in ITG-style content). A "Hard 9" and a "Challenge 9" are both rated 9 but sit in different slots.
 
 ### Beats and timing
@@ -67,7 +67,7 @@ Four beats make a **[measure](/guide/glossary#measure)**. Within a measure, note
 
 ### A small example
 
-The chart example [below](#charts-slug-snt-yaml) has two measures of four rows each, so each row is one beat apart:
+The first chart in the [song example](#song-snt-yaml) has two measures of four rows each, so each row is one beat apart:
 
 | Beat | Column 1 | Column 2 | Column 3 | Column 4 |
 |---:|---|---|---|---|
@@ -81,13 +81,14 @@ The chart example [below](#charts-slug-snt-yaml) has two measures of four rows e
 
 ### How this maps to `.sm` and `.ssc`
 
-StepMania songs are stored as **[simfiles](/guide/glossary#simfile)**: one `.sm` or `.ssc` text file per song directory, holding the song metadata, its timing and all of its charts. `.ssc` is the newer format and allows per-chart timing; `.sm` has only song-wide timing.
+StepMania songs are stored as **[simfiles](/guide/glossary#simfile)**: one `.sm` or `.ssc` text file per song directory, holding the song metadata, its timing and all of its charts. `.ssc` is the newer format and allows per-chart timing; `.sm` has only song-wide timing. The native song file has the same scope: one file per song.
 
 | StepMania | Native format |
 |---|---|
 | Song group folder | Pack folder plus `pack.snt.yaml` |
-| `.sm` / `.ssc` song header and timing tags | `song.snt.yaml` |
-| One `#NOTES` (`.sm`) or `#NOTEDATA` (`.ssc`) section | One `charts/<slug>.snt.yaml` file |
+| One `.sm` / `.ssc` file | One `song.snt.yaml` file |
+| Song header and timing tags | Top-level keys of `song.snt.yaml` |
+| One `#NOTES` (`.sm`) or `#NOTEDATA` (`.ssc`) section | One entry in `charts` |
 | Note rows at 48 positions per beat, float beats | Rows at any count per measure, rational beats |
 
 See [Conversion](#conversion) for the import and export rules.
@@ -99,13 +100,11 @@ Songs/
   <Pack>/
     pack.snt.yaml                 # pack metadata, sync bias
     <Song>/
-      song.snt.yaml               # song metadata, assets, song timing, fingerprint
-      charts/
-        <slug>.snt.yaml           # one file per chart
+      song.snt.yaml               # song metadata, assets, song timing, fingerprint, every chart
       music.ogg  banner.png  bg.png  bg.mp4 ...
 ```
 
-Charts are separate files so the registry can version and share a chart without its audio or song assets. `<slug>` is derived from steps type and difficulty (such as `dance-single-challenge`) and must be unique within the song.
+Each song directory has exactly one native file, so a song can be imported, exported, edited and shared as a single file, without its audio or other assets ([ADR-0015](/adr/0015-one-file-per-song)).
 
 ## YAML subset
 
@@ -184,7 +183,37 @@ backgroundChanges:
 fingerprint:
   chromaprint: null
   durationSeconds: "123.456"
+charts:
+  - stepsType: "dance-single"
+    difficulty: "challenge"
+    meter: 12
+    description: ""
+    credit: "Chart author"
+    timing: null
+    notes: |
+      1000
+      0100
+      0010
+      0001
+      ,
+      2000
+      0000
+      3000
+      0M00
+  - stepsType: "dance-single"
+    difficulty: "easy"
+    meter: 4
+    description: ""
+    credit: "Another chart author"
+    timing: null
+    notes: |
+      1000
+      0000
+      0001
+      0000
 ```
+
+The top-level keys describe the song and are shared by every chart. The top-level `credit` is the simfile's author; each chart has its own `credit`.
 
 ### Timing segments
 
@@ -206,31 +235,18 @@ Empty segment lists are omitted (an absent key means "no segments"), which keeps
 
 Semantics follow ITGmania's `TimingData` exactly; the oracle tests ([ADR-0007](/adr/0007-itgmania-reference-and-lua-oracle)) enforce this.
 
-## `charts/<slug>.snt.yaml`
+### Charts
 
-```yaml
-version: 1
-stepsType: "dance-single"
-difficulty: "challenge"
-meter: 12
-description: ""
-credit: "Chart author"
-timing: null
-notes: |
-  1000
-  0100
-  0010
-  0001
-  ,
-  2000
-  0000
-  3000
-  0M00
-```
+`charts` is a list with one entry per chart. Like segment lists, an empty list is omitted.
 
 - `stepsType`: `dance-single` (4 columns) or `dance-double` (8 columns) in v1.
 - `difficulty`: `beginner`, `easy`, `medium`, `hard`, `challenge` or `edit`.
+- `meter`: the chart author's numeric rating.
+- `description` and `credit`: free text; `credit` is this chart's author.
 - `timing`: `null` to use the song's timing, or a full timing map (same shape as the song's `timing`, plus `offset`) to override it, matching SSC split timing.
+- `notes`: the [note block](#note-block).
+
+Within a song, a chart is keyed by `stepsType` + `difficulty`, which must be unique, except that several `edit` charts may share a steps type. Those need an additional edit key, which is not yet decided ([#2](https://github.com/kthompson/stepntime/issues/2)). The canonical writer sorts charts by steps type (in the order listed above), then by difficulty (in the order listed).
 
 ### Note block
 
@@ -261,9 +277,11 @@ Keysounds (`K`, `[n]`) and attacks (`A`) are not part of v1. New note types will
 - the canonical note block;
 - the effective timing (the chart override, or the song timing, plus offset).
 
-Display metadata (titles, credit, meter, description) is excluded, so cosmetic edits don't change a chart's identity. `chartId` keys leaderboards and registry versions.
+Each chart in a song has its own `chartId`. Display metadata (titles, credit, meter, description) and the song's other charts are excluded, so cosmetic edits, and edits to a different chart, don't change a chart's identity. `chartId` keys leaderboards.
 
 The pack `syncBias` is **excluded**: the same notes and timing make the same chart and share one leaderboard, whichever pack they came from.
+
+The registry versions and shares **whole song files** ([ADR-0015](/adr/0015-one-file-per-song)). How a song file is identified across versions in the registry is not yet specified.
 
 GrooveStats chart hashes are never stored. We compute them only inside the oracle test suite ([ADR-0007](/adr/0007-itgmania-reference-and-lua-oracle)).
 
@@ -275,6 +293,6 @@ GrooveStats chart hashes are never stored. We compute them only inside the oracl
 
 ## Conversion
 
-- **Import** from `.sm` / `.ssc`: `.sm` global timing becomes song `timing`; `.ssc` per-chart timing becomes the chart's `timing` override. Encodings are detected (UTF-8 → Shift-JIS → Latin-1) and every quirk handled is recorded as an import diagnostic.
-- **Export** to `.ssc`: positions snap to 48 ticks per beat; each inexact note produces a warning.
+- **Import** from `.sm` / `.ssc`: each simfile becomes one `song.snt.yaml`. Song-level tags and global timing become the top-level keys and `timing`; each `#NOTES` / `#NOTEDATA` section becomes one entry in `charts`, and `.ssc` per-chart timing becomes that chart's `timing` override. Encodings are detected (UTF-8 → Shift-JIS → Latin-1) and every quirk handled is recorded as an import diagnostic.
+- **Export** to `.ssc`: each song file becomes one `.ssc` file. Positions snap to 48 ticks per beat; each inexact note produces a warning.
 - **Cache:** a binary cache keyed by file hash + format version stores parsed songs for fast library scans.

@@ -10,11 +10,11 @@ A folder of songs released together, usually by one group of authors, and the un
 
 ### Song {#song}
 
-One piece of music plus what its charts share: audio, banner and background art, title and artist, and normally the [timing data](#timing-data). Stored as `song.snt.yaml`.
+One piece of music, stored as one native file, `song.snt.yaml`, next to its audio and art. The file holds the song's metadata, asset paths, [timing data](#timing-data), fingerprint and every [chart](#chart), and plays the role of a StepMania `.ssc` file ([ADR-0015](/adr/0015-one-file-per-song)).
 
 ### Chart {#chart}
 
-One playable sequence of steps for a [song](#song), for one [steps type](#steps-type) at one [difficulty](#difficulty). StepMania's name for it is `Steps`; players also say *stepchart* or *difficulty*. A song usually has several charts. Stored as one `charts/<slug>.snt.yaml` file.
+One playable sequence of steps for a [song](#song), for one [steps type](#steps-type) at one [difficulty](#difficulty). StepMania's name for it is `Steps`; players also say *stepchart* or *difficulty*. A song usually has several charts, each keyed by steps type and difficulty (multiple `edit` charts also need an edit key, not yet decided). Stored as one entry in the song file's `charts` list.
 
 ### Simfile {#simfile}
 
@@ -34,7 +34,7 @@ One lane of notes, matching one arrow or panel on the pad. In `dance-single` the
 
 ### Difficulty {#difficulty}
 
-A chart's named slot: `beginner`, `easy`, `medium`, `hard`, `challenge` or `edit`. A song normally has at most one chart per slot and steps type; `edit` holds extra charts. ITG-style themes may show different labels for the same slots (such as *Novice* and *Expert*). Not the same as [meter](#meter).
+A chart's named slot: `beginner`, `easy`, `medium`, `hard`, `challenge` or `edit`. A song has at most one chart per steps type and difficulty, except `edit`, which holds extra charts. ITG-style themes may show different labels for the same slots (such as *Novice* and *Expert*). Not the same as [meter](#meter).
 
 ### Meter {#meter}
 
@@ -42,7 +42,7 @@ The chart author's numeric rating of how hard a chart is (for example 1–20 in 
 
 ### Chart ID {#chartid}
 
-`chartId`: Step n Time's identity for a chart, a SHA-256 hash of its gameplay content (steps type, notes and effective timing). Display metadata and the pack [sync bias](#sync-bias) are excluded, so cosmetic edits keep the same ID. It keys leaderboards and registry versions ([Chart identity](/design/chart-format#chart-identity)).
+`chartId`: Step n Time's identity for a chart, a SHA-256 hash of its gameplay content (steps type, notes and effective timing). Display metadata, the song's other charts and the pack [sync bias](#sync-bias) are excluded, so cosmetic edits keep the same ID. It keys leaderboards; the registry versions whole song files ([Chart identity](/design/chart-format#chart-identity)).
 
 ### Background change {#bg-change}
 
@@ -54,7 +54,7 @@ Song-level Lua scripts that animate the background or the playfield (*FGChanges*
 
 ### Fingerprint {#fingerprint}
 
-An acoustic fingerprint of the audio (Chromaprint/AcoustID) plus its duration, stored on the song. It is planned for matching a registry chart to audio the player already owns.
+An acoustic fingerprint of the audio (Chromaprint/AcoustID) plus its duration, stored in the song file. It is planned for matching a registry chart to audio the player already owns.
 
 ## Beats and timing
 
