@@ -75,6 +75,7 @@ export default defineConfig({
           items: [
             { text: 'Native chart format', link: '/design/chart-format' },
             { text: 'Scoring', link: '/design/scoring' },
+            { text: 'Oracle output', link: '/design/oracle-output' },
             { text: 'Glossary', link: '/guide/glossary' },
           ],
         },
