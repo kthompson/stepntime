@@ -42,7 +42,7 @@ The chart author's numeric rating of how hard a chart is (for example 1–20 in 
 
 ### Chart ID {#chartid}
 
-`chartId`: Step n Time's identity for a chart, a SHA-256 hash of its gameplay content (steps type, notes and effective timing). Display metadata, the song's other charts and the pack [sync bias](#sync-bias) are excluded, so cosmetic edits keep the same ID. It keys leaderboards; the registry versions whole song files ([Chart identity](/design/chart-format#chart-identity)).
+`chartId`: Step n Time's identity for a chart, a SHA-256 hash of its gameplay content (steps type, notes and effective timing, except labels and time signatures). Display metadata, the song's other charts and the pack [sync bias](#sync-bias) are excluded, so cosmetic edits keep the same ID. It keys leaderboards; the registry versions whole song files ([Chart identity](/design/chart-format#chart-identity)).
 
 ### Background change {#bg-change}
 
@@ -80,7 +80,7 @@ The [offset](#offset) and the lists of timing segments ([BPMs](#bpm), [stops](#s
 
 ### Offset {#offset}
 
-The time in seconds of beat 0 relative to the start of the audio file. Not the same as the player's [global offset](#global-offset) or a pack's [sync bias](#sync-bias).
+Where beat 0 falls in the audio file, stored as `timing.offset` with the same sign as StepMania's `#OFFSET`: beat 0 is at **−offset** seconds from the start of the audio. For example, an offset of `-0.250` puts beat 0 at 0.25 s into the audio. Not the same as the player's [global offset](#global-offset) or a pack's [sync bias](#sync-bias).
 
 ### BPM {#bpm}
 
