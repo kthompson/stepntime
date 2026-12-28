@@ -3,6 +3,23 @@ node_modules/
 docs/.vitepress/dist/
 docs/.vitepress/cache/
 
+# Build output (.NET, Rust, native)
+bin/
+!**/src/bin/
+obj/
+target/
+*.user
+*.suo
+.vs/
+TestResults/
+BenchmarkDotNet.Artifacts/
+*.o
+*.so
+*.dylib
+*.dll
+*.exe
+*.pdb
+
 # Local song corpora and oracle output (never committed: copyrighted content)
 /corpus/
 /oracle-output/
