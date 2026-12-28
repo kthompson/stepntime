@@ -1,0 +1,728 @@
+{
+  "version": 1,
+  "itgmania": {
+    "version": "1.3.0-BETA-git-8a3bf8884a",
+    "commit": "8a3bf8884acdcb69363f7f0ea592138e398c71e4"
+  },
+  "environment": {
+    "globalOffsetSeconds": -0.0080000003799796104,
+    "musicRate": 1,
+    "defaultSyncOffset": "SyncOffset_ITG",
+    "showNativeLanguage": true
+  },
+  "pack": {
+    "name": "SntFixtures",
+    "hasPackIni": false,
+    "syncOffset": -0.008999999612569809
+  },
+  "song": {
+    "songDir": "/Songs/SntFixtures/04-ssc-split-timing/",
+    "songFilePath": "/Songs/SntFixtures/04-ssc-split-timing/04-ssc-split-timing.ssc",
+    "title": "04 SSC Split Timing",
+    "subtitle": "per-chart timing",
+    "artist": "StepNTime Fixtures",
+    "transliteration": {
+      "title": "04 SSC Split Timing",
+      "subtitle": "per-chart timing",
+      "artist": "StepNTime Fixtures"
+    },
+    "genre": "Fixture",
+    "origin": "",
+    "assets": {
+      "music": "/Songs/SntFixtures/04-ssc-split-timing/silence.ogg",
+      "previewMusic": "/Songs/SntFixtures/04-ssc-split-timing/silence.ogg",
+      "banner": null,
+      "background": null,
+      "jacket": null,
+      "cdTitle": null,
+      "lyrics": null
+    },
+    "preview": {
+      "start": 0,
+      "length": 4
+    },
+    "displayBpm": [140, 140],
+    "displayBpmFlags": {
+      "constant": true,
+      "random": false,
+      "secret": false
+    },
+    "firstBeat": -0.17499999701976776,
+    "lastBeat": 16.380001068115234,
+    "firstSecond": -0.057999998331069946,
+    "lastSecond": 7.0370001792907715,
+    "musicLengthSeconds": 30,
+    "bgChanges": [],
+    "timing": {
+      "bpms": [
+        {
+          "beat": 0,
+          "bpm": 140
+        }
+      ],
+      "stops": [],
+      "delays": [],
+      "warps": [],
+      "fakes": [],
+      "timeSignatures": [
+        {
+          "beat": 0,
+          "numerator": 4,
+          "denominator": 4
+        }
+      ],
+      "tickcounts": [
+        {
+          "beat": 0,
+          "ticks": 4
+        }
+      ],
+      "combos": [
+        {
+          "beat": 0,
+          "hit": 1,
+          "miss": 1
+        }
+      ],
+      "speeds": [
+        {
+          "beat": 0,
+          "ratio": 1,
+          "delay": 0,
+          "unit": 0
+        }
+      ],
+      "scrolls": [
+        {
+          "beat": 0,
+          "ratio": 1
+        }
+      ],
+      "labels": [
+        {
+          "beat": 0,
+          "label": "Song start"
+        }
+      ],
+      "timeAtBeat0": 0.017000000923871994,
+      "offset": -0.0090000005438923836
+    }
+  },
+  "charts": [
+    {
+      "index": 0,
+      "stepsType": "StepsType_Dance_Single",
+      "difficulty": "Difficulty_Easy",
+      "meter": 2,
+      "description": "",
+      "chartName": "Song timing",
+      "chartStyle": "",
+      "credit": "StepNTime",
+      "filename": "/Songs/SntFixtures/04-ssc-split-timing/04-ssc-split-timing.ssc",
+      "displayBpm": [140, 140],
+      "displayBpmFlags": {
+        "constant": true,
+        "random": false,
+        "secret": false
+      },
+      "usesOwnTiming": false,
+      "timing": {
+        "bpms": [
+          {
+            "beat": 0,
+            "bpm": 140
+          }
+        ],
+        "stops": [],
+        "delays": [],
+        "warps": [],
+        "fakes": [],
+        "timeSignatures": [
+          {
+            "beat": 0,
+            "numerator": 4,
+            "denominator": 4
+          }
+        ],
+        "tickcounts": [
+          {
+            "beat": 0,
+            "ticks": 4
+          }
+        ],
+        "combos": [
+          {
+            "beat": 0,
+            "hit": 1,
+            "miss": 1
+          }
+        ],
+        "speeds": [
+          {
+            "beat": 0,
+            "ratio": 1,
+            "delay": 0,
+            "unit": 0
+          }
+        ],
+        "scrolls": [
+          {
+            "beat": 0,
+            "ratio": 1
+          }
+        ],
+        "labels": [
+          {
+            "beat": 0,
+            "label": "Song start"
+          }
+        ],
+        "timeAtBeat0": 0.017000000923871994,
+        "offset": -0.0090000005438923836
+      },
+      "grooveStats": {
+        "hash": "391c12081ea5bc28",
+        "version": 3
+      },
+      "radar": {
+        "PlayerNumber_P1": {
+          "Stream": 0.076190479099750519,
+          "Voltage": 0.060000002384185791,
+          "Air": 0.10000000149011612,
+          "Freeze": 0,
+          "Chaos": 0,
+          "Notes": 16,
+          "TapsAndHolds": 11,
+          "Jumps": 3,
+          "Holds": 0,
+          "Mines": 0,
+          "Hands": 1,
+          "Rolls": 0,
+          "Lifts": 0,
+          "Fakes": 0
+        },
+        "PlayerNumber_P2": {
+          "Stream": 0.076190479099750519,
+          "Voltage": 0.060000002384185791,
+          "Air": 0.10000000149011612,
+          "Freeze": 0,
+          "Chaos": 0,
+          "Notes": 16,
+          "TapsAndHolds": 11,
+          "Jumps": 3,
+          "Holds": 0,
+          "Mines": 0,
+          "Hands": 1,
+          "Rolls": 0,
+          "Lifts": 0,
+          "Fakes": 0
+        }
+      },
+      "notesPerMeasure": {
+        "PlayerNumber_P1": [4, 4, 2, 1],
+        "PlayerNumber_P2": [4, 4, 2, 1]
+      },
+      "timeSamples": [
+        {
+          "beat": 0,
+          "time": 0.017000000923871994
+        },
+        {
+          "beat": 1,
+          "time": 0.4455714225769043
+        },
+        {
+          "beat": 2,
+          "time": 0.87414288520812988
+        },
+        {
+          "beat": 3,
+          "time": 1.3027143478393555
+        },
+        {
+          "beat": 4,
+          "time": 1.7312856912612915
+        },
+        {
+          "beat": 5,
+          "time": 2.1598572731018066
+        },
+        {
+          "beat": 6,
+          "time": 2.5884287357330322
+        },
+        {
+          "beat": 7,
+          "time": 3.0169999599456787
+        },
+        {
+          "beat": 8,
+          "time": 3.4455714225769043
+        },
+        {
+          "beat": 9,
+          "time": 3.8741428852081299
+        },
+        {
+          "beat": 10,
+          "time": 4.3027143478393555
+        },
+        {
+          "beat": 11,
+          "time": 4.731285572052002
+        },
+        {
+          "beat": 12,
+          "time": 5.1598572731018066
+        },
+        {
+          "beat": 13,
+          "time": 5.5884284973144531
+        },
+        {
+          "beat": 14,
+          "time": 6.0169997215270996
+        },
+        {
+          "beat": 15,
+          "time": 6.4455714225769043
+        },
+        {
+          "beat": 16,
+          "time": 6.8741426467895508
+        },
+        {
+          "beat": 17,
+          "time": 7.3027143478393555
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "stepsType": "StepsType_Dance_Single",
+      "difficulty": "Difficulty_Medium",
+      "meter": 5,
+      "description": "",
+      "chartName": "Split A",
+      "chartStyle": "",
+      "credit": "StepNTime",
+      "filename": "/Songs/SntFixtures/04-ssc-split-timing/04-ssc-split-timing.ssc",
+      "displayBpm": [100, 200],
+      "displayBpmFlags": {
+        "constant": false,
+        "random": false,
+        "secret": false
+      },
+      "usesOwnTiming": true,
+      "timing": {
+        "bpms": [
+          {
+            "beat": 0,
+            "bpm": 100
+          },
+          {
+            "beat": 8,
+            "bpm": 200
+          }
+        ],
+        "stops": [
+          {
+            "beat": 4,
+            "seconds": 0.30000001192092896
+          }
+        ],
+        "delays": [],
+        "warps": [],
+        "fakes": [],
+        "timeSignatures": [
+          {
+            "beat": 0,
+            "numerator": 4,
+            "denominator": 4
+          }
+        ],
+        "tickcounts": [
+          {
+            "beat": 0,
+            "ticks": 2
+          }
+        ],
+        "combos": [
+          {
+            "beat": 0,
+            "hit": 1,
+            "miss": 1
+          }
+        ],
+        "speeds": [
+          {
+            "beat": 0,
+            "ratio": 1,
+            "delay": 0,
+            "unit": 0
+          }
+        ],
+        "scrolls": [
+          {
+            "beat": 0,
+            "ratio": 1
+          }
+        ],
+        "labels": [
+          {
+            "beat": 0,
+            "label": "Split A start"
+          },
+          {
+            "beat": 8,
+            "label": "Double time"
+          }
+        ],
+        "timeAtBeat0": 0.13699999451637268,
+        "offset": -0.12899999413639307
+      },
+      "grooveStats": {
+        "hash": "655ea67272f892ac",
+        "version": 3
+      },
+      "radar": {
+        "PlayerNumber_P1": {
+          "Stream": 0.076190479099750519,
+          "Voltage": 0.070000000298023224,
+          "Air": 0,
+          "Freeze": 0.033333335071802139,
+          "Chaos": 0,
+          "Notes": 16,
+          "TapsAndHolds": 16,
+          "Jumps": 0,
+          "Holds": 1,
+          "Mines": 0,
+          "Hands": 0,
+          "Rolls": 0,
+          "Lifts": 0,
+          "Fakes": 0
+        },
+        "PlayerNumber_P2": {
+          "Stream": 0.076190479099750519,
+          "Voltage": 0.070000000298023224,
+          "Air": 0,
+          "Freeze": 0.033333335071802139,
+          "Chaos": 0,
+          "Notes": 16,
+          "TapsAndHolds": 16,
+          "Jumps": 0,
+          "Holds": 1,
+          "Mines": 0,
+          "Hands": 0,
+          "Rolls": 0,
+          "Lifts": 0,
+          "Fakes": 0
+        }
+      },
+      "notesPerMeasure": {
+        "PlayerNumber_P1": [4, 4, 7, 1],
+        "PlayerNumber_P2": [4, 4, 7, 1]
+      },
+      "timeSamples": [
+        {
+          "beat": 0,
+          "time": 0.13699999451637268
+        },
+        {
+          "beat": 1,
+          "time": 0.73700004816055298
+        },
+        {
+          "beat": 2,
+          "time": 1.3370000123977661
+        },
+        {
+          "beat": 3,
+          "time": 1.937000036239624
+        },
+        {
+          "beat": 4,
+          "time": 2.5369999408721924
+        },
+        {
+          "beat": 5,
+          "time": 3.437000036239624
+        },
+        {
+          "beat": 6,
+          "time": 4.0369997024536133
+        },
+        {
+          "beat": 7,
+          "time": 4.6369996070861816
+        },
+        {
+          "beat": 8,
+          "time": 5.2369999885559082
+        },
+        {
+          "beat": 9,
+          "time": 5.5370001792907715
+        },
+        {
+          "beat": 10,
+          "time": 5.8369998931884766
+        },
+        {
+          "beat": 11,
+          "time": 6.1370000839233398
+        },
+        {
+          "beat": 12,
+          "time": 6.4369997978210449
+        },
+        {
+          "beat": 13,
+          "time": 6.7369999885559082
+        },
+        {
+          "beat": 14,
+          "time": 7.0370001792907715
+        },
+        {
+          "beat": 15,
+          "time": 7.3370003700256348
+        },
+        {
+          "beat": 16,
+          "time": 7.6370000839233398
+        },
+        {
+          "beat": 17,
+          "time": 7.9369997978210449
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "stepsType": "StepsType_Dance_Single",
+      "difficulty": "Difficulty_Hard",
+      "meter": 7,
+      "description": "",
+      "chartName": "Split B",
+      "chartStyle": "",
+      "credit": "StepNTime",
+      "filename": "/Songs/SntFixtures/04-ssc-split-timing/04-ssc-split-timing.ssc",
+      "displayBpm": [160, 160],
+      "displayBpmFlags": {
+        "constant": true,
+        "random": false,
+        "secret": false
+      },
+      "usesOwnTiming": true,
+      "timing": {
+        "bpms": [
+          {
+            "beat": 0,
+            "bpm": 160
+          }
+        ],
+        "stops": [],
+        "delays": [
+          {
+            "beat": 2,
+            "seconds": 0.40000000596046448
+          }
+        ],
+        "warps": [
+          {
+            "beat": 6,
+            "length": 1
+          }
+        ],
+        "fakes": [
+          {
+            "beat": 12,
+            "length": 1
+          }
+        ],
+        "timeSignatures": [
+          {
+            "beat": 0,
+            "numerator": 4,
+            "denominator": 4
+          }
+        ],
+        "tickcounts": [
+          {
+            "beat": 0,
+            "ticks": 4
+          }
+        ],
+        "combos": [
+          {
+            "beat": 0,
+            "hit": 1,
+            "miss": 1
+          },
+          {
+            "beat": 8,
+            "hit": 4,
+            "miss": 4
+          }
+        ],
+        "speeds": [
+          {
+            "beat": 0,
+            "ratio": 1,
+            "delay": 0,
+            "unit": 0
+          },
+          {
+            "beat": 8,
+            "ratio": 0.5,
+            "delay": 2,
+            "unit": 1
+          }
+        ],
+        "scrolls": [
+          {
+            "beat": 0,
+            "ratio": 1
+          },
+          {
+            "beat": 10,
+            "ratio": 2
+          }
+        ],
+        "labels": [
+          {
+            "beat": 0,
+            "label": "Split B start"
+          },
+          {
+            "beat": 6,
+            "label": "Warp"
+          },
+          {
+            "beat": 12,
+            "label": "Fake"
+          }
+        ],
+        "timeAtBeat0": -0.057999998331069946,
+        "offset": 0.065999998711049557
+      },
+      "grooveStats": {
+        "hash": "1d8077b7962fe31c",
+        "version": 3
+      },
+      "radar": {
+        "PlayerNumber_P1": {
+          "Stream": 0.05714285746216774,
+          "Voltage": 0.040833331644535065,
+          "Air": 0.066666670143604279,
+          "Freeze": 0,
+          "Chaos": 0,
+          "Notes": 12,
+          "TapsAndHolds": 10,
+          "Jumps": 2,
+          "Holds": 0,
+          "Mines": 0,
+          "Hands": 0,
+          "Rolls": 0,
+          "Lifts": 0,
+          "Fakes": 4
+        },
+        "PlayerNumber_P2": {
+          "Stream": 0.05714285746216774,
+          "Voltage": 0.040833331644535065,
+          "Air": 0.066666670143604279,
+          "Freeze": 0,
+          "Chaos": 0,
+          "Notes": 12,
+          "TapsAndHolds": 10,
+          "Jumps": 2,
+          "Holds": 0,
+          "Mines": 0,
+          "Hands": 0,
+          "Rolls": 0,
+          "Lifts": 0,
+          "Fakes": 4
+        }
+      },
+      "notesPerMeasure": {
+        "PlayerNumber_P1": [4, 1, 4, 1],
+        "PlayerNumber_P2": [4, 1, 4, 1]
+      },
+      "timeSamples": [
+        {
+          "beat": 0,
+          "time": -0.057999998331069946
+        },
+        {
+          "beat": 1,
+          "time": 0.31700000166893005
+        },
+        {
+          "beat": 2,
+          "time": 1.091999888420105
+        },
+        {
+          "beat": 3,
+          "time": 1.466999888420105
+        },
+        {
+          "beat": 4,
+          "time": 1.841999888420105
+        },
+        {
+          "beat": 5,
+          "time": 2.2170000076293945
+        },
+        {
+          "beat": 6,
+          "time": 2.5920000076293945
+        },
+        {
+          "beat": 7,
+          "time": 2.5920000076293945
+        },
+        {
+          "beat": 8,
+          "time": 2.9670000076293945
+        },
+        {
+          "beat": 9,
+          "time": 3.3420000076293945
+        },
+        {
+          "beat": 10,
+          "time": 3.7170000076293945
+        },
+        {
+          "beat": 11,
+          "time": 4.0920000076293945
+        },
+        {
+          "beat": 12,
+          "time": 4.4670000076293945
+        },
+        {
+          "beat": 13,
+          "time": 4.8420000076293945
+        },
+        {
+          "beat": 14,
+          "time": 5.2170000076293945
+        },
+        {
+          "beat": 15,
+          "time": 5.5920000076293945
+        },
+        {
+          "beat": 16,
+          "time": 5.9670000076293945
+        },
+        {
+          "beat": 17,
+          "time": 6.3420000076293945
+        }
+      ]
+    }
+  ]
+}

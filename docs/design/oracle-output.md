@@ -14,6 +14,16 @@ Every field below comes from a Lua binding that exists in ITGmania `release` at 
 
 ITGmania stores timing as C++ `float`, and `lua_pushnumber` widens it to a double exactly. The theme writes every number with `string.format("%.17g", x)`, so parsing the JSON gives back the same double and so the same float. Comparisons must allow for float rounding; the tolerance belongs to the corpus tests, not to this format. Non-finite values are written as the strings `"inf"`, `"-inf"` and `"nan"`.
 
+### Strings
+
+ITGmania keeps simfile tag text as the raw bytes it read: it doesn't transcode Shift-JIS or Latin-1 tags ([Experiment 0001](/experiments/0001-oracle-theme#results)). A string value that isn't valid UTF-8 is written as an object holding its bytes in lowercase hex, so it round-trips exactly:
+
+```json
+"title": { "bytes": "303820436166e9204661e7616465" }
+```
+
+That is `08 Café Façade` in Latin-1. Any field typed `string` below may take this form. Valid UTF-8 strings are written as ordinary JSON strings. Decided in [#45](https://github.com/kthompson/stepntime/issues/45).
+
 ### Enums
 
 Enum values are written exactly as Lua returns them, for example `"StepsType_Dance_Single"`, `"Difficulty_Edit"`, `"PlayerNumber_P1"`.
@@ -27,7 +37,7 @@ Enum values are written exactly as Lua returns them, for example `"StepsType_Dan
 | Field | Type | Meaning | Binding |
 |---|---|---|---|
 | `version` | integer | Format version, `1`. | — (constant in the theme) |
-| `itgmania.version` | string | Build version string, e.g. `"1.3.0-BETA-git-8a3bf88"`. | `ProductVersion()` (`LuaManager.cpp`) |
+| `itgmania.version` | string | Build version string, e.g. `"1.3.0-BETA-git-8a3bf8884a"`. | `ProductVersion()` (`LuaManager.cpp`) |
 | `itgmania.commit` | string | Full commit SHA of the ITGmania build. Not exposed to Lua: the oracle runner passes it to the theme from the checkout it built. Must match the short hash inside `itgmania.version` when that contains one. | — (runner input) |
 | `environment` | object | Settings that change what the bindings return. See [Environment](#environment). | |
 | `pack` | object | The song's group. See [Pack](#pack). | |
@@ -179,7 +189,7 @@ A one-chart song in a pack with `SyncOffset=ITG`, `#OFFSET:-0.100`, 120 BPM and 
 {
   "version": 1,
   "itgmania": {
-    "version": "1.3.0-BETA-git-8a3bf88",
+    "version": "1.3.0-BETA-git-8a3bf8884a",
     "commit": "8a3bf8884acdcb69363f7f0ea592138e398c71e4"
   },
   "environment": {

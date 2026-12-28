@@ -67,6 +67,7 @@ export default defineConfig({
           items: [
             { text: 'Reports', link: '/experiments/' },
             { text: 'Template', link: '/experiments/template' },
+            { text: '0001 Oracle theme', link: '/experiments/0001-oracle-theme' },
             { text: '0002 M1 stack spike', link: '/experiments/0002-stack-spike' },
             { text: '0002 Measurement harness', link: '/experiments/0002-stack-spike-harness' },
             { text: 'Process', link: '/process/experiments' },

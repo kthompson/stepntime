@@ -1,0 +1,617 @@
+{
+  "version": 1,
+  "itgmania": {
+    "version": "1.3.0-BETA-git-8a3bf8884a",
+    "commit": "8a3bf8884acdcb69363f7f0ea592138e398c71e4"
+  },
+  "environment": {
+    "globalOffsetSeconds": -0.0080000003799796104,
+    "musicRate": 1,
+    "defaultSyncOffset": "SyncOffset_ITG",
+    "showNativeLanguage": true
+  },
+  "pack": {
+    "name": "SntFixtures",
+    "hasPackIni": false,
+    "syncOffset": -0.008999999612569809
+  },
+  "song": {
+    "songDir": "/Songs/SntFixtures/05-ssc-doubles/",
+    "songFilePath": "/Songs/SntFixtures/05-ssc-doubles/05-ssc-doubles.ssc",
+    "title": "05 SSC Doubles",
+    "subtitle": "dance-double",
+    "artist": "StepNTime Fixtures",
+    "transliteration": {
+      "title": "05 SSC Doubles",
+      "subtitle": "dance-double",
+      "artist": "StepNTime Fixtures"
+    },
+    "genre": "Fixture",
+    "origin": "",
+    "assets": {
+      "music": "/Songs/SntFixtures/05-ssc-doubles/silence.ogg",
+      "previewMusic": "/Songs/SntFixtures/05-ssc-doubles/silence.ogg",
+      "banner": null,
+      "background": null,
+      "jacket": null,
+      "cdTitle": null,
+      "lyrics": null
+    },
+    "preview": {
+      "start": 0,
+      "length": 4
+    },
+    "displayBpm": [128, 128],
+    "displayBpmFlags": {
+      "constant": true,
+      "random": false,
+      "secret": false
+    },
+    "firstBeat": 0,
+    "lastBeat": 11.5,
+    "firstSecond": 0.017000000923871994,
+    "lastSecond": 5.4076242446899414,
+    "musicLengthSeconds": 30,
+    "bgChanges": [],
+    "timing": {
+      "bpms": [
+        {
+          "beat": 0,
+          "bpm": 128
+        }
+      ],
+      "stops": [],
+      "delays": [],
+      "warps": [],
+      "fakes": [],
+      "timeSignatures": [
+        {
+          "beat": 0,
+          "numerator": 4,
+          "denominator": 4
+        }
+      ],
+      "tickcounts": [
+        {
+          "beat": 0,
+          "ticks": 4
+        }
+      ],
+      "combos": [
+        {
+          "beat": 0,
+          "hit": 1,
+          "miss": 1
+        }
+      ],
+      "speeds": [
+        {
+          "beat": 0,
+          "ratio": 1,
+          "delay": 0,
+          "unit": 0
+        }
+      ],
+      "scrolls": [
+        {
+          "beat": 0,
+          "ratio": 1
+        }
+      ],
+      "labels": [
+        {
+          "beat": 0,
+          "label": "Song start"
+        }
+      ],
+      "timeAtBeat0": 0.017000000923871994,
+      "offset": -0.0090000005438923836
+    }
+  },
+  "charts": [
+    {
+      "index": 0,
+      "stepsType": "StepsType_Dance_Double",
+      "difficulty": "Difficulty_Challenge",
+      "meter": 10,
+      "description": "",
+      "chartName": "",
+      "chartStyle": "",
+      "credit": "StepNTime",
+      "filename": "/Songs/SntFixtures/05-ssc-doubles/05-ssc-doubles.ssc",
+      "displayBpm": [128, 128],
+      "displayBpmFlags": {
+        "constant": true,
+        "random": false,
+        "secret": false
+      },
+      "usesOwnTiming": false,
+      "timing": {
+        "bpms": [
+          {
+            "beat": 0,
+            "bpm": 128
+          }
+        ],
+        "stops": [],
+        "delays": [],
+        "warps": [],
+        "fakes": [],
+        "timeSignatures": [
+          {
+            "beat": 0,
+            "numerator": 4,
+            "denominator": 4
+          }
+        ],
+        "tickcounts": [
+          {
+            "beat": 0,
+            "ticks": 4
+          }
+        ],
+        "combos": [
+          {
+            "beat": 0,
+            "hit": 1,
+            "miss": 1
+          }
+        ],
+        "speeds": [
+          {
+            "beat": 0,
+            "ratio": 1,
+            "delay": 0,
+            "unit": 0
+          }
+        ],
+        "scrolls": [
+          {
+            "beat": 0,
+            "ratio": 1
+          }
+        ],
+        "labels": [
+          {
+            "beat": 0,
+            "label": "Song start"
+          }
+        ],
+        "timeAtBeat0": 0.017000000923871994,
+        "offset": -0.0090000005438923836
+      },
+      "grooveStats": {
+        "hash": "aa3f1a7fbc4c01a2",
+        "version": 3
+      },
+      "radar": {
+        "PlayerNumber_P1": {
+          "Stream": 0.1428571492433548,
+          "Voltage": 0.11020833253860474,
+          "Air": 0.36666667461395264,
+          "Freeze": 0.066666670143604279,
+          "Chaos": 0.033333335071802139,
+          "Notes": 30,
+          "TapsAndHolds": 19,
+          "Jumps": 11,
+          "Holds": 2,
+          "Mines": 4,
+          "Hands": 0,
+          "Rolls": 2,
+          "Lifts": 4,
+          "Fakes": 4
+        },
+        "PlayerNumber_P2": {
+          "Stream": 0.1428571492433548,
+          "Voltage": 0.11020833253860474,
+          "Air": 0.36666667461395264,
+          "Freeze": 0.066666670143604279,
+          "Chaos": 0.033333335071802139,
+          "Notes": 30,
+          "TapsAndHolds": 19,
+          "Jumps": 11,
+          "Holds": 2,
+          "Mines": 4,
+          "Hands": 0,
+          "Rolls": 2,
+          "Lifts": 4,
+          "Fakes": 4
+        }
+      },
+      "notesPerMeasure": {
+        "PlayerNumber_P1": [8, 4, 5],
+        "PlayerNumber_P2": [8, 4, 5]
+      },
+      "timeSamples": [
+        {
+          "beat": 0,
+          "time": 0.017000000923871994
+        },
+        {
+          "beat": 1,
+          "time": 0.48574995994567871
+        },
+        {
+          "beat": 2,
+          "time": 0.95449995994567871
+        },
+        {
+          "beat": 3,
+          "time": 1.4232498407363892
+        },
+        {
+          "beat": 4,
+          "time": 1.8919998407363892
+        },
+        {
+          "beat": 5,
+          "time": 2.3607497215270996
+        },
+        {
+          "beat": 6,
+          "time": 2.8294997215270996
+        },
+        {
+          "beat": 7,
+          "time": 3.2982497215270996
+        },
+        {
+          "beat": 8,
+          "time": 3.7669997215270996
+        },
+        {
+          "beat": 9,
+          "time": 4.2357497215270996
+        },
+        {
+          "beat": 10,
+          "time": 4.7044992446899414
+        },
+        {
+          "beat": 11,
+          "time": 5.1732492446899414
+        },
+        {
+          "beat": 12,
+          "time": 5.6419992446899414
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "stepsType": "StepsType_Dance_Double",
+      "difficulty": "Difficulty_Easy",
+      "meter": 3,
+      "description": "",
+      "chartName": "",
+      "chartStyle": "",
+      "credit": "StepNTime",
+      "filename": "/Songs/SntFixtures/05-ssc-doubles/05-ssc-doubles.ssc",
+      "displayBpm": [128, 128],
+      "displayBpmFlags": {
+        "constant": true,
+        "random": false,
+        "secret": false
+      },
+      "usesOwnTiming": false,
+      "timing": {
+        "bpms": [
+          {
+            "beat": 0,
+            "bpm": 128
+          }
+        ],
+        "stops": [],
+        "delays": [],
+        "warps": [],
+        "fakes": [],
+        "timeSignatures": [
+          {
+            "beat": 0,
+            "numerator": 4,
+            "denominator": 4
+          }
+        ],
+        "tickcounts": [
+          {
+            "beat": 0,
+            "ticks": 4
+          }
+        ],
+        "combos": [
+          {
+            "beat": 0,
+            "hit": 1,
+            "miss": 1
+          }
+        ],
+        "speeds": [
+          {
+            "beat": 0,
+            "ratio": 1,
+            "delay": 0,
+            "unit": 0
+          }
+        ],
+        "scrolls": [
+          {
+            "beat": 0,
+            "ratio": 1
+          }
+        ],
+        "labels": [
+          {
+            "beat": 0,
+            "label": "Song start"
+          }
+        ],
+        "timeAtBeat0": 0.017000000923871994,
+        "offset": -0.0090000005438923836
+      },
+      "grooveStats": {
+        "hash": "2f6bfdf57c52b146",
+        "version": 3
+      },
+      "radar": {
+        "PlayerNumber_P1": {
+          "Stream": 0.01904761977493763,
+          "Voltage": 0.0099999997764825821,
+          "Air": 0,
+          "Freeze": 0,
+          "Chaos": 0,
+          "Notes": 4,
+          "TapsAndHolds": 4,
+          "Jumps": 0,
+          "Holds": 0,
+          "Mines": 0,
+          "Hands": 0,
+          "Rolls": 0,
+          "Lifts": 0,
+          "Fakes": 0
+        },
+        "PlayerNumber_P2": {
+          "Stream": 0.01904761977493763,
+          "Voltage": 0.0099999997764825821,
+          "Air": 0,
+          "Freeze": 0,
+          "Chaos": 0,
+          "Notes": 4,
+          "TapsAndHolds": 4,
+          "Jumps": 0,
+          "Holds": 0,
+          "Mines": 0,
+          "Hands": 0,
+          "Rolls": 0,
+          "Lifts": 0,
+          "Fakes": 0
+        }
+      },
+      "notesPerMeasure": {
+        "PlayerNumber_P1": [2, 2],
+        "PlayerNumber_P2": [2, 2]
+      },
+      "timeSamples": [
+        {
+          "beat": 0,
+          "time": 0.017000000923871994
+        },
+        {
+          "beat": 1,
+          "time": 0.48574995994567871
+        },
+        {
+          "beat": 2,
+          "time": 0.95449995994567871
+        },
+        {
+          "beat": 3,
+          "time": 1.4232498407363892
+        },
+        {
+          "beat": 4,
+          "time": 1.8919998407363892
+        },
+        {
+          "beat": 5,
+          "time": 2.3607497215270996
+        },
+        {
+          "beat": 6,
+          "time": 2.8294997215270996
+        },
+        {
+          "beat": 7,
+          "time": 3.2982497215270996
+        },
+        {
+          "beat": 8,
+          "time": 3.7669997215270996
+        },
+        {
+          "beat": 9,
+          "time": 4.2357497215270996
+        },
+        {
+          "beat": 10,
+          "time": 4.7044992446899414
+        },
+        {
+          "beat": 11,
+          "time": 5.1732492446899414
+        },
+        {
+          "beat": 12,
+          "time": 5.6419992446899414
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "stepsType": "StepsType_Dance_Single",
+      "difficulty": "Difficulty_Medium",
+      "meter": 4,
+      "description": "",
+      "chartName": "",
+      "chartStyle": "",
+      "credit": "StepNTime",
+      "filename": "/Songs/SntFixtures/05-ssc-doubles/05-ssc-doubles.ssc",
+      "displayBpm": [128, 128],
+      "displayBpmFlags": {
+        "constant": true,
+        "random": false,
+        "secret": false
+      },
+      "usesOwnTiming": false,
+      "timing": {
+        "bpms": [
+          {
+            "beat": 0,
+            "bpm": 128
+          }
+        ],
+        "stops": [],
+        "delays": [],
+        "warps": [],
+        "fakes": [],
+        "timeSignatures": [
+          {
+            "beat": 0,
+            "numerator": 4,
+            "denominator": 4
+          }
+        ],
+        "tickcounts": [
+          {
+            "beat": 0,
+            "ticks": 4
+          }
+        ],
+        "combos": [
+          {
+            "beat": 0,
+            "hit": 1,
+            "miss": 1
+          }
+        ],
+        "speeds": [
+          {
+            "beat": 0,
+            "ratio": 1,
+            "delay": 0,
+            "unit": 0
+          }
+        ],
+        "scrolls": [
+          {
+            "beat": 0,
+            "ratio": 1
+          }
+        ],
+        "labels": [
+          {
+            "beat": 0,
+            "label": "Song start"
+          }
+        ],
+        "timeAtBeat0": 0.017000000923871994,
+        "offset": -0.0090000005438923836
+      },
+      "grooveStats": {
+        "hash": "9b2246bc998c5723",
+        "version": 3
+      },
+      "radar": {
+        "PlayerNumber_P1": {
+          "Stream": 0.02380952425301075,
+          "Voltage": 0.012500000186264515,
+          "Air": 0,
+          "Freeze": 0.033333335071802139,
+          "Chaos": 0,
+          "Notes": 5,
+          "TapsAndHolds": 5,
+          "Jumps": 0,
+          "Holds": 1,
+          "Mines": 0,
+          "Hands": 0,
+          "Rolls": 0,
+          "Lifts": 0,
+          "Fakes": 0
+        },
+        "PlayerNumber_P2": {
+          "Stream": 0.02380952425301075,
+          "Voltage": 0.012500000186264515,
+          "Air": 0,
+          "Freeze": 0.033333335071802139,
+          "Chaos": 0,
+          "Notes": 5,
+          "TapsAndHolds": 5,
+          "Jumps": 0,
+          "Holds": 1,
+          "Mines": 0,
+          "Hands": 0,
+          "Rolls": 0,
+          "Lifts": 0,
+          "Fakes": 0
+        }
+      },
+      "notesPerMeasure": {
+        "PlayerNumber_P1": [4, 1],
+        "PlayerNumber_P2": [4, 1]
+      },
+      "timeSamples": [
+        {
+          "beat": 0,
+          "time": 0.017000000923871994
+        },
+        {
+          "beat": 1,
+          "time": 0.48574995994567871
+        },
+        {
+          "beat": 2,
+          "time": 0.95449995994567871
+        },
+        {
+          "beat": 3,
+          "time": 1.4232498407363892
+        },
+        {
+          "beat": 4,
+          "time": 1.8919998407363892
+        },
+        {
+          "beat": 5,
+          "time": 2.3607497215270996
+        },
+        {
+          "beat": 6,
+          "time": 2.8294997215270996
+        },
+        {
+          "beat": 7,
+          "time": 3.2982497215270996
+        },
+        {
+          "beat": 8,
+          "time": 3.7669997215270996
+        },
+        {
+          "beat": 9,
+          "time": 4.2357497215270996
+        },
+        {
+          "beat": 10,
+          "time": 4.7044992446899414
+        },
+        {
+          "beat": 11,
+          "time": 5.1732492446899414
+        },
+        {
+          "beat": 12,
+          "time": 5.6419992446899414
+        }
+      ]
+    }
+  ]
+}

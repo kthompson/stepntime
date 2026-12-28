@@ -31,6 +31,7 @@ It does **not** expose individual notes or the song offset.
 - No C++ harness to maintain.
 - A hash mismatch shows *that* notes differ, not *where*. We'll localise with radar counts, our own `.ssc` re-export diffs, and possibly ITGmania's song cache files (to be investigated).
 - Running the oracle requires building ITGmania once (initialising its submodules).
+- [Experiment 0001](/experiments/0001-oracle-theme) built the theme. It confirmed that radar values are bound and found that the song cache holds no notes.
 
 ## Alternatives considered
 

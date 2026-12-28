@@ -160,7 +160,7 @@ primitives:
   - id: oracle-theme
     group: verification
     name: ITGmania Lua oracle theme
-    status: planned
+    status: active
     summary: Pure-Lua ITGmania theme that dumps reference song/chart data to JSON.
     code:
       - tools/oracle-theme/
@@ -168,6 +168,7 @@ primitives:
       - docs/adr/0007-itgmania-reference-and-lua-oracle.md
       - docs/research/itgmania-oracle.md
       - docs/design/oracle-output.md
+      - docs/experiments/0001-oracle-theme.md
 
   - id: corpus-tests
     group: verification

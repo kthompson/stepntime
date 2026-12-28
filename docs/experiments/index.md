@@ -6,4 +6,5 @@ Start a new report from the [template](./template), saved as `docs/experiments/N
 
 ## Reports
 
+- [0001: Oracle theme](./0001-oracle-theme): a pure-Lua ITGmania theme dumps the oracle format headlessly. `GetRadarValues` is bound; the song cache holds no notes. Informs [ADR-0007](../adr/0007-itgmania-reference-and-lua-oracle).
 - [0002: M1 stack spike](./0002-stack-spike) (planned): brief, plus its [measurement harness](./0002-stack-spike-harness).
