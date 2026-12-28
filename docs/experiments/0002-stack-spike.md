@@ -274,6 +274,61 @@ A second run gave the same picture: bias 0.037 ms (SD 0.092, max 0.98), clock ji
 - **X timestamps have 1 ms resolution.** The injector fires at exact 0.5 s audio times, which keeps its phase against the ms grid almost constant. Truncation therefore adds an offset that calibration removes, and almost no spread. Real presses would add uniform ±0.5 ms error (SD ≈ 0.29 ms) to the judgment SD.
 - **Loopback ends at the null sink's monitor.** It measures miniaudio, PulseAudio and the PipeWire graph, not a DAC.
 
+### Rational and SSC tokenizer: C# and Rust
+
+[#18](https://github.com/kthompson/stepntime/issues/18) ports the `Rational` beat ([ADR-0006](../adr/0006-rational-beat-positions)) and the `.sm`/`.ssc` tokenizer to both languages, to compare how chart code feels in each. The ports are self-contained on [`spike/rational-ssc`](https://github.com/kthompson/stepntime/tree/spike/rational-ssc/spikes/rational-ssc) rather than inside (b) and (c), so that the comparison doesn't wait on (c). (b) also has a C# port, which works on decoded text and has no `"W+N/D"` form or shared cases.
+
+#### What was ported
+
+- **`Rational`:** a reduced 64-bit numerator and denominator with 128-bit intermediates, so that a result which fits after reduction never overflows. Covers arithmetic, comparison, beat from note row, exact decimal parsing (`"-0.009"` → −9/1000), and parsing and formatting of the [chart format](../design/chart-format#value-types)'s `"W"` / `"W+N/D"` form. Errors have kinds: `syntax`, `range`, `not_reduced`, `overflow` and `divide_by_zero`.
+- **Tokenizer:** `#TAG:param:...;` over raw bytes, following StepMania's `MsdFile` recovery rules: `//` comments (even inside values), `\` escapes, a `#` at the start of a line ends a tag that is missing its `;`, stray text between tags is ignored, and the last tag may run to end of file. It skips a UTF-8 BOM and drops CR. It doesn't decode text, so Shift-JIS and Latin-1 values come through byte for byte.
+- **Shared cases:** three JSON files that both test suites load at run time. 111 `Rational` cases, 36 tokenizer cases (with hex for non-UTF-8 bytes), and one case per song in the fixture pack ([#11](https://github.com/kthompson/stepntime/issues/11)). A fixture case checks every tag's name, line, parameter count and terminator, a digest of every byte, and the values of the Shift-JIS (07), Latin-1 (08) and malformed (09–11) songs read straight from the file.
+
+Both ports pass all 158 cases on Linux, Windows and macOS (the `Spike rational-ssc` workflow on the branch). Their dumps of the fixture pack are byte-identical.
+
+#### Numbers
+
+Local runs on the same i7-14700K as (a) and (b), under the same background load. Each figure is the median of 7 timed runs after a 0.5 s warm-up; ranges are two runs. Neither port uses a benchmark framework (BenchmarkDotNet, criterion), so the two harnesses are identical.
+
+| | C# (.NET 10.0.300) | Rust (1.97.1) |
+|---|---|---|
+| Tokenize all 11 fixtures (18.9 KB) | 416–430 MB/s | 428–432 MB/s |
+| Parse a beat (`"12+1/48"`) | 21–22 ns | 25 ns |
+| Format a beat | 26 ns | 44–46 ns |
+| Subtract, add and compare | 30–31 ns | 35–36 ns |
+| Clean build and test, warm package cache | 1.4 s | 1.3 s |
+| Test after a one-line change | 1.1 s | 0.12 s |
+| Lines: library / tests / benchmark | 310 / 157 / 89 | 429 / 252 / 115 |
+| Packages | xUnit and the test SDK, tests only | `serde_json`, tests only |
+
+The Rust line counts are after `rustfmt`, which wraps more than the hand-formatted C#. Rust's `format!` machinery explains the slower formatting. Either way, every figure is far below what chart loading needs: the whole fixture pack tokenizes in about 45 µs.
+
+#### Ergonomics
+
+- **The code has the same shape.** The tokenizer is the same 113-line state machine in both. `ReadOnlySpan<byte>` with `"..."u8` literals makes byte parsing in C# as direct as `&[u8]` in Rust. `Int128` and `i128` behave the same.
+- **Rust's standard library fits this code slightly better.** `div_euclid` and `rem_euclid` give the floored `W+N/D` split in one line, where C# needs a manual floor. `split_once`, `strip_prefix` and `let … else` keep the parser flat. In C#, `checked` and `Try…(out …)` cover the same ground, with more ceremony.
+- **C# lets you build an invalid value.** `default(Rational)` is 0/0, and the compiler accepts it anywhere, as it did in the C# tests. Rust has no implicit default, so every `Rational` comes through a constructor. A C# version would need a guard on every operation or a class.
+- **The borrow checker shaped one function.** The tokenizer's `finish` closure couldn't capture its buffers mutably while the loop also used them, so they're passed in. It was a small change, but the first draft didn't compile.
+
+#### Error handling
+
+- **C#:** exceptions plus `Try…` overloads. Operators (`a + b`) throw `RationalException` with a kind, which reads well in timing code but hides the failure path. Every parser needs two entry points.
+- **Rust:** one `Result`-returning function per operation, propagated with `?`. Operators can't return `Result`, so `+` panics on overflow and `checked_add` is the real API: two APIs again, but the type system makes the importer choose. The error enum is matched exhaustively, so adding an error kind breaks the tests at compile time. C#'s `switch` over an enum needs a discard arm, so a missing case only fails at run time.
+- **Malformed input** is not an error in either: the tokenizer recovers like StepMania and marks a tag that is missing its `;` with `terminated = false`, so the importer can warn.
+
+#### Test tooling
+
+- **C#:** xUnit's `[Theory]` with `[MemberData]` turns each JSON case into its own named test, so 158 results show up and one case can be rerun alone. It needs a separate test project and three packages.
+- **Rust:** `cargo test` needs no setup, and `clippy` and `rustfmt` ship with the toolchain. The built-in harness has no parameterised tests, so each of the 9 tests loops over a section and reports every failing case at once. Per-case tests would need a crate such as `libtest-mimic` or `datatest-stable`.
+- **Feedback loop:** after a one-line change, `cargo test` reruns in 0.12 s and `dotnet test` in 1.1 s, most of it test-host startup.
+
+#### Findings
+
+- Chart code doesn't decide the language. Both ports have the same design and pass the same 158 cases on three OSes, and neither is faster across the board.
+- Rust is stricter by construction: no invalid default value, exhaustive error matching, and `Result` at every call site. C# is more convenient: operator syntax with exceptions, and better per-case test reporting.
+- **Shift-JIS has a trap for any byte tokenizer.** The second byte of some Shift-JIS characters is 0x5C, the `\` escape, so it swallows the next byte, as it does in StepMania. Neither 07 nor 08 contains one, so a shared case covers it. The importer has to choose between keeping StepMania's behaviour and detecting the encoding before tokenizing.
+- **The `"W+N/D"` grammar has gaps.** The chart format requires `0 < N < D` and `gcd(N, D) = 1` but doesn't say whether `"-0"`, leading zeros or whitespace are valid. The spike rejects all three. That is a format decision for the chart-format spec, raised in [#51](https://github.com/kthompson/stepntime/issues/51).
+
 ## Conclusion and recommendation
 
 _Waiting for (b)–(d)._
@@ -298,3 +353,4 @@ _Waiting for (b)–(d)._
 Tagged branches, listed in the Scope table above.
 
 - (a): [`spike/a-osu-framework`](https://github.com/kthompson/stepntime/tree/spike/a-osu-framework/spikes/a-osu-framework). `run.sh` runs both variants on Linux, and the `spike-a dev loop` workflow measures builds.
+- Rational and SSC tokenizer: [`spike/rational-ssc`](https://github.com/kthompson/stepntime/tree/spike/rational-ssc/spikes/rational-ssc), with C# and Rust ports that load the same `cases/*.json`.
