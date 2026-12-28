@@ -14,12 +14,14 @@ A dance rhythm game that plays StepMania/ITGmania songs and charts, with its own
 
 ## Documentation
 
+Read the docs at https://kthompson.github.io/stepntime/.
+
 The docs site uses [VitePress](https://vitepress.dev/) with [pnpm](https://pnpm.io/) (enable it with `corepack enable`):
 
 ```sh
 cd docs
 pnpm install
-pnpm dev      # local preview
+pnpm dev      # local preview at http://localhost:5173/stepntime/
 pnpm build    # static site in docs/.vitepress/dist
 ```
 
