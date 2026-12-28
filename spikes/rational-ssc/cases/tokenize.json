@@ -1,0 +1,548 @@
+{
+  "tokenize": [
+    {
+      "name": "simple",
+      "input": "#TITLE:Song;",
+      "tags": [
+        {
+          "name": "TITLE",
+          "params": [
+            "Song"
+          ],
+          "line": 1,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "multiple params",
+      "input": "#NOTES:dance-single:Me:Hard:9:0,0:1000\n;",
+      "tags": [
+        {
+          "name": "NOTES",
+          "params": [
+            "dance-single",
+            "Me",
+            "Hard",
+            "9",
+            "0,0",
+            "1000"
+          ],
+          "line": 1,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "no value",
+      "input": "#SELECTABLE;",
+      "tags": [
+        {
+          "name": "SELECTABLE",
+          "params": [],
+          "line": 1,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "empty value",
+      "input": "#OFFSET:;",
+      "tags": [
+        {
+          "name": "OFFSET",
+          "params": [
+            ""
+          ],
+          "line": 1,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "trims value whitespace",
+      "input": "#TITLE:  padded \t ;",
+      "tags": [
+        {
+          "name": "TITLE",
+          "params": [
+            "padded"
+          ],
+          "line": 1,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "trims name",
+      "input": "# TITLE :x;",
+      "tags": [
+        {
+          "name": "TITLE",
+          "params": [
+            "x"
+          ],
+          "line": 1,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "keeps inner newlines",
+      "input": "#BPMS:0=120,\n4=140\n;",
+      "tags": [
+        {
+          "name": "BPMS",
+          "params": [
+            "0=120,\n4=140"
+          ],
+          "line": 1,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "crlf dropped",
+      "input": "#BPMS:0=120,\r\n4=140\r\n;\r\n#TITLE:x;",
+      "tags": [
+        {
+          "name": "BPMS",
+          "params": [
+            "0=120,\n4=140"
+          ],
+          "line": 1,
+          "terminated": true
+        },
+        {
+          "name": "TITLE",
+          "params": [
+            "x"
+          ],
+          "line": 4,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "lowercase name kept",
+      "input": "#subtitle:x;",
+      "tags": [
+        {
+          "name": "subtitle",
+          "params": [
+            "x"
+          ],
+          "line": 1,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "duplicate tags kept in order",
+      "input": "#TITLE:a;\n#TITLE:b;",
+      "tags": [
+        {
+          "name": "TITLE",
+          "params": [
+            "a"
+          ],
+          "line": 1,
+          "terminated": true
+        },
+        {
+          "name": "TITLE",
+          "params": [
+            "b"
+          ],
+          "line": 2,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "line comment outside",
+      "input": "// header\n#TITLE:x; // trailing\n",
+      "tags": [
+        {
+          "name": "TITLE",
+          "params": [
+            "x"
+          ],
+          "line": 2,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "line comment inside value",
+      "input": "#BPMS:0=120 // c\n;",
+      "tags": [
+        {
+          "name": "BPMS",
+          "params": [
+            "0=120"
+          ],
+          "line": 1,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "comment hides semicolon",
+      "input": "#TITLE:a // ;\nb;",
+      "tags": [
+        {
+          "name": "TITLE",
+          "params": [
+            "a \nb"
+          ],
+          "line": 1,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "single slash is text",
+      "input": "#TITLE:a/b;",
+      "tags": [
+        {
+          "name": "TITLE",
+          "params": [
+            "a/b"
+          ],
+          "line": 1,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "escape colon",
+      "input": "#TITLE:a\\:b;",
+      "tags": [
+        {
+          "name": "TITLE",
+          "params": [
+            "a:b"
+          ],
+          "line": 1,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "escape semicolon",
+      "input": "#TITLE:a\\;b;",
+      "tags": [
+        {
+          "name": "TITLE",
+          "params": [
+            "a;b"
+          ],
+          "line": 1,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "escape hash",
+      "input": "#TITLE:\\#1;",
+      "tags": [
+        {
+          "name": "TITLE",
+          "params": [
+            "#1"
+          ],
+          "line": 1,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "escape backslash",
+      "input": "#TITLE:a\\\\b;",
+      "tags": [
+        {
+          "name": "TITLE",
+          "params": [
+            "a\\b"
+          ],
+          "line": 1,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "escape slash stops comment",
+      "input": "#TITLE:a\\//b;",
+      "tags": [
+        {
+          "name": "TITLE",
+          "params": [
+            "a//b"
+          ],
+          "line": 1,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "trailing backslash at eof",
+      "input": "#TITLE:a\\",
+      "tags": [
+        {
+          "name": "TITLE",
+          "params": [
+            "a"
+          ],
+          "line": 1,
+          "terminated": false
+        }
+      ]
+    },
+    {
+      "name": "hash mid-line is text",
+      "input": "#TITLE:We're #1;",
+      "tags": [
+        {
+          "name": "TITLE",
+          "params": [
+            "We're #1"
+          ],
+          "line": 1,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "missing semicolon ended by hash line",
+      "input": "#TITLE:a\n#ARTIST:b;",
+      "tags": [
+        {
+          "name": "TITLE",
+          "params": [
+            "a"
+          ],
+          "line": 1,
+          "terminated": false
+        },
+        {
+          "name": "ARTIST",
+          "params": [
+            "b"
+          ],
+          "line": 2,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "missing semicolon indented hash",
+      "input": "#TITLE:a\n  \t#ARTIST:b;",
+      "tags": [
+        {
+          "name": "TITLE",
+          "params": [
+            "a"
+          ],
+          "line": 1,
+          "terminated": false
+        },
+        {
+          "name": "ARTIST",
+          "params": [
+            "b"
+          ],
+          "line": 2,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "missing semicolon at eof",
+      "input": "#NOTES:\n1000\n0000\n",
+      "tags": [
+        {
+          "name": "NOTES",
+          "params": [
+            "1000\n0000"
+          ],
+          "line": 1,
+          "terminated": false
+        }
+      ]
+    },
+    {
+      "name": "stray text ignored",
+      "input": "junk\n#TITLE:x;more junk\n#ARTIST:y;",
+      "tags": [
+        {
+          "name": "TITLE",
+          "params": [
+            "x"
+          ],
+          "line": 2,
+          "terminated": true
+        },
+        {
+          "name": "ARTIST",
+          "params": [
+            "y"
+          ],
+          "line": 3,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "stray hash after value",
+      "input": "#TITLE:x; #ARTIST:y;",
+      "tags": [
+        {
+          "name": "TITLE",
+          "params": [
+            "x"
+          ],
+          "line": 1,
+          "terminated": true
+        },
+        {
+          "name": "ARTIST",
+          "params": [
+            "y"
+          ],
+          "line": 1,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "utf8 bom skipped",
+      "input": "﻿#TITLE:x;",
+      "tags": [
+        {
+          "name": "TITLE",
+          "params": [
+            "x"
+          ],
+          "line": 1,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "empty input",
+      "input": "",
+      "tags": []
+    },
+    {
+      "name": "no tags",
+      "input": "just text\n// and a comment\n",
+      "tags": []
+    },
+    {
+      "name": "lone hash at eof",
+      "input": "#",
+      "tags": [
+        {
+          "name": "",
+          "params": [],
+          "line": 1,
+          "terminated": false
+        }
+      ]
+    },
+    {
+      "name": "empty name",
+      "input": "#:x;",
+      "tags": [
+        {
+          "name": "",
+          "params": [
+            "x"
+          ],
+          "line": 1,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "utf8 value bytes kept",
+      "input": "#TITLE:Café;",
+      "tags": [
+        {
+          "name": "TITLE",
+          "params": [
+            "Café"
+          ],
+          "line": 1,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "escape outside a tag",
+      "input": "\\#TITLE:x;\n#ARTIST:y;",
+      "tags": [
+        {
+          "name": "ARTIST",
+          "params": [
+            "y"
+          ],
+          "line": 2,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "escaped newline counts the line",
+      "input": "#TITLE:a\\\nb;\n#ARTIST:y;",
+      "tags": [
+        {
+          "name": "TITLE",
+          "params": [
+            "a\nb"
+          ],
+          "line": 1,
+          "terminated": true
+        },
+        {
+          "name": "ARTIST",
+          "params": [
+            "y"
+          ],
+          "line": 3,
+          "terminated": true
+        }
+      ]
+    },
+    {
+      "name": "shift-jis bytes kept",
+      "input_hex": "235449544c453a835c3b",
+      "tags": [
+        {
+          "name": "TITLE",
+          "params_hex": [
+            "833b"
+          ],
+          "line": 1,
+          "terminated": false
+        }
+      ],
+      "note": "0x83 0x5C is Shift-JIS katakana SO; the 0x5C trail byte looks like '\\\\' and is taken as an escape of ';', the same as StepMania's MsdFile. The value then runs to EOF."
+    },
+    {
+      "name": "latin-1 bytes kept",
+      "input_hex": "235449544c453a436166e93b",
+      "tags": [
+        {
+          "name": "TITLE",
+          "params_hex": [
+            "436166e9"
+          ],
+          "line": 1,
+          "terminated": true
+        }
+      ]
+    }
+  ]
+}

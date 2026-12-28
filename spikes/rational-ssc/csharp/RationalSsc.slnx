@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Chart/Chart.csproj" />
+  <Project Path="Chart.Tests/Chart.Tests.csproj" />
+  <Project Path="Bench/Bench.csproj" />
+</Solution>

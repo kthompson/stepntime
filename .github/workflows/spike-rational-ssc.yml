@@ -1,0 +1,49 @@
+# Shared-case tests and benchmark for the M1 Rational + SSC tokenizer ports (#18).
+# Lives only on the spike/rational-ssc branch.
+name: Spike rational-ssc
+
+on:
+  push:
+    branches: [spike/rational-ssc]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.lang }} (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        lang: [csharp, rust]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: spikes/rational-ssc/${{ matrix.lang }}
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      DOTNET_NOLOGO: 1
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@v4
+      - if: matrix.lang == 'csharp'
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - if: matrix.lang == 'csharp'
+        name: Test and benchmark (C#)
+        run: |
+          dotnet test Chart.Tests -c Release
+          dotnet run -c Release --project Bench
+      - if: matrix.lang == 'rust'
+        name: Test and benchmark (Rust)
+        run: |
+          rustup toolchain install stable --profile minimal -c clippy,rustfmt
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+          cargo run --release --bin bench
