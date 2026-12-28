@@ -1,0 +1,12 @@
+/home/kevin/code/personal/copilot-worktrees/stepntime/kthompson-supreme-waffle/spikes/rational-ssc/csharp/Chart/bin/Debug/net10.0/Chart.deps.json
+/home/kevin/code/personal/copilot-worktrees/stepntime/kthompson-supreme-waffle/spikes/rational-ssc/csharp/Chart/bin/Debug/net10.0/Chart.dll
+/home/kevin/code/personal/copilot-worktrees/stepntime/kthompson-supreme-waffle/spikes/rational-ssc/csharp/Chart/bin/Debug/net10.0/Chart.pdb
+/home/kevin/code/personal/copilot-worktrees/stepntime/kthompson-supreme-waffle/spikes/rational-ssc/csharp/Chart/obj/Debug/net10.0/Chart.GeneratedMSBuildEditorConfig.editorconfig
+/home/kevin/code/personal/copilot-worktrees/stepntime/kthompson-supreme-waffle/spikes/rational-ssc/csharp/Chart/obj/Debug/net10.0/Chart.AssemblyInfoInputs.cache
+/home/kevin/code/personal/copilot-worktrees/stepntime/kthompson-supreme-waffle/spikes/rational-ssc/csharp/Chart/obj/Debug/net10.0/Chart.AssemblyInfo.cs
+/home/kevin/code/personal/copilot-worktrees/stepntime/kthompson-supreme-waffle/spikes/rational-ssc/csharp/Chart/obj/Debug/net10.0/Chart.csproj.CoreCompileInputs.cache
+/home/kevin/code/personal/copilot-worktrees/stepntime/kthompson-supreme-waffle/spikes/rational-ssc/csharp/Chart/obj/Debug/net10.0/Chart.sourcelink.json
+/home/kevin/code/personal/copilot-worktrees/stepntime/kthompson-supreme-waffle/spikes/rational-ssc/csharp/Chart/obj/Debug/net10.0/Chart.dll
+/home/kevin/code/personal/copilot-worktrees/stepntime/kthompson-supreme-waffle/spikes/rational-ssc/csharp/Chart/obj/Debug/net10.0/refint/Chart.dll
+/home/kevin/code/personal/copilot-worktrees/stepntime/kthompson-supreme-waffle/spikes/rational-ssc/csharp/Chart/obj/Debug/net10.0/Chart.pdb
+/home/kevin/code/personal/copilot-worktrees/stepntime/kthompson-supreme-waffle/spikes/rational-ssc/csharp/Chart/obj/Debug/net10.0/ref/Chart.dll
