@@ -1,6 +1,6 @@
 # Experiment 0002: M1 stack spike
 
-- **Status:** Planned
+- **Status:** Running
 - **Date:** 2026-12-27
 - **Informs:** [ADR-0004](../adr/0004-language)
 
@@ -93,18 +93,117 @@ These need checking with real hardware before release. They aren't needed to cho
 
 Filled in from each results file's `environment` section.
 
+### (a) C# + osu-framework + BASS
+
+| Prototype | Stack | Commit | OS | Machine | Audio | Refresh (Hz) | Versions |
+|---|---|---|---|---|---|---|---|
+| a (sdl-timestamps) | C# + osu-framework + BASS | 0f0b414ad92bdb0558d2d7e075990546c79a05b1 | Pop!_OS 24.04 LTS (kernel 7.1.5.76070105) | local | Default, BASS via ALSA (default), 44100 Hz, 441 frames | 60 | .NET 10.0.8, osu-framework 2026.1222.0.0, BASS 2.4.18.3, BASSmix 2.4.13.1, renderer OpenGL |
+| a (stock) | C# + osu-framework + BASS | 0f0b414ad92bdb0558d2d7e075990546c79a05b1 | Pop!_OS 24.04 LTS (kernel 7.1.5.76070105) | local | Default, BASS via ALSA (default), 44100 Hz, 441 frames | 60 | .NET 10.0.8, osu-framework 2026.1222.0.0, BASS 2.4.18.3, BASSmix 2.4.13.1, renderer OpenGL |
+
+- **Run:** 2026-12-27, on Kevin's desktop (Intel Core i7-14700K) while it was also in normal use, including a game running in the background. Both variants ran headless: Xvfb with Mesa llvmpipe (`llvmpipe (LLVM 20.1.2, 256 bits)`), and BASS output through ALSA → PipeWire into a private null sink, so nothing played on the speakers.
+- **Variants:** `stock` judges input the way osu-framework hands it over: the update frame's clock, with the track's `CurrentTime` (`timestampSource: frame`). `sdl-timestamps` adds a 30-line shim that interposes on osu-framework's SDL3 event filter, reads each joystick event's SDL timestamp, and converts it to host time with `SDL_GetTicksNS` (`timestampSource: os`).
+- **Clock mapping:** host time is `Stopwatch` (`CLOCK_MONOTONIC`). An SDL timestamp is converted as `host now − (SDL_GetTicksNS() − event.timestamp)`. Audio time is `BASS_Mixer_ChannelGetPosition` of the track's stream, the same position osu-framework's `TrackBass` uses.
+- **Injector:** a `uinput` virtual gamepad pressing `BTN_TRIGGER_HAPPY1`–`4`. The prototype ignores every other joystick. The keyboard isn't injected, so a test run can't type into other windows.
+- **Raw results:** gzipped results files on the prototype branch, [`spikes/a-osu-framework/results/`](https://github.com/kthompson/stepntime/tree/spike/a-osu-framework/spikes/a-osu-framework/results).
+
 ## Results
 
-_Not run yet._ Paste the analysis script's tables here.
+The analysis script's tables, one section per prototype.
+
+### (a) C# + osu-framework + BASS
+
+#### Exit criteria
+
+| Prototype | Input bias < 1 ms | No hitches | Decode | Video sync | No licence cost | Dev loop |
+|---|---|---|---|---|---|---|
+| a (sdl-timestamps) | ✅ -0.335 ms | ✅ 0 | ✅ 5/5 | ✅ 32.15 ms | ✅ | ✅ 3/3 |
+| a (stock) | ✅ -0.688 ms | ✅ 0 | ✅ 5/5 | ❌ 35.23 ms | ✅ | ✅ 3/3 |
+
+#### Audio clock and latency
+
+| Prototype | Samples | Duration (s) | Jitter SD (ms) | Jitter max (ms) | Rate error (ppm) | Reported latency (ms) | Loopback median (ms) |
+|---|---|---|---|---|---|---|---|
+| a (sdl-timestamps) | 30000 | 30.0 | 0.014 | 0.543 | 0.1 | 15.0 | 20.5 |
+| a (stock) | 30000 | 30.0 | 0.013 | 0.514 | 0.1 | 15.0 | 17.3 |
+
+#### Input timestamps
+
+| Prototype | Source | Events | OS error p50 (ms) | OS error p99 (ms) | Delivery p50 (ms) | Delivery p99 (ms) |
+|---|---|---|---|---|---|---|
+| a (sdl-timestamps) | os | 160 | 0.122 | 0.333 | 0.354 | 0.949 |
+| a (stock) | frame | 160 | 1.859 | 2.936 | 0.021 | 0.389 |
+
+#### Judgment
+
+| Prototype | Calibration (ms) | Reported calibration (ms) | Notes | Bias (ms) | SD (ms) | Max abs (ms) |
+|---|---|---|---|---|---|---|
+| a (sdl-timestamps) | 0.476 | 0.476 | 128 | -0.335 | 0.082 | 0.467 |
+| a (stock) | 2.210 | 2.210 | 128 | -0.688 | 0.021 | 0.731 |
+
+#### Frames and GC
+
+| Prototype | Frames | p50 (ms) | p99 (ms) | Max (ms) | Hitch limit (ms) | Hitches | GC pauses | GC max (ms) | GC total (ms) |
+|---|---|---|---|---|---|---|---|---|---|
+| a (sdl-timestamps) | 15363 | 4.17 | 4.59 | 11.89 | 25.00 | 0 | 0 | 0.00 | 0.00 |
+| a (stock) | 15362 | 4.17 | 4.62 | 10.45 | 25.00 | 0 | 0 | 0.00 | 0.00 |
+
+#### Video drift
+
+| Prototype | Video fps | Mean (ms) | Max abs (ms) | Final (ms) | Limit (ms) |
+|---|---|---|---|---|---|
+| a (sdl-timestamps) | 30 | -17.40 | 32.15 | -27.81 | 33.33 |
+| a (stock) | 30 | -16.48 | 35.23 | -26.88 | 33.33 |
+
+#### Decoding
+
+| Prototype | ogg | mp3 | wav | flac | opus |
+|---|---|---|---|---|---|
+| a (sdl-timestamps) | ✅ BASS OGG | ✅ BASS MP3 | ✅ BASS WavePCM | ✅ BASS FLAC | ✅ BASS OPUS |
+| a (stock) | ✅ BASS OGG | ✅ BASS MP3 | ✅ BASS WavePCM | ✅ BASS FLAC | ✅ BASS OPUS |
+
+#### Dev loop (clean / incremental build, s)
+
+| Prototype | windows | linux | macos |
+|---|---|---|---|
+| a (sdl-timestamps) | ✅ 16 / 1 windows-latest, .NET 10 SDK, after restore; https://github.com/kthompson/stepntime/actions/runs/52215520363 | ✅ 8 / 1 ubuntu-latest, .NET 10 SDK, after restore; https://github.com/kthompson/stepntime/actions/runs/52215520363 | ✅ 4 / 1 macos-latest, .NET 10 SDK, after restore; https://github.com/kthompson/stepntime/actions/runs/52215520363 |
+| a (stock) | ✅ 16 / 1 windows-latest, .NET 10 SDK, after restore; https://github.com/kthompson/stepntime/actions/runs/52215520363 | ✅ 8 / 1 ubuntu-latest, .NET 10 SDK, after restore; https://github.com/kthompson/stepntime/actions/runs/52215520363 | ✅ 4 / 1 macos-latest, .NET 10 SDK, after restore; https://github.com/kthompson/stepntime/actions/runs/52215520363 |
+
+#### Licence
+
+| Prototype | Blocking cost | Notes |
+|---|---|---|
+| a (sdl-timestamps) | no | BASS, BASSmix, BASS_FX, BASSFLAC and BASSOPUS are proprietary (un4seen): free for non-commercial use; otherwise EUR 125 shareware (product price <= EUR 40), EUR 950 single commercial or EUR 3450 unlimited, per platform, 40% off each extra platform. A free release with no sales or ads is non-commercial by un4seen's terms; whether that holds for a Steam release is the open question on ADR-0004 (#5). Everything else is permissive: osu-framework MIT, FFmpeg LGPL (dynamic), SDL3 zlib, Veldrid MIT, ImageSharp Six Labors Split (Apache-2.0 for open source). |
+| a (stock) | no | BASS, BASSmix, BASS_FX, BASSFLAC and BASSOPUS are proprietary (un4seen): free for non-commercial use; otherwise EUR 125 shareware (product price <= EUR 40), EUR 950 single commercial or EUR 3450 unlimited, per platform, 40% off each extra platform. A free release with no sales or ads is non-commercial by un4seen's terms; whether that holds for a Steam release is the open question on ADR-0004 (#5). Everything else is permissive: osu-framework MIT, FFmpeg LGPL (dynamic), SDL3 zlib, Veldrid MIT, ImageSharp Six Labors Split (Apache-2.0 for open source). |
+
+#### Notes on (a)
+
+- **Input bias:** both variants pass. The stock variant's bias (−0.69 ms) is close to the limit. Its 2.2 ms calibration offset is the update-frame delay that osu-framework adds to every press. SD is low because the injector is locked to the same audio clock. Real presses land at random frame phases, so they will spread by up to one update interval. The SDL-timestamp variant brings the calibration offset down to 0.48 ms and the OS timestamp error to 0.12 ms p50.
+- **Video sync:** the video stays locked to the track. Mean drift is about −17 ms (half a 30 fps frame) and doesn't grow over the 64 s phase. But max drift sits right at the 33.3 ms limit: the stock run is 1.9 ms over and the SDL-timestamp run is 1.2 ms under, and an earlier run of each variant landed on the other side. See Surprises.
+- **Decoding:** osu-framework ships only BASS core, which opens ogg, mp3 and wav. flac and opus fail with `BASS_ERROR_FILEFORM` until the BASSFLAC and BASSOPUS add-ons (same licence) are loaded. The table shows the run with the add-ons loaded. Each results file keeps the stock outcome in `diagnostics.decodeWithoutAddOns`.
+- **Frames and GC:** no hitches and no GC pauses in the judgment phase (3 pauses in the whole session, all during loading). Under Xvfb the frame limiter ran at about 240 Hz with no vsync, and the hitch limit assumes a 60 Hz display, so this doesn't show frame pacing on a real display.
+- **Latency:** BASS reports 15 ms. Loopback through the null sink's monitor gives a median of 17–21 ms. Within each run, the 20 clicks drift by about 0.1 ms per click, because the capture clock is mapped to host time.
 
 ## Conclusion and recommendation
 
-_Not run yet._
+_Waiting for (b)–(d)._
+
+### Findings from (a)
+
+- (a) meets every measurable criterion except video sync, which falls on either side of the limit from run to run (see Surprises). The engine side holds up: input bias stays under 1 ms, with no hitches, no GC pauses during play, and builds pass on all three OSes. Incremental builds take about 1.3 s.
+- The risks are ownership, not performance. Input timestamps, the audio stream handle and the video's frame time all need workarounds: an SDL event-filter shim, and reflection into the internal `TrackBass.activeStream` and `Video.CurrentFrameTime`. Every framework update can break them. ADR-0004's concern about untimestamped input is confirmed. The stock path adds about 2 ms of input latency (OS error p50 1.9 ms, p99 2.9 ms), quantised to the update frame.
+- BASS can't be swapped out: osu-framework's tracks, samples and mixer are all BASS. flac and opus need two more BASS add-ons. Whether BASS's licence is a cost (free for non-commercial use, otherwise €125–€3450 per platform) is the open question on ADR-0004 ([#5](https://github.com/kthompson/stepntime/issues/5)).
 
 ## Surprises and open questions
 
-_Not run yet._
+### (a) C# + osu-framework + BASS
+
+- **The video sync limit is the width of the measurement itself.** A player shows the latest frame whose PTS is at or before the audio time, so a perfectly synced player's drift already sweeps (−1/fps, 0]. One update tick of latency pushes the max past 1/fps. (a) flipped between pass and fail across runs on 1–2 ms. This will affect every prototype. Possible fixes are to centre the drift on half a frame, or to count a frame as late only when it is more than one frame behind its due time. Changing the criterion goes back to ADR-0004, so it's flagged here for [#5](https://github.com/kthompson/stepntime/issues/5).
+- osu-framework 2026.1222 targets `net10.0` only. Restore warns about known vulnerabilities in its transitive `SixLabors.ImageSharp` 3.1.11 (NU1902/NU1903).
+- BASS on Linux ignores `PULSE_SINK`, so the first runs played the click track on the desktop's speakers. The harness now routes BASS with `PIPEWIRE_NODE` and refuses to start unless its stream is on the null sink.
+- **Gaps for (a):** the harness ran only on Linux and only headless. CI builds Windows and macOS, but the injector has no `SendInput` or `CGEventPost` backend, so those OSes have no runtime numbers. There are no frame-pacing numbers on a real vsynced display, no hardware loopback, and keyboard input wasn't measured.
 
 ## Prototype code
 
 Tagged branches, listed in the Scope table above.
+
+- (a): [`spike/a-osu-framework`](https://github.com/kthompson/stepntime/tree/spike/a-osu-framework/spikes/a-osu-framework). `run.sh` runs both variants on Linux, and the `spike-a dev loop` workflow measures builds.
