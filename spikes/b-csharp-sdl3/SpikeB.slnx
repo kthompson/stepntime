@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/SpikeB.csproj" />
+  <Project Path="chart/SpikeB.Chart.csproj" />
+  <Project Path="tests/SpikeB.Chart.Tests.csproj" />
+</Solution>

@@ -1,0 +1,56 @@
+# Dev-loop measurement for M1 spike prototype (b). Lives only on the spike/b-csharp-sdl3 branch.
+name: Spike b dev loop
+
+on:
+  push:
+    branches: [spike/b-csharp-sdl3]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: spikes/b-csharp-sdl3
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      DOTNET_NOLOGO: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Clean build (native glue + restore + build)
+        run: |
+          now() { python3 -c 'import time; print(time.time())'; }
+          t0=$(now)
+          ./native/build.sh
+          dotnet build SpikeB.slnx -c Release
+          t1=$(now)
+          echo "CLEAN_S=$(python3 -c "print(round($t1 - $t0, 1))")" >> "$GITHUB_ENV"
+      - name: Incremental build after a one-line change
+        run: |
+          now() { python3 -c 'import time; print(time.time())'; }
+          sed -i.bak 's/const double JudgeFromS = 17.75/const double JudgeFromS = 17.750/' src/Program.cs
+          t0=$(now)
+          dotnet build SpikeB.slnx -c Release --no-restore
+          t1=$(now)
+          echo "INCR_S=$(python3 -c "print(round($t1 - $t0, 1))")" >> "$GITHUB_ENV"
+      - name: Chart tests
+        run: dotnet test tests -c Release --no-build
+      - name: Report
+        run: |
+          echo "| OS | clean build (s) | incremental build (s) |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          echo "| ${{ matrix.os }} | $CLEAN_S | $INCR_S |" >> "$GITHUB_STEP_SUMMARY"
+          echo "devloop ${{ matrix.os }} clean=$CLEAN_S incremental=$INCR_S"
