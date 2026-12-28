@@ -1,0 +1,524 @@
+{
+  "version": 1,
+  "itgmania": {
+    "version": "1.3.0-BETA-git-8a3bf8884a",
+    "commit": "8a3bf8884acdcb69363f7f0ea592138e398c71e4"
+  },
+  "environment": {
+    "globalOffsetSeconds": -0.0080000003799796104,
+    "musicRate": 1,
+    "defaultSyncOffset": "SyncOffset_ITG",
+    "showNativeLanguage": true
+  },
+  "pack": {
+    "name": "SntFixtures",
+    "hasPackIni": false,
+    "syncOffset": -0.008999999612569809
+  },
+  "song": {
+    "songDir": "/Songs/SntFixtures/11-malformed-values/",
+    "songFilePath": "/Songs/SntFixtures/11-malformed-values/11-malformed-values.sm",
+    "title": "11 Malformed Values",
+    "subtitle": "bad entries",
+    "artist": "StepNTime Fixtures",
+    "transliteration": {
+      "title": "11 Malformed Values",
+      "subtitle": "bad entries",
+      "artist": "StepNTime Fixtures"
+    },
+    "genre": "Fixture",
+    "origin": "",
+    "assets": {
+      "music": "/Songs/SntFixtures/11-malformed-values/silence.ogg",
+      "previewMusic": "/Songs/SntFixtures/11-malformed-values/silence.ogg",
+      "banner": null,
+      "background": null,
+      "jacket": null,
+      "cdTitle": null,
+      "lyrics": null
+    },
+    "preview": {
+      "start": 0,
+      "length": 4
+    },
+    "displayBpm": [120, 140],
+    "displayBpmFlags": {
+      "constant": false,
+      "random": false,
+      "secret": false
+    },
+    "firstBeat": 0,
+    "lastBeat": 17.999998092651367,
+    "firstSecond": 0.037000000476837158,
+    "lastSecond": 9.1441431045532227,
+    "musicLengthSeconds": 30,
+    "bgChanges": [],
+    "timing": {
+      "bpms": [
+        {
+          "beat": 0,
+          "bpm": 120
+        },
+        {
+          "beat": 16,
+          "bpm": 140
+        }
+      ],
+      "stops": [
+        {
+          "beat": 4,
+          "seconds": 0.25
+        }
+      ],
+      "delays": [],
+      "warps": [],
+      "fakes": [],
+      "timeSignatures": [
+        {
+          "beat": 0,
+          "numerator": 4,
+          "denominator": 4
+        }
+      ],
+      "tickcounts": [
+        {
+          "beat": 0,
+          "ticks": 4
+        }
+      ],
+      "combos": [
+        {
+          "beat": 0,
+          "hit": 1,
+          "miss": 1
+        }
+      ],
+      "speeds": [
+        {
+          "beat": 0,
+          "ratio": 1,
+          "delay": 0,
+          "unit": 0
+        }
+      ],
+      "scrolls": [
+        {
+          "beat": 0,
+          "ratio": 1
+        }
+      ],
+      "labels": [
+        {
+          "beat": 0,
+          "label": "Song Start"
+        }
+      ],
+      "timeAtBeat0": 0.037000000476837158,
+      "offset": -0.029000000096857548
+    }
+  },
+  "charts": [
+    {
+      "index": 0,
+      "stepsType": "StepsType_Dance_Single",
+      "difficulty": "Difficulty_Medium",
+      "meter": 1,
+      "description": "StepNTime",
+      "chartName": "StepNTime",
+      "chartStyle": "",
+      "credit": "StepNTime",
+      "filename": "/Songs/SntFixtures/11-malformed-values/11-malformed-values.sm",
+      "displayBpm": [120, 140],
+      "displayBpmFlags": {
+        "constant": false,
+        "random": false,
+        "secret": false
+      },
+      "usesOwnTiming": false,
+      "timing": {
+        "bpms": [
+          {
+            "beat": 0,
+            "bpm": 120
+          },
+          {
+            "beat": 16,
+            "bpm": 140
+          }
+        ],
+        "stops": [
+          {
+            "beat": 4,
+            "seconds": 0.25
+          }
+        ],
+        "delays": [],
+        "warps": [],
+        "fakes": [],
+        "timeSignatures": [
+          {
+            "beat": 0,
+            "numerator": 4,
+            "denominator": 4
+          }
+        ],
+        "tickcounts": [
+          {
+            "beat": 0,
+            "ticks": 4
+          }
+        ],
+        "combos": [
+          {
+            "beat": 0,
+            "hit": 1,
+            "miss": 1
+          }
+        ],
+        "speeds": [
+          {
+            "beat": 0,
+            "ratio": 1,
+            "delay": 0,
+            "unit": 0
+          }
+        ],
+        "scrolls": [
+          {
+            "beat": 0,
+            "ratio": 1
+          }
+        ],
+        "labels": [
+          {
+            "beat": 0,
+            "label": "Song Start"
+          }
+        ],
+        "timeAtBeat0": 0.037000000476837158,
+        "offset": -0.029000000096857548
+      },
+      "grooveStats": {
+        "hash": "18968f6a1501a0ce",
+        "version": 3
+      },
+      "radar": {
+        "PlayerNumber_P1": {
+          "Stream": 0.038095239549875259,
+          "Voltage": 0.037500001490116119,
+          "Air": 0,
+          "Freeze": 0,
+          "Chaos": 0,
+          "Notes": 8,
+          "TapsAndHolds": 8,
+          "Jumps": 0,
+          "Holds": 0,
+          "Mines": 0,
+          "Hands": 0,
+          "Rolls": 0,
+          "Lifts": 0,
+          "Fakes": 0
+        },
+        "PlayerNumber_P2": {
+          "Stream": 0.038095239549875259,
+          "Voltage": 0.037500001490116119,
+          "Air": 0,
+          "Freeze": 0,
+          "Chaos": 0,
+          "Notes": 8,
+          "TapsAndHolds": 8,
+          "Jumps": 0,
+          "Holds": 0,
+          "Mines": 0,
+          "Hands": 0,
+          "Rolls": 0,
+          "Lifts": 0,
+          "Fakes": 0
+        }
+      },
+      "notesPerMeasure": {
+        "PlayerNumber_P1": [4, 0, 3, 0, 1],
+        "PlayerNumber_P2": [4, 0, 3, 0, 1]
+      },
+      "timeSamples": [
+        {
+          "beat": 0,
+          "time": 0.037000000476837158
+        },
+        {
+          "beat": 1,
+          "time": 0.53700000047683716
+        },
+        {
+          "beat": 2,
+          "time": 1.0369999408721924
+        },
+        {
+          "beat": 3,
+          "time": 1.5369999408721924
+        },
+        {
+          "beat": 4,
+          "time": 2.0369999408721924
+        },
+        {
+          "beat": 5,
+          "time": 2.7869999408721924
+        },
+        {
+          "beat": 6,
+          "time": 3.2869999408721924
+        },
+        {
+          "beat": 7,
+          "time": 3.7869999408721924
+        },
+        {
+          "beat": 8,
+          "time": 4.2869997024536133
+        },
+        {
+          "beat": 9,
+          "time": 4.7869997024536133
+        },
+        {
+          "beat": 10,
+          "time": 5.2869997024536133
+        },
+        {
+          "beat": 11,
+          "time": 5.7869997024536133
+        },
+        {
+          "beat": 12,
+          "time": 6.2869997024536133
+        },
+        {
+          "beat": 13,
+          "time": 6.7869997024536133
+        },
+        {
+          "beat": 14,
+          "time": 7.2869997024536133
+        },
+        {
+          "beat": 15,
+          "time": 7.7869997024536133
+        },
+        {
+          "beat": 16,
+          "time": 8.2870006561279297
+        },
+        {
+          "beat": 17,
+          "time": 8.7155723571777344
+        },
+        {
+          "beat": 18,
+          "time": 9.1441431045532227
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "stepsType": "StepsType_Dance_Single",
+      "difficulty": "Difficulty_Hard",
+      "meter": 7,
+      "description": "StepNTime",
+      "chartName": "StepNTime",
+      "chartStyle": "",
+      "credit": "StepNTime",
+      "filename": "/Songs/SntFixtures/11-malformed-values/11-malformed-values.sm",
+      "displayBpm": [120, 140],
+      "displayBpmFlags": {
+        "constant": false,
+        "random": false,
+        "secret": false
+      },
+      "usesOwnTiming": false,
+      "timing": {
+        "bpms": [
+          {
+            "beat": 0,
+            "bpm": 120
+          },
+          {
+            "beat": 16,
+            "bpm": 140
+          }
+        ],
+        "stops": [
+          {
+            "beat": 4,
+            "seconds": 0.25
+          }
+        ],
+        "delays": [],
+        "warps": [],
+        "fakes": [],
+        "timeSignatures": [
+          {
+            "beat": 0,
+            "numerator": 4,
+            "denominator": 4
+          }
+        ],
+        "tickcounts": [
+          {
+            "beat": 0,
+            "ticks": 4
+          }
+        ],
+        "combos": [
+          {
+            "beat": 0,
+            "hit": 1,
+            "miss": 1
+          }
+        ],
+        "speeds": [
+          {
+            "beat": 0,
+            "ratio": 1,
+            "delay": 0,
+            "unit": 0
+          }
+        ],
+        "scrolls": [
+          {
+            "beat": 0,
+            "ratio": 1
+          }
+        ],
+        "labels": [
+          {
+            "beat": 0,
+            "label": "Song Start"
+          }
+        ],
+        "timeAtBeat0": 0.037000000476837158,
+        "offset": -0.029000000096857548
+      },
+      "grooveStats": {
+        "hash": "eea7fc3eab8828ef",
+        "version": 3
+      },
+      "radar": {
+        "PlayerNumber_P1": {
+          "Stream": 0.05714285746216774,
+          "Voltage": 0.035000000149011612,
+          "Air": 0.13333334028720856,
+          "Freeze": 0,
+          "Chaos": 0,
+          "Notes": 12,
+          "TapsAndHolds": 8,
+          "Jumps": 4,
+          "Holds": 0,
+          "Mines": 0,
+          "Hands": 0,
+          "Rolls": 0,
+          "Lifts": 0,
+          "Fakes": 0
+        },
+        "PlayerNumber_P2": {
+          "Stream": 0.05714285746216774,
+          "Voltage": 0.035000000149011612,
+          "Air": 0.13333334028720856,
+          "Freeze": 0,
+          "Chaos": 0,
+          "Notes": 12,
+          "TapsAndHolds": 8,
+          "Jumps": 4,
+          "Holds": 0,
+          "Mines": 0,
+          "Hands": 0,
+          "Rolls": 0,
+          "Lifts": 0,
+          "Fakes": 0
+        }
+      },
+      "notesPerMeasure": {
+        "PlayerNumber_P1": [4, 4],
+        "PlayerNumber_P2": [4, 4]
+      },
+      "timeSamples": [
+        {
+          "beat": 0,
+          "time": 0.037000000476837158
+        },
+        {
+          "beat": 1,
+          "time": 0.53700000047683716
+        },
+        {
+          "beat": 2,
+          "time": 1.0369999408721924
+        },
+        {
+          "beat": 3,
+          "time": 1.5369999408721924
+        },
+        {
+          "beat": 4,
+          "time": 2.0369999408721924
+        },
+        {
+          "beat": 5,
+          "time": 2.7869999408721924
+        },
+        {
+          "beat": 6,
+          "time": 3.2869999408721924
+        },
+        {
+          "beat": 7,
+          "time": 3.7869999408721924
+        },
+        {
+          "beat": 8,
+          "time": 4.2869997024536133
+        },
+        {
+          "beat": 9,
+          "time": 4.7869997024536133
+        },
+        {
+          "beat": 10,
+          "time": 5.2869997024536133
+        },
+        {
+          "beat": 11,
+          "time": 5.7869997024536133
+        },
+        {
+          "beat": 12,
+          "time": 6.2869997024536133
+        },
+        {
+          "beat": 13,
+          "time": 6.7869997024536133
+        },
+        {
+          "beat": 14,
+          "time": 7.2869997024536133
+        },
+        {
+          "beat": 15,
+          "time": 7.7869997024536133
+        },
+        {
+          "beat": 16,
+          "time": 8.2870006561279297
+        },
+        {
+          "beat": 17,
+          "time": 8.7155723571777344
+        },
+        {
+          "beat": 18,
+          "time": 9.1441431045532227
+        }
+      ]
+    }
+  ]
+}

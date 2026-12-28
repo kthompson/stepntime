@@ -23,7 +23,8 @@ Source: ITGmania `release` branch, commit `8a3bf88`.
 - **No Lua `NoteData` binding.** `Steps::GetNoteData()` is C++-only, and `GetSMNoteData` is commented out. Individual notes can't be enumerated from Lua.
 - **No `Song:GetOffset`.** Derive it from `GetElapsedTimeFromBeat(0)` (verify with segments at beat 0). The derived offset **includes the pack's sync offset**: ITGmania adds the group offset (−0.009 s for `Pack.ini` `SyncOffset=ITG`, 0 for `SyncOffset=NULL`, the `DefaultSyncOffset` preference when there is no `Pack.ini`) to the song offset (`src/TimingData.cpp`, `src/Group.cpp`). The oracle must record each pack's sync setting and compare against our offset plus the [`syncBias`](/design/chart-format#pack-snt-yaml) adjustment.
 - **Edit charts.** `GetDifficulty` returns `Difficulty_Edit`; our importer maps these to `custom` charts with an `id` derived from `GetDescription` ([Conversion](/design/chart-format#conversion)).
-- **No headless script runner.** `CommandLineActions.cpp` handles only `--ExportLuaInformation` and `--version`. Run the dump from a minimal theme on startup.
+- **No headless script runner.** `CommandLineActions.cpp` handles only `--ExportLuaInformation` and `--version`. Run the dump from a minimal theme on startup; it runs without a display under `xvfb-run` ([Experiment 0001](/experiments/0001-oracle-theme#running)).
+- **Text isn't transcoded.** Non-UTF-8 tags (Shift-JIS, Latin-1) come back from Lua as raw bytes ([Experiment 0001](/experiments/0001-oracle-theme#engine-behavior-the-dumps-record)).
 
 ## Note verification without per-note data
 
@@ -37,12 +38,14 @@ SHA1( minimized SM note string            // each measure reduced to its minimal
 
 Reproducing this exactly lets an equal hash prove identical notes and BPMs. To narrow down mismatches:
 
-- per-type counts via `Steps:GetRadarValues` (binding still to be confirmed);
+- per-type counts via `Steps:GetRadarValues` (bound; [Experiment 0001](/experiments/0001-oracle-theme#open-question-1-is-steps-getradarvalues-bound));
 - diffs of our `.ssc` re-export;
-- possibly ITGmania's song cache files (to check whether they contain parsed note data).
+- per-row beats via `Steps:GetNoteAnnotations` (bound, not yet in the [format](/design/oracle-output)).
+
+ITGmania's song cache files don't help: they hold derived stats and the hash, but no notes ([Experiment 0001](/experiments/0001-oracle-theme#open-question-2-does-the-song-cache-hold-parsed-note-data)).
 
 ## Running
 
 1. Initialise ITGmania's submodules and build it once (test-only; [ADR-0003](/adr/0003-no-cpp)).
-2. Install `tools/oracle-theme` and point the song folders at the corpus.
-3. Launch; the theme dumps JSON per song to the output folder ([format](/design/oracle-output)) and exits.
+2. Run `tools/oracle-theme/run.sh <itgmania checkout> <output dir> <pack dir>...`. It installs the theme in a scratch user folder and links the packs into it.
+3. The theme dumps JSON per song to the output folder ([format](/design/oracle-output)) and exits. See the [theme README](https://github.com/kthompson/stepntime/tree/main/tools/oracle-theme) for build and run details.

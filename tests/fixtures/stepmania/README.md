@@ -31,7 +31,7 @@ tests/fixtures/stepmania/
 | `10-malformed-tags` | `.ssc` | Malformed: UTF-8 BOM, CRLF line endings, duplicate `#TITLE`, lowercase tag name, unknown tags, a tag with no `:`, an empty `#OFFSET`, an indented tag, `//` comments inside values and notes, stray text between tags. |
 | `11-malformed-values` | `.sm` | Malformed: junk and half-written `#BPMS`/`#STOPS` entries, padded values, legacy difficulty names (`Trick`, `Heavy`), a non-numeric meter, empty radar values, short and long note rows, an empty measure, an unknown note character, a hold with no tail, a tail with no head, blank and indented note lines, a trailing `,` before `;`. |
 
-The expected result for each song, including how the malformed ones are recovered, is whatever ITGmania produces: the oracle ([ADR-0007](../../../docs/adr/0007-itgmania-reference-and-lua-oracle.md)) records it.
+The expected result for each song, including how the malformed ones are recovered, is whatever ITGmania produces: the oracle ([ADR-0007](../../../docs/adr/0007-itgmania-reference-and-lua-oracle.md)) records it in [`tests/fixtures/oracle/`](../oracle/README.md). Regenerate those dumps whenever a song here changes.
 
 ## Encodings and line endings
 
