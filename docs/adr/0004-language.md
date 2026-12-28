@@ -15,14 +15,16 @@ A dance game is unusually sensitive to timing. Judgments need sub-millisecond-ac
   - there is no backend abstraction for swapping in miniaudio.
 - **SDL3** provides nanosecond event timestamps to any engine built on it.
 - **miniaudio** (public domain) has usable .NET and Rust bindings; Vorbis and Opus need additional decoders.
+- **Rust engines** (Bevy, Fyrox, macroquad, ggez, notan) all get input from winit or miniquad, which don't yet expose OS event timestamps (winit [#1194](https://github.com/rust-windowing/winit/issues/1194), draft [#4562](https://github.com/rust-windowing/winit/pull/4562)). Bevy is the strongest of them, and kira offers audio-thread clocks for scheduling.
 
 ## Decision (proposed)
 
-Choose between **C#/.NET** and **Rust** after the M1 spike, which builds three throwaway prototypes:
+Choose between **C#/.NET** and **Rust** after the M1 spike, which builds four throwaway prototypes:
 
 1. C# + osu-framework + BASS
 2. C# custom engine: SDL3 + miniaudio + FFmpeg
 3. Rust custom engine: SDL3 + wgpu + miniaudio (or cpal/symphonia) + FFmpeg
+4. Rust on an existing engine: Bevy + kira + FFmpeg, measured with stock input and then with an OS-timestamp input shim
 
 **Exit criteria:**
 
@@ -33,7 +35,7 @@ Choose between **C#/.NET** and **Rust** after the M1 spike, which builds three t
 - no blocking licence cost;
 - a workable dev loop on Windows, Linux and macOS.
 
-The spike also ports the `Rational` type and SSC tokenizer to options 2 and 3 to compare how chart code feels in each language.
+The spike also ports the `Rational` type and SSC tokenizer to options 2 and 3 (option 4 shares option 3's Rust port) to compare how chart code feels in each language.
 
 TypeScript is not a candidate for the game client (weaker typing guarantees; timing risk in a browser/Electron runtime). It remains the choice for web tooling ([ADR-0014](./0014-typescript-tooling)).
 
