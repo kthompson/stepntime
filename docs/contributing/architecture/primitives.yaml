@@ -272,11 +272,12 @@ primitives:
     group: project
     name: Repo workflow & agent tooling
     status: active
-    summary: Agent instructions, issue/PR templates, CI and the primitives classifier.
+    summary: Agent instructions, issue/PR templates, CI, the primitives classifier and the spike analysis script.
     code:
       - .github/
       - AGENTS.md
       - tools/primitives/
+      - tools/spike-analysis/
       - docs/contributing/
     docs:
       - AGENTS.md

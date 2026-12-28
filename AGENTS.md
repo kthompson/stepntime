@@ -30,6 +30,8 @@ Standing instructions for coding agents (and humans) working in this repo. Keep 
 cd docs && pnpm install && pnpm build
 # repo tooling (primitives map + classifier)
 cd tools/primitives && pnpm install && pnpm check
+# M1 spike analysis script
+cd tools/spike-analysis && pnpm install && pnpm check
 ```
 
 Add language-specific commands here once [ADR-0004](docs/adr/0004-language.md) is decided.
