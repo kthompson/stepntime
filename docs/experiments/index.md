@@ -6,4 +6,4 @@ Start a new report from the [template](./template), saved as `docs/experiments/N
 
 ## Reports
 
-_None yet._
+- [0002: M1 stack spike](./0002-stack-spike) (planned): brief, plus its [measurement harness](./0002-stack-spike-harness).

@@ -1,0 +1,279 @@
+{
+  "format": "stepntime-spike-results",
+  "version": 1,
+  "prototype": {
+    "id": "b",
+    "variant": null,
+    "name": "C# + SDL3 + miniaudio + FFmpeg (synthetic sample)",
+    "commit": "0000000"
+  },
+  "environment": {
+    "os": "Windows 11 24H2 (26100.2605)",
+    "machine": "local",
+    "cpu": "Synthetic CPU",
+    "gpu": "Synthetic GPU",
+    "audio": {
+      "device": "Speakers (Synthetic)",
+      "api": "WASAPI shared",
+      "sampleRate": 48000,
+      "bufferFrames": 480
+    },
+    "display": {
+      "refreshHz": 60
+    },
+    "versions": {
+      ".NET": "9.0.1",
+      "SDL": "3.2.4",
+      "miniaudio": "0.11.21"
+    }
+  },
+  "audioClock": [
+    {
+      "hostNs": 0,
+      "audioS": 0.50025
+    },
+    {
+      "hostNs": 100000000,
+      "audioS": 0.599755
+    },
+    {
+      "hostNs": 200000000,
+      "audioS": 0.69976
+    },
+    {
+      "hostNs": 300000000,
+      "audioS": 0.800265
+    },
+    {
+      "hostNs": 400000000,
+      "audioS": 0.90027
+    },
+    {
+      "hostNs": 500000000,
+      "audioS": 0.999775
+    },
+    {
+      "hostNs": 600000000,
+      "audioS": 1.09978
+    },
+    {
+      "hostNs": 700000000,
+      "audioS": 1.200285
+    }
+  ],
+  "latency": {
+    "reportedMs": 20.0,
+    "loopbackMs": [
+      21.0,
+      22.5,
+      21.5
+    ]
+  },
+  "input": {
+    "timestampSource": "os",
+    "calibrationOffsetMs": 10.0,
+    "events": [
+      {
+        "phase": "calibration",
+        "device": "keyboard",
+        "lane": 0,
+        "injectedNs": 40000000000,
+        "osNs": 40000050000,
+        "receivedNs": 40001050000,
+        "targetS": 2.0,
+        "judgedS": 2.009
+      },
+      {
+        "phase": "calibration",
+        "device": "keyboard",
+        "lane": 1,
+        "injectedNs": 40500000000,
+        "osNs": 40500050000,
+        "receivedNs": 40501050000,
+        "targetS": 2.5,
+        "judgedS": 2.511
+      },
+      {
+        "phase": "calibration",
+        "device": "keyboard",
+        "lane": 2,
+        "injectedNs": 41000000000,
+        "osNs": 41000050000,
+        "receivedNs": 41001050000,
+        "targetS": 3.0,
+        "judgedS": 3.01
+      },
+      {
+        "phase": "calibration",
+        "device": "keyboard",
+        "lane": 3,
+        "injectedNs": 41500000000,
+        "osNs": 41500050000,
+        "receivedNs": 41501050000,
+        "targetS": 3.5,
+        "judgedS": 3.51
+      },
+      {
+        "phase": "judgment",
+        "device": "keyboard",
+        "lane": 0,
+        "injectedNs": 42000000000,
+        "osNs": 42000050000,
+        "receivedNs": 42001050000,
+        "targetS": 4.0,
+        "judgedS": 4.0105
+      },
+      {
+        "phase": "judgment",
+        "device": "keyboard",
+        "lane": 1,
+        "injectedNs": 42500000000,
+        "osNs": 42500050000,
+        "receivedNs": 42501050000,
+        "targetS": 4.5,
+        "judgedS": 4.5095
+      },
+      {
+        "phase": "judgment",
+        "device": "keyboard",
+        "lane": 2,
+        "injectedNs": 43000000000,
+        "osNs": 43000050000,
+        "receivedNs": 43001050000,
+        "targetS": 5.0,
+        "judgedS": 5.01025
+      },
+      {
+        "phase": "judgment",
+        "device": "keyboard",
+        "lane": 3,
+        "injectedNs": 43500000000,
+        "osNs": 43500200000,
+        "receivedNs": 43503200000,
+        "targetS": 5.5,
+        "judgedS": 5.51025
+      }
+    ]
+  },
+  "frames": {
+    "presentNs": [
+      56000000000,
+      56016666667,
+      56033333334,
+      56050000001,
+      56066666668,
+      56083333335,
+      56123333335,
+      56140000002,
+      56156666669,
+      56173333336,
+      56190000003,
+      56206666670
+    ]
+  },
+  "gc": {
+    "collector": ".NET workstation, concurrent",
+    "pauses": [
+      {
+        "startNs": 58000000000,
+        "durationMs": 0.8,
+        "generation": 0
+      },
+      {
+        "startNs": 60000000000,
+        "durationMs": 1.2,
+        "generation": 1
+      }
+    ]
+  },
+  "video": {
+    "fps": 30,
+    "samples": [
+      {
+        "audioS": 20.0,
+        "ptsS": 20.005
+      },
+      {
+        "audioS": 20.5,
+        "ptsS": 20.492
+      },
+      {
+        "audioS": 21.0,
+        "ptsS": 21.012
+      },
+      {
+        "audioS": 21.5,
+        "ptsS": 21.503
+      }
+    ]
+  },
+  "decode": [
+    {
+      "format": "ogg",
+      "codec": "vorbis",
+      "ok": true,
+      "decodedS": 90.0,
+      "expectedS": 90.0,
+      "note": ""
+    },
+    {
+      "format": "mp3",
+      "codec": "mp3",
+      "ok": true,
+      "decodedS": 90.0,
+      "expectedS": 90.0,
+      "note": ""
+    },
+    {
+      "format": "wav",
+      "codec": "pcm_s16le",
+      "ok": true,
+      "decodedS": 90.0,
+      "expectedS": 90.0,
+      "note": ""
+    },
+    {
+      "format": "flac",
+      "codec": "flac",
+      "ok": true,
+      "decodedS": 90.0,
+      "expectedS": 90.0,
+      "note": ""
+    },
+    {
+      "format": "opus",
+      "codec": "opus",
+      "ok": false,
+      "decodedS": null,
+      "expectedS": 90.0,
+      "note": "no Opus decoder"
+    }
+  ],
+  "devLoop": [
+    {
+      "os": "windows",
+      "build": "ok",
+      "cleanBuildS": 48,
+      "incrementalBuildS": 4,
+      "note": ""
+    },
+    {
+      "os": "linux",
+      "build": "ok",
+      "cleanBuildS": 41,
+      "incrementalBuildS": 3,
+      "note": ""
+    },
+    {
+      "os": "macos",
+      "build": "ok",
+      "cleanBuildS": 55,
+      "incrementalBuildS": 5,
+      "note": ""
+    }
+  ],
+  "licence": {
+    "blockingCost": false,
+    "notes": "SDL3 zlib, miniaudio public domain, FFmpeg LGPL (dynamic)"
+  }
+}
