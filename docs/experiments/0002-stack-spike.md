@@ -274,6 +274,123 @@ A second run gave the same picture: bias 0.037 ms (SD 0.092, max 0.98), clock ji
 - **X timestamps have 1 ms resolution.** The injector fires at exact 0.5 s audio times, which keeps its phase against the ms grid almost constant. Truncation therefore adds an offset that calibration removes, and almost no spread. Real presses would add uniform ±0.5 ms error (SD ≈ 0.29 ms) to the judgment SD.
 - **Loopback ends at the null sink's monitor.** It measures miniaudio, PulseAudio and the PipeWire graph, not a DAC.
 
+### Prototype (c): Rust + SDL3 + wgpu + miniaudio + FFmpeg
+
+Run on 2026-12-28 from [`spike/c-rust-sdl3`](https://github.com/kthompson/stepntime/tree/spike/c-rust-sdl3) at `5621665`, tagged `spike/c-rust-sdl3/run-1`. Results file: [`results-c.json`](https://github.com/kthompson/stepntime/blob/main/docs/experiments/0002-stack-spike/results-c.json).
+
+The session ran headless on the same desktop as (b) (i7-14700K, Pop!_OS 24.04). The window was on Xvfb, and wgpu rendered with Vulkan on Mesa lavapipe, a software rasteriser like the llvmpipe renderers (a) and (b) used. Audio went to a PipeWire null sink, so nothing played on a real device. The prototype refuses any sink whose `factory.name` isn't `support.null-audio-sink` and opens only the exactly named one. The run script also sets `PULSE_SINK` to the null sink and checks with a silent probe that the stream is on it. The desktop was in use, with other agent sessions running (load average 2–9). Dev-loop times come from [CI](https://github.com/kthompson/stepntime/actions/runs/52222379531) on `windows-latest`, `ubuntu-latest` and `macos-latest`.
+
+#### Exit criteria
+
+| Prototype | Input bias < 1 ms | No hitches | Decode | Video sync | No licence cost | Dev loop |
+|---|---|---|---|---|---|---|
+| c | ✅ 0.029 ms | ❌ 8 | ✅ 5/5 | ✅ 20.73 ms | ✅ | ✅ 3/3 |
+
+#### Environment
+
+| Prototype | Stack | Commit | OS | Machine | Audio | Refresh (Hz) | Versions |
+|---|---|---|---|---|---|---|---|
+| c | Rust + SDL3 + wgpu + miniaudio + FFmpeg | 5621665fef802ca26789e9b5885807937945a875 | Pop!_OS 24.04 LTS (kernel 7.1.5-76070105-generic) | local | stepntime_spike_c, miniaudio PulseAudio backend on PulseAudio (on PipeWire 1.6.8), null sink, 48000 Hz, 1440 frames | 60 | FFmpeg n9.1-63-g97bfcd7fe3-20261227, Rust rustc 1.97.1 (8bab26f4f 2026-07-14), SDL 3.4.22, ffmpeg-next 9.1.0, miniaudio 0.11.26, sdl3 crate 0.24.0, wgpu 31.0.1 |
+
+#### Audio clock and latency
+
+| Prototype | Samples | Duration (s) | Jitter SD (ms) | Jitter max (ms) | Rate error (ppm) | Reported latency (ms) | Loopback median (ms) |
+|---|---|---|---|---|---|---|---|
+| c | 30000 | 30.0 | 0.040 | 0.346 | 1.4 | 30.0 | 25.2 |
+
+#### Input timestamps
+
+| Prototype | Source | Events | OS error p50 (ms) | OS error p99 (ms) | Delivery p50 (ms) | Delivery p99 (ms) |
+|---|---|---|---|---|---|---|
+| c | os | 160 | -1.134 | -0.579 | 1.770 | 3.011 |
+
+#### Judgment
+
+| Prototype | Calibration (ms) | Reported calibration (ms) | Notes | Bias (ms) | SD (ms) | Max abs (ms) |
+|---|---|---|---|---|---|---|
+| c | -1.152 | -1.152 | 128 | 0.029 | 0.127 | 0.965 |
+
+#### Frames and GC
+
+| Prototype | Frames | p50 (ms) | p99 (ms) | Max (ms) | Hitch limit (ms) | Hitches | GC pauses | GC max (ms) | GC total (ms) |
+|---|---|---|---|---|---|---|---|---|---|
+| c | 3839 | 16.70 | 21.03 | 29.44 | 25.00 | 8 | n/a | n/a | n/a |
+
+#### Video drift
+
+| Prototype | Video fps | Mean (ms) | Max abs (ms) | Final (ms) | Limit (ms) |
+|---|---|---|---|---|---|
+| c | 30 | 0.30 | 20.73 | -8.50 | 33.33 |
+
+#### Decoding
+
+| Prototype | ogg | mp3 | wav | flac | opus |
+|---|---|---|---|---|---|
+| c | ✅ decoded in 25 ms | ✅ decoded in 22 ms | ✅ decoded in 17 ms | ✅ decoded in 18 ms | ✅ decoded in 46 ms |
+
+#### Dev loop (clean / incremental build, s)
+
+| Prototype | windows | linux | macos |
+|---|---|---|---|
+| c | ✅ 216 / 4 CI run 52222379531 | ✅ 96 / 2 CI run 52222379531 | ✅ 146 / 3 CI run 52222379531 |
+
+#### Licence
+
+| Prototype | Blocking cost | Notes |
+|---|---|---|
+| c | no | SDL3 zlib, sdl3/sdl3-sys crates MIT/zlib, wgpu MIT OR Apache-2.0, miniaudio public domain/MIT-0, ffmpeg-next WTFPL. FFmpeg LGPL: the BtbN build used here is LGPL-3.0 (--enable-version3); a shipped build would be our own LGPL-2.1+ build without GPL parts, dynamically linked. All 99 crates in the graph are MIT, Apache-2.0, Zlib, BSD, ISC, WTFPL or Unlicense. No fees. |
+
+A second run at the same commit gave the same picture: bias 0.185 ms (SD 0.37, max 2.0), clock jitter SD 0.041 ms, 4 hitches (max interval 32.7 ms), video drift max 29.4 ms, loopback median 24.0 ms.
+
+#### Video sync
+
+The criterion is under discussion on [#5](https://github.com/kthompson/stepntime/issues/5), so this section reports the raw numbers and doesn't call pass or fail. The ✅ in the exit-criteria table is the script's current rule. (c) shows the video frame nearest to the audio time, like (b). It also records the latest frame at or before the audio time (`diagnostics.latestPtsS`), the frame a "latest frame" player like (a) would have shown at the same moment.
+
+| Run | Frame on screen | Max abs drift (ms) | Mean (ms) | Frames > 1 frame late | Frames shown early | Frames |
+|---|---|---|---|---|---|---|
+| run-1 | nearest (shown) | 20.73 | 0.30 | 0 | 1916 | 3839 |
+| run-1 | latest at or before | 32.22 | −16.34 | 0 | 0 | 3839 |
+| run-2 | nearest (shown) | 29.40 | −4.89 | 0 | 1586 | 3838 |
+| run-2 | latest at or before | 33.33 | −18.67 | 0 | 0 | 3838 |
+
+A frame is late when `audioS − ptsS > 1/fps`, and early when `ptsS > audioS`. No frame was more than one frame late in either run. The latest-frame numbers land right at the 33.3 ms limit, as #5 predicts. The nearest-frame policy shows about half its frames up to half a frame early by design, so option 3 on #5 as worded ("or a frame is shown early") would fail (b) and (c).
+
+#### How (c) gets its clocks
+
+- **Host time** is `CLOCK_MONOTONIC` in ns through `libc::clock_gettime` (`CLOCK_UPTIME_RAW` on macOS, `Instant`/QPC on Windows).
+- **Audio time** uses the same filter as (b): the playback callback publishes a line of position against host time under a seqlock. Here the callbacks are Rust functions. The C shim (146 lines over miniaudio 0.11.26) only opens devices. There is no GC, so there's no reason to keep the audio thread out of the main language.
+- **Input timestamps** work as in (b). `SDL_SetX11EventHook` (through `sdl3-sys`) reads the X server's `KeyPress.time` as `osNs`, and each press is judged at the audio clock evaluated at `osNs`. SDL 3.4.22 still stamps X11 key events with `SDL_GetTicksNS()` at pump time. Those ticks are `CLOCK_MONOTONIC_RAW`, so the one-off offset the prototype uses to convert `sdlNs` drifts by about 10 ppm (1 ms per 100 s) against `CLOCK_MONOTONIC`. This only affects the diagnostic `sdlNs`. A real engine should convert each SDL timestamp against a fresh `SDL_GetTicksNS()` reading, as (a) does.
+
+#### Findings
+
+- **Input bias passes:** 0.03 ms after calibration (0.19 ms in run 2). The −1.15 ms calibration offset is the X server's coarse, truncated clock, as in (b).
+- **No hitches fails:** 8 and 4 hitches, with a max interval of 29.4 and 32.7 ms against 25 ms. The Rust side of each frame is small: video decode and upload p50 0.15 ms (p99 0.94), drawing the chart under 0.01 ms, and acquiring the surface texture 0.02 ms. The time goes to lavapipe. Its submit rasterises the frame (p50 4.2 ms, max 16–19 ms), and the X11 present spikes to 16 ms under load. Every hitch is one of those stalls. In an unrecorded check with the desktop's RTX 3090 through the same Xvfb, submit took 0.07 ms p50, and present took about 11 ms copying each frame back to Xvfb (no Mailbox mode), with 2 hitches. So the hitches come from the headless software display path, not the engine code, but this setup can't show the criterion passing. (b)'s max of 24.5 ms was in the same regime, with 0.5 ms to spare.
+- **Two changes were needed to get here.** H.264 decoding on the render thread with slice threading spiked to 7–10 ms and caused 250–370 hitches per run. FFmpeg frame threading (4 threads) brought video work down to p99 0.9 ms. wgpu's Immediate present mode blocks in `XPutImage` under Xvfb (present max 25 ms), so (c) uses Mailbox, which presents on the WSI thread.
+- **No GC, but the frame loop isn't allocation-free.** A counting allocator saw about 104 heap allocations (18 KB) per frame on the main thread during judgment. About 95 come from wgpu's encode, submit and present, and about 8 from `write_texture` staging. None come from the frame loop's own code, the SDL event pump or FFmpeg frame reuse. These are `malloc` calls on one thread, not stop-the-world pauses, so they don't stall the audio or injector threads.
+- **Audio and latency match (b):** clock jitter SD 0.040 ms (max 0.35, rate error 1.4 ppm), reported latency 30 ms, loopback median 25.2 ms through the null sink's monitor.
+- **Engine code we would own:** about 150 lines of C (the miniaudio shim) and about 1,650 lines of Rust: frame loop, harness and results writer (640), audio and clock (360), wgpu renderer with a YUV shader (300), FFmpeg decoding (145), and X11 injector and hook (175). (b) needs fewer lines (315 C, about 900 C#), mainly because SDL_Renderer replaces the wgpu renderer. wgpu's API moves fast: code written against the API of about a year earlier needed ten fixes for version 31 (display handles, `CurrentSurfaceTexture`, `Queue::present`, `Option` layouts).
+- **Dev loop:** clean builds take 96 s (Linux), 146 s (macOS) and 216 s (Windows), including building SDL3 from source with CMake and generating FFmpeg bindings with bindgen. Incremental builds after a one-line change take 1.6–4.3 s, slower than (b)'s 1–2 s. Every machine needs libclang and FFmpeg headers. CI uses BtbN's LGPL FFmpeg 9.1 builds on Linux and Windows and Homebrew on macOS. Locally, `sdl3-sys`'s source build needs `libXss` headers, which aren't installed, so SDL3 was built into `~/.local/opt` with the screensaver extension off. Nothing system-wide was needed.
+- **Licence:** no blocking cost. All 99 crates are MIT, Apache-2.0, Zlib, BSD, ISC, WTFPL or Unlicense. FFmpeg is LGPL, as in (b): BtbN's build is LGPL-3.0 (`--enable-version3`), and a shipped build would be our own LGPL-2.1+ build without GPL parts.
+
+#### `Rational` and tokenizer ports ([#18](https://github.com/kthompson/stepntime/issues/18))
+
+- The Rust port passes the same 9 cases as (b), plus a test for the chart format's `"W+N/D"` beat form, on all three OSes in CI. The beat form (parse and format, via `div_euclid`/`rem_euclid`) isn't in (b)'s port yet.
+- **Overflow:** `i128` intermediates keep 64-bit results exact, as `Int128` does in C#. Rust's operator traits can't return a `Result`, so the port has two APIs: `checked_add` and friends return `Result<Rational, RationalError>`, and `+ - * /` panic on overflow. C#'s `checked` arithmetic gives one throwing API. The decimal parser needs no big integers: `i128` with checked multiplication covers 38 digits.
+- **Tokenizer:** the same algorithm over a `Peekable<Chars>`. Latin-1 decoding is one line (`bytes.map(char::from)`), with no encoding library.
+- **Tooling:** `cargo test` is built in, with no test packages. The chart tests run in 0.3 s after a build. Errors are values (`Result`) for parsing and arithmetic. The tokenizer can't fail, as in (b). Performance wasn't measured: the fixtures are too small to tell the ports apart.
+- **Size:** about 330 lines of Rust plus 140 lines of tests, against about 200 lines plus tests in C#.
+
+#### Gaps in (c)
+
+The same gaps as (b), plus two of its own:
+
+- **Windows and macOS sessions not run.** The injector and X11 hook are Linux-only, with stubs elsewhere, so only the builds and chart tests ran there. Every timing number is from Linux.
+- **No real display or GPU.** Xvfb with lavapipe and no vsync, with the refresh rate assumed to be 60 Hz. The hitch result depends on the software rasteriser and the machine's load.
+- **No uinput.** The injector uses XTest into Xvfb, as in (b), so the gamepad path isn't measured.
+- **X timestamps have 1 ms resolution.** As in (b), calibration removes the truncation offset, and real presses would add up to ±0.5 ms of spread.
+- **Loopback ends at the null sink's monitor.** It measures miniaudio, PulseAudio and the PipeWire graph, not a DAC.
+- **Different FFmpeg.** (c) links FFmpeg 9.1 (BtbN's LGPL build), while (b) used the distro's 6.1. Decode times aren't directly comparable.
+
 ## Conclusion and recommendation
 
 _Waiting for (b)–(d)._
@@ -298,3 +415,4 @@ _Waiting for (b)–(d)._
 Tagged branches, listed in the Scope table above.
 
 - (a): [`spike/a-osu-framework`](https://github.com/kthompson/stepntime/tree/spike/a-osu-framework/spikes/a-osu-framework). `run.sh` runs both variants on Linux, and the `spike-a dev loop` workflow measures builds.
+- (c): [`spike/c-rust-sdl3`](https://github.com/kthompson/stepntime/tree/spike/c-rust-sdl3/spikes/c-rust-sdl3), tagged `spike/c-rust-sdl3/run-1`. `run-harness.sh` runs a session on Linux, and the `Spike c dev loop` workflow measures builds.
