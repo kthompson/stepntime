@@ -22,6 +22,8 @@ const adrs: [string, string][] = [
 export default defineConfig({
   title: 'Step n Time',
   description: 'A dance rhythm game that plays StepMania content',
+  // Project site path on GitHub Pages; set DOCS_BASE=/ to serve from the root.
+  base: process.env.DOCS_BASE ?? '/stepntime/',
   cleanUrls: true,
   lastUpdated: true,
   themeConfig: {
