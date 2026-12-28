@@ -97,6 +97,97 @@ Filled in from each results file's `environment` section.
 
 _Not run yet._ Paste the analysis script's tables here.
 
+### Prototype (b): C# + SDL3 + miniaudio + FFmpeg
+
+Run on 2026-12-28 from [`spike/b-csharp-sdl3`](https://github.com/kthompson/stepntime/tree/spike/b-csharp-sdl3) at `a9122fb`, tagged `spike/b-csharp-sdl3/run-1`. Results file: [`results-b.json`](https://github.com/kthompson/stepntime/blob/main/docs/experiments/0002-stack-spike/results-b.json).
+
+The session ran headless on a desktop machine (i7-14700K, Pop!_OS 24.04): Xvfb for the window, and a PipeWire null sink for audio, so nothing played on a real device. The prototype only opens an exactly named sink, and the run script checks the routing with a silent probe first. Other agent sessions were running at the time (load average 5–11). Dev-loop times come from [CI](https://github.com/kthompson/stepntime/actions/runs/52214809305) on `windows-latest`, `ubuntu-latest` and `macos-latest`.
+
+#### Exit criteria
+
+| Prototype | Input bias < 1 ms | No hitches | Decode | Video sync | No licence cost | Dev loop |
+|---|---|---|---|---|---|---|
+| b | ✅ 0.013 ms | ✅ 0 | ✅ 5/5 | ✅ 10.92 ms | ✅ | ✅ 3/3 |
+
+#### Environment
+
+| Prototype | Stack | Commit | OS | Machine | Audio | Refresh (Hz) | Versions |
+|---|---|---|---|---|---|---|---|
+| b | C# + SDL3 + miniaudio + FFmpeg | a9122fb48727c4ae19e7c35c0dd9dcdb567e635c | Pop!_OS 24.04 LTS (kernel 7.1.5.76070105) | local | stepntime_spike_b, miniaudio PulseAudio backend on PulseAudio (on PipeWire 1.6.8), null sink, 48000 Hz, 1440 frames | 60 | .NET 10.0.8, SDL 3.5.0, ppy.SDL3-CS 2026.1217.0, miniaudio 0.11.26, FFmpeg 6.1.1-3ubuntu5, FFmpeg.AutoGen 6.1.0.1 |
+
+#### Audio clock and latency
+
+| Prototype | Samples | Duration (s) | Jitter SD (ms) | Jitter max (ms) | Rate error (ppm) | Reported latency (ms) | Loopback median (ms) |
+|---|---|---|---|---|---|---|---|
+| b | 30000 | 30.0 | 0.032 | 0.171 | -0.0 | 30.0 | 27.2 |
+
+#### Input timestamps
+
+| Prototype | Source | Events | OS error p50 (ms) | OS error p99 (ms) | Delivery p50 (ms) | Delivery p99 (ms) |
+|---|---|---|---|---|---|---|
+| b | os | 160 | -1.549 | -1.479 | 1.930 | 3.512 |
+
+#### Judgment
+
+| Prototype | Calibration (ms) | Reported calibration (ms) | Notes | Bias (ms) | SD (ms) | Max abs (ms) |
+|---|---|---|---|---|---|---|
+| b | -1.555 | -1.555 | 128 | 0.013 | 0.036 | 0.125 |
+
+#### Frames and GC
+
+| Prototype | Frames | p50 (ms) | p99 (ms) | Max (ms) | Hitch limit (ms) | Hitches | GC pauses | GC max (ms) | GC total (ms) |
+|---|---|---|---|---|---|---|---|---|---|
+| b | 3840 | 16.69 | 19.08 | 24.48 | 25.00 | 0 | 0 | 0.00 | 0.00 |
+
+#### Video drift
+
+| Prototype | Video fps | Mean (ms) | Max abs (ms) | Final (ms) | Limit (ms) |
+|---|---|---|---|---|---|
+| b | 30 | 1.85 | 10.92 | -5.74 | 33.33 |
+
+#### Decoding
+
+| Prototype | ogg | mp3 | wav | flac | opus |
+|---|---|---|---|---|---|
+| b | ✅ decoded in 26 ms | ✅ decoded in 32 ms | ✅ decoded in 17 ms | ✅ decoded in 22 ms | ✅ decoded in 91 ms |
+
+#### Dev loop (clean / incremental build, s)
+
+| Prototype | windows | linux | macos |
+|---|---|---|---|
+| b | ✅ 36 / 1 CI run 52214809305 | ✅ 16 / 1 CI run 52214809305; local warm cache 4.4 / 0.6 | ✅ 15 / 2 CI run 52214809305 |
+
+#### Licence
+
+| Prototype | Blocking cost | Notes |
+|---|---|---|
+| b | no | SDL3 zlib, ppy.SDL3-CS MIT, miniaudio public domain/MIT-0, .NET MIT. FFmpeg LGPL-2.1+ only in a build without GPL parts, so we'd ship our own; FFmpeg.AutoGen LGPL-3.0 (replaceable managed DLL). No fees. |
+
+A second run gave the same picture: bias 0.037 ms (SD 0.092, max 0.98), clock jitter SD 0.026 ms, no hitches (max interval 23.6 ms), video drift max 15.0 ms, loopback median 25.8 ms.
+
+#### How (b) gets its clocks
+
+- **Host time** is `CLOCK_MONOTONIC` in ns (QPC on Windows and `CLOCK_UPTIME_RAW` on macOS), read in the C glue so that C and C# share one clock.
+- **Audio time** is the miniaudio playback position. The playback callback (C, ~300 lines over miniaudio) records the frames handed to the device and the host time on each 30 ms buffer. It filters them with a first-order loop into a line of position against host time, and publishes that line under a seqlock. Every thread reads the clock from that line. Raw callback times make a 1–3 ms sawtooth (seen on miniaudio's null backend), so the filter is needed. The audio thread never enters .NET, so GC suspensions can't stall it.
+- **Input timestamps:** SDL3's X11 backend stamps key events with `SDL_GetTicksNS()` when it pumps events, not with the X event time (the code has a FIXME for this). The prototype installs `SDL_SetX11EventHook` and reads the X server's `KeyPress.time` as `osNs`. That is `CLOCK_MONOTONIC` in ms (Xorg uses `CLOCK_MONOTONIC_COARSE` when the kernel ticks at 1 kHz), truncated to 32 bits. Each press is judged at the audio clock evaluated at `osNs`. SDL's own timestamp is in the results as `sdlNs`, a median 1.2 ms after `osNs`. The injector uses XTest into Xvfb (see gaps).
+
+#### Findings
+
+- Every measurable exit criterion passes. Bias after calibration is 0.01–0.04 ms. The −1.6 ms calibration offset is the X server's coarse, truncated clock running behind the injection time.
+- Frame pacing has little headroom: the largest interval was 24.5 ms against a 25 ms limit. Present calls through Mesa llvmpipe on Xvfb take up to 10 ms, and the machine was loaded. Xvfb also has no vsync, so a frame limiter stands in for it. The 0 GC pauses during judgment are real: the frame loop doesn't allocate. The run's 3 GC pauses all came before the playthrough, during loading and setup.
+- Video sync needs care. Showing the latest frame at or before the audio time drifts by up to a frame interval plus the render time (38.6 ms in an early null-backend run). Showing the frame nearest to the audio time keeps the drift within about half a frame.
+- The engine code we would own is small: about 315 lines of C glue, about 900 lines of C# for the loop, decoding, injector and harness, and about 200 lines for the chart ports. Owning the C glue means one C file per platform, built in CI. Windows and macOS built it with the runners' clang without changes.
+- Dev-loop friction: the SDL3 binaries come with the NuGet package, but FFmpeg does not. Linux uses the distro libraries, and Windows and macOS builds would need our own LGPL FFmpeg build. FFmpeg.AutoGen pins the FFmpeg major version (6.1 here).
+- `Rational` and the MSD tokenizer port cleanly to C#. `Int128` intermediates keep 64-bit results exact without spurious overflow, and `checked` throws on real overflow. The ports pass 9 xUnit tests on all three OSes, including the malformed fixtures 09 and 10.
+
+#### Gaps in (b)
+
+- **Windows and macOS sessions not run.** Only the builds and chart tests ran there; every timing number is from Linux.
+- **No real display or GPU.** Xvfb with llvmpipe and no vsync, with the refresh rate assumed to be 60 Hz.
+- **No uinput.** Xvfb doesn't read evdev devices, and this user can't read `/dev/input/event*`. A uinput keyboard would also type into the desktop session. The injector uses XTest into Xvfb instead, so the gamepad path isn't measured.
+- **X timestamps have 1 ms resolution.** The injector fires at exact 0.5 s audio times, which keeps its phase against the ms grid almost constant. Truncation therefore adds an offset that calibration removes, and almost no spread. Real presses would add uniform ±0.5 ms error (SD ≈ 0.29 ms) to the judgment SD.
+- **Loopback ends at the null sink's monitor.** It measures miniaudio, PulseAudio and the PipeWire graph, not a DAC.
+
 ## Conclusion and recommendation
 
 _Not run yet._
