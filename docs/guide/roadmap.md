@@ -10,13 +10,14 @@ The milestones are ordered by dependency. Language-neutral work comes first so w
 
 ## M1 — Stack spike (time-boxed ~2 weeks)
 
-Three throwaway prototypes, each run as a delegated experiment ([process](/process/experiments)):
+Four throwaway prototypes, each run as a delegated experiment ([process](/process/experiments)):
 
 | | Prototype |
 |---|---|
 | a | C# + osu-framework + BASS |
 | b | C# custom engine: SDL3 + miniaudio + FFmpeg |
 | c | Rust custom engine: SDL3 + wgpu + miniaudio (or cpal/symphonia) + FFmpeg |
+| d | Rust on an existing engine: Bevy + kira + FFmpeg ([candidates](/research/engine-candidates#rust-frameworks)) |
 
 Each prototype plays music with scrolling arrows and a video background. Measured:
 
