@@ -126,7 +126,7 @@ A file that breaks these rules is rejected by the linter before schema validatio
 | `Decimal` | Quoted decimal string, parsed exactly | `"140.000"`, `"-0.009"` |
 | `Path` | Quoted, relative to the song directory, `/` separators | `"bg/intro.mp4"` |
 
-The canonical writer emits the shortest exact form of each value. Decimals keep the source's digits; trailing zeros are significant only for display.
+Beat components `W`, `N` and `D` use canonical decimal integers: no whitespace, no leading `+`, and no leading zeros (except the value `0` itself). A minus sign is allowed only on a non-zero `W`, so `"-0"` and `"-0+1/2"` are invalid. The canonical writer emits the shortest exact form of each value. Decimals keep the source's digits; trailing zeros are significant only for display.
 
 ## `pack.snt.yaml`
 
