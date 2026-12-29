@@ -1,0 +1,299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Step n Time song file (song.snt.yaml), version 1",
+  "description": "Song metadata, assets, timing, fingerprint and every chart. See docs/design/chart-format.md#song-snt-yaml. Checks that need more than JSON Schema (beat fractions reduced and below 1, segments sorted by beat, unique chart keys, note-block rows and columns) belong to the linter. An absent optional field means its default, and null is never a value; the canonical writer omits fields equal to their default.",
+  "type": "object",
+  "required": ["version", "assets", "timing"],
+  "properties": {
+    "version": { "const": 1 },
+    "title": {
+      "description": "Defaults to the song directory name.",
+      "type": "string"
+    },
+    "subtitle": { "type": "string", "default": "" },
+    "artist": { "type": "string", "default": "" },
+    "transliteration": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "default": "" },
+        "subtitle": { "type": "string", "default": "" },
+        "artist": { "type": "string", "default": "" }
+      },
+      "patternProperties": { "^x-": true },
+      "additionalProperties": false
+    },
+    "genre": { "type": "string", "default": "" },
+    "credit": {
+      "description": "The simfile's author.",
+      "type": "string",
+      "default": ""
+    },
+    "assets": {
+      "description": "Asset paths. An absent banner, background or jacket means the song has none.",
+      "type": "object",
+      "required": ["music"],
+      "properties": {
+        "music": { "$ref": "#/$defs/path" },
+        "banner": { "$ref": "#/$defs/path" },
+        "background": { "$ref": "#/$defs/path" },
+        "jacket": { "$ref": "#/$defs/path" }
+      },
+      "patternProperties": { "^x-": true },
+      "additionalProperties": false
+    },
+    "preview": {
+      "description": "Music preview, in seconds. When absent, the game picks the preview.",
+      "type": "object",
+      "required": ["start"],
+      "properties": {
+        "start": { "$ref": "#/$defs/decimal" },
+        "length": { "$ref": "#/$defs/decimal", "default": "12" }
+      },
+      "patternProperties": { "^x-": true },
+      "additionalProperties": false
+    },
+    "timing": { "$ref": "#/$defs/timingMap" },
+    "backgroundChanges": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["beat", "file"],
+        "properties": {
+          "beat": { "$ref": "#/$defs/beat" },
+          "file": { "$ref": "#/$defs/path" },
+          "rate": { "$ref": "#/$defs/decimal", "default": "1" },
+          "transition": { "type": "string", "default": "" },
+          "effect": { "type": "string", "default": "" }
+        },
+        "patternProperties": { "^x-": true },
+        "additionalProperties": false
+      }
+    },
+    "fingerprint": {
+      "description": "An absent field means it hasn't been computed.",
+      "type": "object",
+      "properties": {
+        "chromaprint": { "type": "string" },
+        "durationSeconds": { "$ref": "#/$defs/decimal" }
+      },
+      "patternProperties": { "^x-": true },
+      "additionalProperties": false
+    },
+    "charts": {
+      "description": "One entry per chart. An empty list is omitted.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/chart" }
+    }
+  },
+  "patternProperties": { "^x-": true },
+  "additionalProperties": false,
+  "$defs": {
+    "beat": {
+      "description": "Rational beat: \"W\" or \"W+N/D\" with 0 < N < D and gcd(N, D) = 1; W may be negative. The schema checks the form; N < D and gcd(N, D) = 1 are checked by the linter.",
+      "type": "string",
+      "pattern": "^(0|-?[1-9][0-9]*)(\\+[1-9][0-9]*/([2-9]|[1-9][0-9]+))?$"
+    },
+    "decimal": {
+      "description": "Decimal string, parsed exactly. Digits are kept as written in the source.",
+      "type": "string",
+      "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+    },
+    "path": {
+      "description": "Path relative to the song directory, with / separators.",
+      "type": "string",
+      "pattern": "^(?![A-Za-z]:)[^/\\\\][^\\\\]*$"
+    },
+    "timingMap": {
+      "description": "The song's timing, or a complete chart timing override. Empty segment lists are omitted.",
+      "type": "object",
+      "required": ["offset"],
+      "properties": {
+        "offset": {
+          "description": "Same sign as StepMania's #OFFSET: beat 0 is at -offset seconds from the start of the audio.",
+          "$ref": "#/$defs/decimal"
+        },
+        "bpms": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/segment",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "required": ["bpm"],
+            "properties": { "bpm": { "$ref": "#/$defs/decimal" } }
+          }
+        },
+        "stops": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/segment",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "required": ["seconds"],
+            "properties": { "seconds": { "$ref": "#/$defs/decimal" } }
+          }
+        },
+        "delays": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/segment",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "required": ["seconds"],
+            "properties": { "seconds": { "$ref": "#/$defs/decimal" } }
+          }
+        },
+        "warps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/segment",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "required": ["length"],
+            "properties": { "length": { "$ref": "#/$defs/beat" } }
+          }
+        },
+        "timeSignatures": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/segment",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "required": ["numerator", "denominator"],
+            "properties": {
+              "numerator": { "type": "integer" },
+              "denominator": { "type": "integer" }
+            }
+          }
+        },
+        "tickcounts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/segment",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "required": ["ticks"],
+            "properties": { "ticks": { "type": "integer" } }
+          }
+        },
+        "combos": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/segment",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "required": ["hit", "miss"],
+            "properties": {
+              "hit": { "type": "integer" },
+              "miss": { "type": "integer" }
+            }
+          }
+        },
+        "speeds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/segment",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "required": ["ratio", "duration", "unit"],
+            "properties": {
+              "ratio": { "$ref": "#/$defs/decimal" },
+              "duration": { "$ref": "#/$defs/decimal" },
+              "unit": { "enum": ["beats", "seconds"] }
+            }
+          }
+        },
+        "scrolls": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/segment",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "required": ["ratio"],
+            "properties": { "ratio": { "$ref": "#/$defs/decimal" } }
+          }
+        },
+        "fakes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/segment",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "required": ["length"],
+            "properties": { "length": { "$ref": "#/$defs/beat" } }
+          }
+        },
+        "labels": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/segment",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "required": ["text"],
+            "properties": { "text": { "type": "string" } }
+          }
+        }
+      },
+      "patternProperties": { "^x-": true },
+      "additionalProperties": false
+    },
+    "segment": {
+      "description": "Fields shared by every timing segment. Each segment list adds its own fields; segments are sorted by beat (checked by the linter).",
+      "type": "object",
+      "required": ["beat"],
+      "properties": { "beat": { "$ref": "#/$defs/beat" } },
+      "patternProperties": { "^x-": true }
+    },
+    "chart": {
+      "description": "One chart. Keyed within the song by stepsType + difficulty, plus id for custom charts; key uniqueness is checked by the linter.",
+      "type": "object",
+      "required": ["stepsType", "difficulty", "meter", "notes"],
+      "properties": {
+        "stepsType": { "enum": ["dance-single", "dance-double"] },
+        "difficulty": {
+          "enum": ["beginner", "easy", "medium", "hard", "challenge", "custom"]
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "meter": { "type": "integer" },
+        "description": { "type": "string", "default": "" },
+        "credit": {
+          "description": "This chart's author.",
+          "type": "string",
+          "default": ""
+        },
+        "timing": {
+          "description": "A complete timing map that overrides the song's timing. When absent, the chart uses the song's timing.",
+          "$ref": "#/$defs/timingMap"
+        },
+        "notes": {
+          "description": "The note block. Rows and columns are checked by the linter.",
+          "type": "string"
+        }
+      },
+      "patternProperties": { "^x-": true },
+      "additionalProperties": false,
+      "if": {
+        "properties": { "difficulty": { "const": "custom" } },
+        "required": ["difficulty"]
+      },
+      "then": { "properties": { "id": true }, "required": ["id"] },
+      "else": { "properties": { "id": false } }
+    }
+  }
+}
