@@ -148,6 +148,8 @@ A chart's effective offset is the `timing.offset` of its effective timing: its `
 
 The sync bias is applied at load time; it is never baked into charts, and it isn't part of the [chart identity](#chart-identity).
 
+How the importer picks a pack's `syncBias` is described under [Conversion](#conversion).
+
 ## `song.snt.yaml`
 
 ```yaml
@@ -331,5 +333,13 @@ GrooveStats chart hashes are never stored. We compute them only inside the oracl
   4. If the id is already taken by an earlier custom chart of the same steps type in the file, append `-2`, `-3`, … (the first free number), and record a diagnostic.
 
   For example, `Marathon Mix`, `Marathon Mix!` and an empty description become `marathon-mix`, `marathon-mix-2` and `edit`. A chart in a non-`Edit` slot that duplicates an earlier chart's steps type and difficulty is also imported as `custom` (its id derived the same way) with a diagnostic, so no chart is dropped.
+- **Sync bias on import:** the importer writes one `pack.snt.yaml` per pack and picks its `syncBias` in this order, first match wins:
+  1. The `snt import --sync-bias itg|none` option, which overrides everything below.
+  2. The pack's `Pack.ini`, `[Group]` section, `SyncOffset` key: `ITG` becomes `"itg"` and `NULL` becomes `"none"`.
+  3. The user's import default, a user-level setting that starts as `"itg"`, because most ITG-community packs follow the ITG sync convention.
+
+  As in ITGmania, a `Pack.ini` counts only when it can be read and its `[Group]` section has a non-empty `Version`. The value is trimmed and must be exactly `ITG` or `NULL`; an empty `SyncOffset` falls through to the import default, and any other value does too, with a diagnostic. ITGmania does the same in [`Group.cpp`](https://github.com/itgmania/itgmania/blob/36dc1925bdf660289b0b7e133b6a4ee54cd478a9/src/Group.cpp#L62-L138): a pack without a usable `Pack.ini` gets the `DefaultSyncOffset` preference (`ITG` unless the user changes it), and `SyncOffset=ITG` or `SyncOffset=NULL` in `Pack.ini` replaces it.
+
+  The importer writes `pack.snt.yaml` through the canonical writer, so `syncBias` is written only when the chosen value differs from the pack file's default for a missing key (`"none"`, [#40](https://github.com/kthompson/stepntime/pull/40)): an ITG-synced pack gets `syncBias: "itg"` and a null-synced pack leaves the key out. The import default is not the meaning of a missing key: a native pack file is read on its own, without `Pack.ini` or user settings. A later song-select feature (M3/M4) will let the player override a pack's sync bias after import; its UI isn't designed yet.
 - **Export** to `.ssc`: each song file becomes one `.ssc` file. Positions snap to 48 ticks per beat; each inexact note produces a warning. Each `custom` chart is written as an `Edit` chart with its `description`. StepMania tells edits apart by description, so if a custom chart's description is empty or repeats another custom chart's of the same steps type, its `id` is written as the description instead, with a warning.
 - **Cache:** a binary cache keyed by file hash + format version stores parsed songs for fast library scans.

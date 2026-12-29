@@ -113,7 +113,7 @@ A chart that has its own timing data instead of the song's. Supported by `.ssc`;
 
 ### Sync bias {#sync-bias}
 
-A pack-level timing correction applied at load time. Much ITG content follows a historical convention of being synced 9 ms off, so a pack declares which convention it uses. `"itg"`: the pack follows the ITG convention, and at load −0.009 s is added to every chart's effective [offset](#offset), so notes are judged 9 ms later; this matches ITGmania's `Pack.ini` `SyncOffset=ITG`. `"none"`: nothing is added. It is never baked into charts and doesn't affect the [chart ID](#chartid) ([`pack.snt.yaml`](/design/chart-format#pack-snt-yaml)).
+A pack-level timing correction applied at load time. Much ITG content follows a historical convention of being synced 9 ms off, so a pack declares which convention it uses. `"itg"`: the pack follows the ITG convention, and at load −0.009 s is added to every chart's effective [offset](#offset), so notes are judged 9 ms later; this matches ITGmania's `Pack.ini` `SyncOffset=ITG`. `"none"`: nothing is added. It is never baked into charts and doesn't affect the [chart ID](#chartid) ([`pack.snt.yaml`](/design/chart-format#pack-snt-yaml)). On import it comes from `snt import --sync-bias`, else the pack's `Pack.ini` `SyncOffset`, else a user import default of `"itg"` ([Conversion](/design/chart-format#conversion)).
 
 ### Global offset {#global-offset}
 
